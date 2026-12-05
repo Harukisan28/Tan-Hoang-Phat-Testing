@@ -4,7 +4,8 @@ import { ButtonLink } from '../ui/ButtonLink';
 import styles from './PageHero.module.css';
 
 interface PageHeroProps {
-  title: string;
+  /** Omit the title when the page already renders its own heading further down. */
+  title?: string;
   description?: string;
   currentLabel: string;
   onNavigate: (href: RouteHref) => void;
@@ -20,6 +21,8 @@ export function PageHero({
   className = '',
   children,
 }: PageHeroProps) {
+  const hasIntro = Boolean(title || description || children);
+
   return (
     <section className={`${styles.hero} ${className}`.trim()}>
       <div className="container">
@@ -30,13 +33,15 @@ export function PageHero({
           <span aria-hidden="true">/</span>
           <span>{currentLabel}</span>
         </div>
-        <div className={styles.inner}>
-          <div>
-            <h1 className="page-title">{title}</h1>
-            {description && <p className="lead">{description}</p>}
+        {hasIntro && (
+          <div className={styles.inner}>
+            <div>
+              {title && <h1 className="page-title">{title}</h1>}
+              {description && <p className="lead">{description}</p>}
+            </div>
+            {children && <div className={styles.aside}>{children}</div>}
           </div>
-          {children && <div className={styles.aside}>{children}</div>}
-        </div>
+        )}
       </div>
     </section>
   );

@@ -16,18 +16,23 @@
   transform: translateY(-2px);
 }
 
+/*
+ * Catalogue photos are square tiles with the product drawn inside a white frame.
+ * A square frame plus `contain` keeps the whole product visible on every screen,
+ * instead of cropping it down to an empty white band.
+ */
 .media {
   width: 100%;
   min-width: 0;
   min-height: 0;
   flex: 0 0 auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--color-white);
 }
 
 .media img {
-  object-fit: cover;
+  object-fit: contain;
   transition: transform var(--motion-standard);
 }
 

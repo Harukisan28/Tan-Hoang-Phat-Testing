@@ -29,6 +29,13 @@
   --color-navy-900: #242424;
   --color-navy-700: #4a4a4a;
 
+  /*
+   * The contact page keeps a strict two-step scale: one size for headings and
+   * one size for every other line of copy.
+   */
+  --size-contact-heading: clamp(1.5rem, 2.6vw, 2rem);
+  --size-contact-body: 1rem;
+
   --content-max: 1200px;
   --section-space: clamp(3rem, 6vw, 5.5rem);
   --radius-card: 4px;

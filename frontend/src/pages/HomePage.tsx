@@ -1,6 +1,6 @@
 import { companyProfile, serviceAreas } from '../data/siteData';
 import { groupProductsByCategory } from '../data/productCatalog';
-import type { InoxProduct, RouteHref } from '../types/site';
+import type { InoxProduct } from '../types/site';
 import { RuleHeading } from '../components/sections/RuleHeading';
 import { ValuesGrid } from '../components/about/ValuesGrid';
 import { InoxProductCard } from '../components/cards/InoxProductCard';
@@ -15,10 +15,9 @@ const PRODUCTS_PER_CATEGORY = 1;
 
 interface HomePageProps {
   products: InoxProduct[];
-  onNavigate: (href: RouteHref) => void;
 }
 
-export function HomePage({ products, onNavigate }: HomePageProps) {
+export function HomePage({ products }: HomePageProps) {
   const popularProducts = products.filter((product) => product.popular).slice(0, MAX_POPULAR_PRODUCTS);
   const productCategories = groupProductsByCategory(products)
     .slice(0, MAX_PRODUCT_CATEGORIES)
@@ -32,6 +31,18 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
     <>
       <HeroBannerCarousel />
 
+      <section className={`${styles.servicesSection} section`} aria-labelledby="services-title">
+        <div className="container">
+          <RuleHeading id="services-title" title="LĨNH VỰC HOẠT ĐỘNG" />
+          <p className={styles.serviceIntro}>
+            Từ gia công chi tiết đến thi công hoàn thiện, mỗi lĩnh vực là một cách Tân Hoàng Phát biến yêu cầu kỹ thuật thành sản phẩm có giá trị sử dụng lâu dài.
+          </p>
+          <div className={styles.serviceRail}>
+            {serviceAreas.map((service) => <ServiceCard key={service.slug} service={service} />)}
+          </div>
+        </div>
+      </section>
+
       {popularProducts.length > 0 && (
         <section className={`${styles.popularSection} section`} aria-labelledby="popular-products-title">
           <div className="container">
@@ -42,7 +53,7 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
               </div>
             </div>
             <div className={styles.productGrid}>
-              {popularProducts.map((product) => <InoxProductCard key={product.slug} product={product} onNavigate={onNavigate} />)}
+              {popularProducts.map((product) => <InoxProductCard key={product.slug} product={product} />)}
             </div>
           </div>
         </section>
@@ -58,23 +69,11 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
           </div>
           {categoryPreviewProducts.length > 0 ? (
             <div className={styles.productGrid}>
-              {categoryPreviewProducts.map((product) => <InoxProductCard key={product.slug} product={product} onNavigate={onNavigate} />)}
+              {categoryPreviewProducts.map((product) => <InoxProductCard key={product.slug} product={product} />)}
             </div>
           ) : (
             <p className={styles.emptyProducts}>Danh mục sản phẩm đang được cập nhật.</p>
           )}
-        </div>
-      </section>
-
-      <section className={`${styles.servicesSection} section`} aria-labelledby="services-title">
-        <div className="container">
-          <RuleHeading id="services-title" title="LĨNH VỰC HOẠT ĐỘNG" />
-          <p className={styles.serviceIntro}>
-            Từ gia công chi tiết đến thi công hoàn thiện, mỗi lĩnh vực là một cách Tân Hoàng Phát biến yêu cầu kỹ thuật thành sản phẩm có giá trị sử dụng lâu dài.
-          </p>
-          <div className={styles.serviceRail}>
-            {serviceAreas.map((service) => <ServiceCard key={service.slug} service={service} />)}
-          </div>
         </div>
       </section>
 

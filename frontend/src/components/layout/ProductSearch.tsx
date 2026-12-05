@@ -2,20 +2,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { Search, X } from 'lucide-react';
 import { searchProducts } from '../../data/productCatalog';
-import type { InoxProduct, RouteHref } from '../../types/site';
+import type { InoxProduct } from '../../types/site';
 import { siteHref } from '../../utils/routing';
 import styles from './ProductSearch.module.css';
 
 interface ProductSearchProps {
   id: string;
   products: InoxProduct[];
-  onNavigate: (href: RouteHref) => void;
   isEnabled?: boolean;
 }
 
 const maxSuggestions = 5;
 
-export function ProductSearch({ id, products, onNavigate, isEnabled = true }: ProductSearchProps) {
+export function ProductSearch({ id, products, isEnabled = true }: ProductSearchProps) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -42,17 +41,22 @@ export function ProductSearch({ id, products, onNavigate, isEnabled = true }: Pr
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [isOpen]);
 
-  const openProduct = (product: InoxProduct) => {
+  const closeSuggestions = () => {
     setIsOpen(false);
     setQuery('');
     setActiveIndex(-1);
-    onNavigate(product.path);
+  };
+
+  /** Detail pages open in a new tab so the current page keeps its search state. */
+  const openProductInNewTab = (product: InoxProduct) => {
+    closeSuggestions();
+    window.open(siteHref(product.path), '_blank', 'noopener,noreferrer');
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const product = options[activeIndex] ?? options[0];
-    if (product) openProduct(product);
+    if (product) openProductInNewTab(product);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -128,13 +132,12 @@ export function ProductSearch({ id, products, onNavigate, isEnabled = true }: Pr
                   id={`${id}-option-${index}`}
                   className={`${styles.suggestion} ${activeIndex === index ? styles.suggestionActive : ''}`}
                   href={siteHref(product.path)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   role="option"
                   aria-selected={activeIndex === index}
                   onMouseEnter={() => setActiveIndex(index)}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    openProduct(product);
-                  }}
+                  onClick={closeSuggestions}
                 >
                   <span className={styles.suggestionTitle}>{product.title}</span>
                   <span className={styles.suggestionCategory}>{product.category}</span>

@@ -1,3 +1,8 @@
+/* Keep the intro copy on the contact page's single body size. */
+.hero :global(.lead) {
+  font-size: var(--size-contact-body);
+}
+
 .heroAvailability {
   display: flex;
   align-items: center;
@@ -9,7 +14,7 @@
 
 .heroAvailability span {
   color: var(--color-muted);
-  font-size: 0.84rem;
+  font-size: var(--size-contact-body);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -39,7 +44,7 @@
 .note span {
   flex: 0 0 auto;
   color: var(--color-black);
-  font-size: 0.8rem;
+  font-size: var(--size-contact-body);
   font-weight: 700;
 }
 
@@ -47,7 +52,7 @@
   max-width: 70ch;
   margin: 0;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: var(--size-contact-body);
 }
 
 @media (max-width: 860px) {

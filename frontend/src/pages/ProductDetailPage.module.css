@@ -1,3 +1,9 @@
+/* The hero only carries the breadcrumb here, so it is pulled tight to the product. */
+.compactHero {
+  --page-hero-padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+  --page-hero-breadcrumb-gap: 0;
+}
+
 .detailSection {
   padding-top: 0;
 }
@@ -40,7 +46,7 @@
   min-width: 0;
 }
 
-.productCopy h2 {
+.productCopy h1 {
   max-width: 18ch;
   margin: 0;
   color: var(--color-black);

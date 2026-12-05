@@ -55,7 +55,7 @@ export function AppRouter() {
 
     switch (path) {
       case '/':
-        return <HomePage products={products} onNavigate={handleNavigate} />;
+        return <HomePage products={products} />;
       case '/linh-vuc-hoat-dong':
         return <AreasPage onNavigate={handleNavigate} />;
       case '/lien-he':

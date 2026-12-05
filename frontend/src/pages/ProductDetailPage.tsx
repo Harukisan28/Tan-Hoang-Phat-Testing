@@ -16,11 +16,7 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
 
   return (
     <>
-      <PageHero
-        title={product.title}
-        currentLabel={product.title}
-        onNavigate={onNavigate}
-      />
+      <PageHero currentLabel="Sản phẩm" onNavigate={onNavigate} className={styles.compactHero} />
 
       <section className={`${styles.detailSection} section`} aria-labelledby="product-detail-title">
         <div className="container">
@@ -31,7 +27,7 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
             </figure>
             <div className={styles.productCopy}>
               <p className="eyebrow">{product.category}</p>
-              <h2 id="product-detail-title">{product.title}</h2>
+              <h1 id="product-detail-title">{product.title}</h1>
               {details.intro.length > 0 && (
                 <p className={styles.description}>{details.intro.join(' ')}</p>
               )}

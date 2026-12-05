@@ -88,7 +88,7 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
     setIsDesktopProductsOpen(true);
   };
 
-  const handleNavigate = (href: RouteHref) => {
+  const closeMenus = () => {
     const shouldReturnFocus = isMenuOpen;
     setIsMenuOpen(false);
     setIsDesktopProductsOpen(false);
@@ -96,9 +96,17 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
     setActiveDesktopCategory(null);
     setActiveMobileCategory(null);
     if (shouldReturnFocus) menuButtonRef.current?.focus();
+  };
+
+  const handleNavigate = (href: RouteHref) => {
+    closeMenus();
     navigateTo(href);
   };
 
+  /**
+   * Product links open the detail page in a new tab, so the menu is only closed
+   * here and the browser handles the navigation.
+   */
   const renderProductLinks = (className: string, categoryProducts: InoxProduct[], tabIndex?: number) => categoryProducts.map((product) => {
     const href = product.path;
     return (
@@ -106,11 +114,10 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
         key={product.slug}
         className={className}
         href={siteHref(href)}
+        target="_blank"
+        rel="noopener noreferrer"
         tabIndex={tabIndex}
-        onClick={(event) => {
-          event.preventDefault();
-          handleNavigate(href);
-        }}
+        onClick={closeMenus}
       >
         {product.title}
         <ArrowUpRight aria-hidden="true" size={15} />
@@ -127,7 +134,7 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
               <img src={siteAsset('/assets/tan-hoang-phat-logo.jpeg')} alt="Logo Tân Hoàng Phát" />
             </a>
             <div className={styles.mastheadSearch}>
-              <ProductSearch id="desktop-product-search" products={products} onNavigate={handleNavigate} />
+              <ProductSearch id="desktop-product-search" products={products} />
             </div>
             <div className={styles.mastheadContact}>
               <a className={styles.hotline} href={`tel:${companyProfile.phone}`}>

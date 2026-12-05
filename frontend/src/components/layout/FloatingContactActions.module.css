@@ -4,12 +4,14 @@
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
-  justify-items: end;
+  /* A single shared column keeps both buttons exactly the same width. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
 }
 
 .action {
   display: inline-flex;
+  width: 100%;
   min-height: 48px;
   align-items: center;
   justify-content: center;
@@ -53,15 +55,15 @@
 
 @media (max-width: 760px) {
   .actions {
-    grid-auto-flow: column;
-    grid-template-columns: max-content max-content;
+    width: min(15rem, calc(100vw - 1.5rem));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
     right: max(0.75rem, env(safe-area-inset-right));
     bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
   .action {
-    padding-inline: 0.8rem;
+    padding-inline: 0.6rem;
   }
 
   .desktopLabel {

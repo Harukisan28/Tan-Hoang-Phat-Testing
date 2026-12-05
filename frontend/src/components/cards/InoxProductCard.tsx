@@ -1,27 +1,25 @@
 import { ArrowUpRight } from 'lucide-react';
-import type { InoxProduct, RouteHref } from '../../types/site';
+import type { InoxProduct } from '../../types/site';
 import { siteHref } from '../../utils/routing';
 import { ResponsiveImage } from '../ui/ResponsiveImage';
 import styles from './InoxProductCard.module.css';
 
 interface InoxProductCardProps {
   product: InoxProduct;
-  onNavigate: (href: RouteHref) => void;
 }
 
-export function InoxProductCard({ product, onNavigate }: InoxProductCardProps) {
+/** Product cards always open the detail page in a new tab so the catalogue stays open. */
+export function InoxProductCard({ product }: InoxProductCardProps) {
   return (
     <a
       className={styles.card}
       href={siteHref(product.path)}
-      aria-label={`Xem chi tiết ${product.title}`}
-      onClick={(event) => {
-        event.preventDefault();
-        onNavigate(product.path);
-      }}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Xem chi tiết ${product.title} (mở tab mới)`}
     >
       <div className={styles.media}>
-        <ResponsiveImage src={product.imageUrl} alt={product.imageAlt} sizes="(max-width: 700px) 100vw, 50vw" />
+        <ResponsiveImage src={product.imageUrl} alt={product.imageAlt} sizes="(max-width: 700px) 50vw, 20vw" />
       </div>
       <div className={styles.content}>
         <h3>{product.title}</h3>

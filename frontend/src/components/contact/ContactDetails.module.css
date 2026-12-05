@@ -7,21 +7,24 @@
 
 .details :global(.eyebrow) {
   color: var(--color-gold-300);
+  font-size: var(--size-contact-body);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .details h2 {
   max-width: 15ch;
   margin: 0;
-  font-size: clamp(1.8rem, 3.3vw, 2.8rem);
+  font-size: var(--size-contact-heading);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 .copy {
   max-width: 43ch;
   margin: 0.9rem 0 1.8rem;
   color: rgba(255, 255, 255, 0.78);
+  font-size: var(--size-contact-body);
 }
 
 .details ul {
@@ -53,13 +56,13 @@
 .details a,
 .details p {
   display: block;
+  font-size: var(--size-contact-body);
 }
 
 .details small {
   margin-bottom: 0.15rem;
   color: rgba(255, 255, 255, 0.65);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .details a,
@@ -67,7 +70,7 @@
   min-width: 0;
   margin: 0;
   color: var(--color-white);
-  font-size: 0.92rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 

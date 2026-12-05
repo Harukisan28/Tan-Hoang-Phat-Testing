@@ -17,6 +17,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         description="Bạn đang có một bản vẽ, một yêu cầu gia công hoặc một hạng mục cần triển khai? Hãy gửi thông tin để chúng tôi có cơ hội đồng hành."
         currentLabel="Liên hệ"
         onNavigate={onNavigate}
+        className={styles.hero}
       >
         <div className={styles.heroAvailability}><Clock3 aria-hidden="true" size={21} /><span>Phản hồi trong giờ<br />hành chính</span></div>
       </PageHero>
