@@ -1,90 +1,104 @@
-import { companyProfile, serviceAreas } from '../data/siteData';
-import { groupProductsByCategory } from '../data/productCatalog';
-import type { InoxProduct } from '../types/site';
-import { RuleHeading } from '../components/sections/RuleHeading';
-import { ValuesGrid } from '../components/about/ValuesGrid';
-import { InoxProductCard } from '../components/cards/InoxProductCard';
+import { ArrowRight } from 'lucide-react';
+import { companyIntro, companyProfile, serviceAreas } from '../data/siteData';
+import type { RouteHref } from '../types/site';
+import { siteAsset, siteHref } from '../utils/routing';
+import { Reveal } from '../components/ui/Reveal';
+import { ButtonLink } from '../components/ui/ButtonLink';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { HeroBannerCarousel } from '../components/home/HeroBannerCarousel';
+import { PillarCards } from '../components/home/PillarCards';
 import { ProofStrip } from '../components/home/ProofStrip';
 import styles from './HomePage.module.css';
 
-const MAX_POPULAR_PRODUCTS = 5;
-const MAX_PRODUCT_CATEGORIES = 5;
-const PRODUCTS_PER_CATEGORY = 1;
-
 interface HomePageProps {
-  products: InoxProduct[];
+  onNavigate: (href: RouteHref) => void;
 }
 
-export function HomePage({ products }: HomePageProps) {
-  const popularProducts = products.filter((product) => product.popular).slice(0, MAX_POPULAR_PRODUCTS);
-  const productCategories = groupProductsByCategory(products)
-    .slice(0, MAX_PRODUCT_CATEGORIES)
-    .map(({ category, products: categoryProducts }) => ({
-      category,
-      products: categoryProducts.slice(0, PRODUCTS_PER_CATEGORY),
-    }));
-  const categoryPreviewProducts = productCategories.flatMap(({ products: categoryProducts }) => categoryProducts);
+export function HomePage({ onNavigate }: HomePageProps) {
+  const goTo = (href: RouteHref) => (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    onNavigate(href);
+  };
 
   return (
     <>
       <HeroBannerCarousel />
 
-      <section className={`${styles.servicesSection} section`} aria-labelledby="services-title">
+      <section className={styles.introSection} aria-labelledby="intro-title">
         <div className="container">
-          <RuleHeading id="services-title" title="LĨNH VỰC HOẠT ĐỘNG" />
-          <p className={styles.serviceIntro}>
-            Từ gia công chi tiết đến thi công hoàn thiện, mỗi lĩnh vực là một cách Tân Hoàng Phát biến yêu cầu kỹ thuật thành sản phẩm có giá trị sử dụng lâu dài.
-          </p>
-          <div className={styles.serviceRail}>
-            {serviceAreas.map((service) => <ServiceCard key={service.slug} service={service} />)}
+          <div className={styles.introGrid}>
+            <Reveal className={styles.introCopy}>
+              <p className="eyebrow">{companyIntro.eyebrow}</p>
+              <h2 id="intro-title" className={styles.introTitle}>{companyIntro.title}</h2>
+              {companyIntro.paragraphs.map((paragraph) => (
+                <p className={styles.introParagraph} key={paragraph}>{paragraph}</p>
+              ))}
+            </Reveal>
+
+            <Reveal delay={140} className={styles.introMedia}>
+              <figure>
+                <img src={siteAsset(companyIntro.imageUrl)} alt={companyIntro.imageAlt} loading="eager" decoding="async" />
+                <figcaption>
+                  <span>Xưởng sản xuất</span>
+                  {companyProfile.workshop}
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {popularProducts.length > 0 && (
-        <section className={`${styles.popularSection} section`} aria-labelledby="popular-products-title">
-          <div className="container">
-            <div className={styles.sectionHeader}>
+      <section className={`${styles.areasSection} section`} aria-labelledby="business-areas-title">
+        <div className="container">
+          <Reveal>
+            <div className={styles.areasHeader}>
               <div>
-                <h2 id="popular-products-title" className={`section-heading ${styles.productHeading}`}>Sản phẩm nổi bật</h2>
-                <p className="lead">Những sản phẩm được Tân Hoàng Phát giới thiệu nổi bật.</p>
+                <h2 id="business-areas-title" className={styles.areasHeading}>Lĩnh vực kinh doanh</h2>
+                <p className="lead">
+                  Tân Hoàng Phát triển khai năm nhóm công việc, từ gia công chi tiết tại xưởng đến lắp đặt hoàn thiện tại công trình.
+                </p>
               </div>
+              <a className={styles.areasLink} href={siteHref('/san-pham')} onClick={goTo('/san-pham')}>
+                Sản phẩm theo từng nhóm
+                <ArrowRight aria-hidden="true" size={17} />
+              </a>
             </div>
-            <div className={styles.productGrid}>
-              {popularProducts.map((product) => <InoxProductCard key={product.slug} product={product} />)}
+          </Reveal>
+          <Reveal delay={120}>
+            <div className={styles.areaRail}>
+              {serviceAreas.map((service) => <ServiceCard key={service.slug} service={service} />)}
             </div>
-          </div>
-        </section>
-      )}
-
-      <section className={`${styles.productsSection} section`} aria-labelledby="products-title">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 id="products-title" className={`section-heading ${styles.productHeading}`}>Sản phẩm tiêu biểu</h2>
-              <p className="lead">Khám phá đầy đủ các sản phẩm được sắp xếp theo danh mục.</p>
-            </div>
-          </div>
-          {categoryPreviewProducts.length > 0 ? (
-            <div className={styles.productGrid}>
-              {categoryPreviewProducts.map((product) => <InoxProductCard key={product.slug} product={product} />)}
-            </div>
-          ) : (
-            <p className={styles.emptyProducts}>Danh mục sản phẩm đang được cập nhật.</p>
-          )}
+          </Reveal>
         </div>
       </section>
 
-      <section className={styles.valuesSection} aria-labelledby="core-values-title">
+      <section className={`${styles.directionSection} section`} aria-label="Tầm nhìn, sứ mệnh và giá trị cốt lõi">
         <div className="container">
-          <h2 id="core-values-title">GIÁ TRỊ CỐT LÕI</h2>
-          <ValuesGrid dark />
+          <PillarCards />
         </div>
       </section>
 
       <ProofStrip />
+
+      <section className={styles.ctaSection} aria-labelledby="home-cta-title">
+        <div className="container">
+          <Reveal className={styles.ctaInner}>
+            <div>
+              <h2 id="home-cta-title" className={styles.ctaTitle}>Có bản vẽ hoặc hạng mục cần gia công?</h2>
+              <p className={styles.ctaCopy}>
+                Gửi kèm kích thước, vật liệu mong muốn hoặc hình ảnh hiện trạng để Tân Hoàng Phát phản hồi phương án và tiến độ.
+              </p>
+            </div>
+            <div className={styles.ctaActions}>
+              <ButtonLink href="/lien-he" variant="light" onNavigate={onNavigate}>Gửi yêu cầu</ButtonLink>
+              <a className={styles.ctaPhone} href={`tel:${companyProfile.phone}`}>
+                Hotline {companyProfile.phone}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <p className={styles.screenReaderNote}>{companyProfile.name} — {companyProfile.tagline}</p>
     </>
   );

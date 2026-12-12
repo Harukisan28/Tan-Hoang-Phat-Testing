@@ -28,6 +28,18 @@
   height: 13px;
 }
 
+.breadcrumbLink {
+  color: var(--color-muted);
+  font-weight: 600;
+  transition: color var(--motion-standard);
+}
+
+.breadcrumbLink:hover {
+  color: var(--color-green-800);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.35fr);

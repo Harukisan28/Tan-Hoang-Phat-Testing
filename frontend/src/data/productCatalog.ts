@@ -192,6 +192,12 @@ export interface ProductCategory {
   products: InoxProduct[];
 }
 
+/** URL-safe slug for a category name, used by `/san-pham/danh-muc/<slug>`. */
+export const productCategorySlug = (category: string): string => normalizeSlug(category) || 'khac';
+
+export const findCategoryBySlug = (categories: ProductCategory[], slug: string): ProductCategory | null =>
+  categories.find((category) => productCategorySlug(category.category) === slug) ?? null;
+
 export function groupProductsByCategory(products: InoxProduct[]): ProductCategory[] {
   const groupedProducts = new Map<string, InoxProduct[]>();
 

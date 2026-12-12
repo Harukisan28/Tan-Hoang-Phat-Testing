@@ -16,7 +16,12 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
 
   return (
     <>
-      <PageHero currentLabel="Sản phẩm" onNavigate={onNavigate} className={styles.compactHero} />
+      <PageHero
+        currentLabel={product.category}
+        parents={[{ label: 'Sản phẩm', href: '/san-pham' }]}
+        onNavigate={onNavigate}
+        className={styles.compactHero}
+      />
 
       <section className={`${styles.detailSection} section`} aria-labelledby="product-detail-title">
         <div className="container">

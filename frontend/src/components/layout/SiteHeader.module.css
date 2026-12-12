@@ -5,6 +5,8 @@
   background: var(--color-white);
 }
 
+/* --------------------------------------------------------------- Masthead */
+
 .mainBar {
   border-bottom: 1px solid var(--color-line);
   background: var(--color-white);
@@ -110,6 +112,8 @@
   mix-blend-mode: multiply;
 }
 
+/* ------------------------------------------------------------ Navigation */
+
 .navBar {
   min-height: 62px;
   border-bottom: 1px solid var(--color-green-800);
@@ -159,7 +163,6 @@
   padding-inline: 0.9rem;
 }
 
-
 .homeLink svg {
   width: 1.65rem;
   height: 1.65rem;
@@ -204,11 +207,8 @@
   align-items: center;
 }
 
-
 .productsTrigger {
   padding: 0 0.85rem;
-  border: 0;
-  background: transparent;
   cursor: pointer;
   font-family: inherit;
   font-size: 1.1875rem;
@@ -229,123 +229,148 @@
   transform: rotate(180deg);
 }
 
-.productsDropdown {
+/* --------------------------------------------------- Products mega menu */
+
+.megaMenu {
   position: absolute;
   z-index: 30;
   top: 100%;
   left: 0;
-  display: grid;
-  grid-template-columns: minmax(9rem, 0.9fr) minmax(0, 1.3fr);
-  width: min(32rem, calc(100vw - 2rem));
-  max-height: min(70vh, 30rem);
-  overflow: hidden;
+  display: flex;
+  width: min(56rem, calc(100vw - 6rem));
+  flex-direction: column;
   border: 1px solid var(--color-line);
   background: var(--color-white);
   box-shadow: var(--shadow-card);
-  color: var(--color-black);
+  color: var(--color-ink);
 }
 
-.productsDropdown[hidden] {
+.megaMenu[hidden] {
   display: none;
 }
 
-.productCategoryList {
-  min-width: 0;
-  overflow-y: auto;
-  padding: 0.35rem;
-  border-right: 1px solid var(--color-line);
-}
-
-.productCategoryButton {
+.megaHeader {
   display: flex;
-  width: 100%;
-  min-height: 46px;
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
-  padding: 0.65rem 0.7rem;
-  border: 0;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
   border-bottom: 1px solid var(--color-line);
-  background: transparent;
-  color: var(--color-ink);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-align: left;
-  transition: color var(--motion-standard), background var(--motion-standard);
+  background: var(--color-surface);
 }
 
-.productCategoryButton:last-child {
-  border-bottom: 0;
-}
-
-.productCategoryButton svg {
-  flex: 0 0 auto;
-  color: var(--color-green-700);
-}
-
-.productCategoryButton:hover,
-.productCategoryButton:focus-visible,
-.productCategoryButtonActive {
-  background: var(--color-green-100);
-  color: var(--color-green-800);
-}
-
-.productsCategoryPanel {
-  min-width: 0;
-  overflow-y: auto;
-  padding: 0.4rem;
-}
-
-.productsCategoryHeading {
+.megaHeader p {
   margin: 0;
-  padding: 0.65rem 0.7rem 0.45rem;
   color: var(--color-green-800);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.productsSubmenu {
-  display: grid;
-}
-
-.productsCategoryEmpty {
-  margin: 0;
-  padding: 0.7rem;
-  color: var(--color-muted);
+  font-family: var(--font-heading);
   font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.productDropdownLink {
-  display: flex;
-  min-height: 46px;
+.megaHeader a {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 0.8rem;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: color var(--motion-standard), background var(--motion-standard);
+  gap: 0.25rem;
+  color: var(--color-green-800);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.productDropdownLink:last-child {
-  border-bottom: 0;
-}
-
-.productDropdownLink svg {
-  flex: 0 0 auto;
+.megaHeader a:hover {
   color: var(--color-green-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.productDropdownLink:hover,
-.productDropdownLink:focus-visible {
+/* Categories run across the panel; every product of a category sits under its name. */
+.megaColumns {
+  display: grid;
+  max-height: min(68vh, 27rem);
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1rem 0.75rem;
+}
+
+.megaColumn {
+  min-width: 0;
+  padding-block: 0.7rem;
+}
+
+.megaColumn + .megaColumn {
+  border-top: 1px solid var(--color-line);
+}
+
+.megaCategoryLink {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--color-green-800);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.megaCategoryLink span {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.megaCategoryLink:hover,
+.megaCategoryLink:focus-visible {
+  color: var(--color-green-700);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+/* Products of a category sit directly below its name and flow into as many columns as fit. */
+.megaProductList {
+  display: grid;
+  gap: 0 0.9rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.megaProductList li {
+  min-width: 0;
+}
+
+.megaProductLink {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.28rem 0.45rem;
+  border-left: 2px solid transparent;
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background var(--motion-standard), border-color var(--motion-standard), color var(--motion-standard);
+}
+
+.megaProductLink:hover,
+.megaProductLink:focus-visible {
+  border-left-color: var(--color-green-700);
   background: var(--color-green-100);
   color: var(--color-green-800);
 }
 
+/* --------------------------------------------------------- Mobile toggle */
 
 .menuButton {
   display: none;
@@ -419,8 +444,7 @@
     transform: translateY(0);
   }
 
-  .mobileNavLink,
-  .mobileProductsTrigger {
+  .mobileNavLink {
     display: flex;
     min-height: 58px;
     min-width: 0;
@@ -434,111 +458,9 @@
     text-transform: uppercase;
   }
 
-  .mobileProductsTrigger {
-    width: 100%;
-    padding: 0;
-    border-top: 0;
-    border-right: 0;
-    border-left: 0;
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: inherit;
-    text-align: left;
-  }
-
-  .mobileProductsTriggerOpen,
   .mobileNavLinkActive,
-  .mobileNavLink:hover,
-  .mobileProductsTrigger:hover {
+  .mobileNavLink:hover {
     color: var(--color-green-500);
-  }
-
-  .mobileProductsTrigger svg {
-    flex: 0 0 auto;
-    transition: transform var(--motion-standard);
-  }
-
-  .mobileProductsChevronOpen {
-    transform: rotate(180deg);
-  }
-
-.mobileProductsDropdown {
-    display: grid;
-    max-height: min(48vh, 22rem);
-    overflow-y: auto;
-    padding-left: 0.65rem;
-    border-left: 2px solid var(--color-green-700);
-  }
-
-  .mobileProductsDropdown[hidden],
-  .mobileCategoryProducts[hidden] {
-    display: none;
-  }
-
-  .mobileCategoryButton {
-    display: flex;
-    width: 100%;
-    min-height: 46px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-    padding: 0.6rem 0.75rem;
-    border: 0;
-    border-bottom: 1px solid var(--color-line);
-    background: transparent;
-    color: var(--color-ink);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  .mobileCategoryButton svg {
-    flex: 0 0 auto;
-    color: var(--color-green-700);
-    transition: transform var(--motion-standard);
-  }
-
-  .mobileCategoryButtonActive,
-  .mobileCategoryButton:hover,
-  .mobileCategoryButton:focus-visible {
-    color: var(--color-green-800);
-  }
-
-  .mobileCategoryProducts {
-    display: grid;
-    padding-left: 0.6rem;
-    border-left: 1px solid var(--color-line);
-  }
-
-  .mobileProductLink {
-    display: flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-    padding: 0.6rem 0.75rem;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  .mobileProductLink:last-child {
-    border-bottom: 0;
-  }
-
-  .mobileProductLink svg {
-    flex: 0 0 auto;
-    color: var(--color-green-500);
-  }
-
-  .mobileProductLink:hover,
-  .mobileProductLink:focus-visible {
-    background: var(--color-green-100);
-    color: var(--color-green-800);
   }
 
   .mobileArrow {

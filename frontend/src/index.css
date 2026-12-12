@@ -267,17 +267,6 @@
     color: var(--color-gold-500);
   }
 
-  .reveal {
-    animation: none;
-  }
-
-  .delay-1,
-  .delay-2,
-  .delay-3,
-  .delay-4 {
-    animation-delay: 0ms;
-  }
-
   .sr-only {
     position: absolute;
     width: 1px;

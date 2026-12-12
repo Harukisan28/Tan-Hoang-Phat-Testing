@@ -1,4 +1,11 @@
-import type { CompanyProfile, InoxProduct, MaterialReference, NavItem, ServiceArea, ValueItem } from '../types/site';
+import type {
+  CompanyProfile,
+  InoxProduct,
+  MaterialReference,
+  NavItem,
+  PillarCard,
+  ServiceArea,
+} from '../types/site';
 
 export const companyProfile: CompanyProfile = {
   name: 'Tân Hoàng Phát',
@@ -15,29 +22,42 @@ export const companyProfile: CompanyProfile = {
 
 export const navItems: NavItem[] = [
   { label: 'Trang chủ', href: '/' },
+  { label: 'Sản phẩm', href: '/san-pham' },
   { label: 'Liên hệ', href: '/lien-he' },
 ];
 
-export const values: ValueItem[] = [
+export const companyIntro: {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  imageUrl: string;
+  imageAlt: string;
+} = {
+  eyebrow: 'Về Tân Hoàng Phát',
+  title: 'Xưởng cơ khí inox tại Hà Nội, nhận gia công theo bản vẽ.',
+  paragraphs: [
+    'Công ty TNHH Tân Hoàng Phát thiết kế, gia công và lắp đặt sản phẩm cơ khí, inox theo yêu cầu. Công việc bắt đầu từ bản vẽ hoặc hiện trạng thực tế tại công trình, sau đó được xử lý tại xưởng trước khi đưa tới nơi sử dụng.',
+    'Chúng tôi tập trung vào những hạng mục cần đúng kích thước, chắc kết cấu và thuận tiện vệ sinh: sản phẩm inox, kết cấu thép, băng tải, kệ giá cùng vật tư cơ khí đi kèm.',
+  ],
+  imageUrl: '/assets/tan-hoang-phat-factory.png',
+  imageAlt: 'Xưởng sản xuất của Tân Hoàng Phát tại Hà Nội',
+};
+
+export const pillarCards: PillarCard[] = [
   {
-    title: 'Chất lượng',
-    description: 'Cam kết sản phẩm đạt tiêu chuẩn kỹ thuật cao, bền bỉ và an toàn.',
-    icon: 'shield',
+    title: 'Tầm nhìn',
+    icon: 'vision',
+    body: 'Trở thành xưởng cơ khí inox được các nhà thầu và nhà máy tại miền Bắc chọn làm đối tác gia công quen thuộc, giữ được sự ổn định về chất lượng khi số lượng đơn hàng tăng.',
   },
   {
-    title: 'Uy tín',
-    description: 'Đặt chữ tín lên hàng đầu, luôn đảm bảo tiến độ và đúng cam kết.',
-    icon: 'gear',
+    title: 'Sứ mệnh',
+    icon: 'mission',
+    body: 'Biến yêu cầu vận hành của khách hàng thành sản phẩm cơ khí lắp vừa vị trí, chịu được cách sử dụng thực tế và không tạo thêm việc cho người vận hành.',
   },
   {
-    title: 'Chuyên nghiệp',
-    description: 'Đội ngũ kỹ thuật giàu kinh nghiệm, máy móc hiện đại, quy trình tối ưu.',
-    icon: 'users',
-  },
-  {
-    title: 'Đồng hành',
-    description: 'Lắng nghe – tư vấn – hỗ trợ khách hàng trong suốt quá trình hợp tác.',
-    icon: 'handshake',
+    title: 'Giá trị cốt lõi',
+    icon: 'values',
+    body: 'Chất lượng, uy tín, chuyên nghiệp và đồng hành là bốn nguyên tắc chi phối cách Tân Hoàng Phát nhận đơn, gia công và bàn giao sản phẩm.',
   },
 ];
 

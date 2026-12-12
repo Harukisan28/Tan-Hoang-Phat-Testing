@@ -8,7 +8,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <article className={`${styles.card} reveal`}>
+    <article className={styles.card}>
       <div className={styles.media}>
         <ResponsiveImage src={service.imageUrl} alt={service.imageAlt} sizes="(max-width: 760px) 76vw, (max-width: 1100px) 33vw, 20vw" />
       </div>

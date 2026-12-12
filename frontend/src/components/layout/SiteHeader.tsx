@@ -1,9 +1,9 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronRight, House, Mail, Menu, PhoneCall, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronRight, House, Mail, Menu, PhoneCall, X } from 'lucide-react';
 import { companyProfile, navItems } from '../../data/siteData';
-import { groupProductsByCategory } from '../../data/productCatalog';
+import { groupProductsByCategory, productCategorySlug } from '../../data/productCatalog';
 import type { InoxProduct, RouteHref, RoutePath } from '../../types/site';
-import { navigateTo, siteAsset, siteHref } from '../../utils/routing';
+import { navigateTo, productCategoryPath, siteAsset, siteHref } from '../../utils/routing';
 import { ProductSearch } from './ProductSearch';
 import styles from './SiteHeader.module.css';
 
@@ -12,40 +12,32 @@ interface SiteHeaderProps {
   products: InoxProduct[];
 }
 
+const isProductsPath = (path: RoutePath) => path === '/san-pham' || path.startsWith('/san-pham/');
+
 export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDesktopProductsOpen, setIsDesktopProductsOpen] = useState(false);
-  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
-  const [activeDesktopCategory, setActiveDesktopCategory] = useState<string | null>(null);
-  const [activeMobileCategory, setActiveMobileCategory] = useState<string | null>(null);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const menuPanelRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const desktopProductsRef = useRef<HTMLDivElement>(null);
-  const desktopProductsTriggerRef = useRef<HTMLButtonElement>(null);
+  const productsRef = useRef<HTMLDivElement>(null);
+  const productsTriggerRef = useRef<HTMLAnchorElement>(null);
   const skipProductsOpenOnFocusRef = useRef(false);
   const productCategories = useMemo(() => groupProductsByCategory(products), [products]);
-  const desktopCategory = productCategories.find(({ category }) => category === activeDesktopCategory) ?? null;
 
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    const firstLink = menuPanelRef.current?.querySelector<HTMLAnchorElement>('a');
-    firstLink?.focus();
+    menuPanelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsMenuOpen(false);
-        setIsMobileProductsOpen(false);
-        setActiveMobileCategory(null);
-        menuButtonRef.current?.focus();
-      }
+      if (event.key !== 'Escape') return;
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
     };
 
     const handlePointerDown = (event: PointerEvent) => {
       if (menuPanelRef.current?.contains(event.target as Node) || menuButtonRef.current?.contains(event.target as Node)) return;
       setIsMenuOpen(false);
-      setIsMobileProductsOpen(false);
-      setActiveMobileCategory(null);
       menuButtonRef.current?.focus();
     };
 
@@ -58,22 +50,17 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   }, [isMenuOpen]);
 
   useEffect(() => {
-    if (!isDesktopProductsOpen) return;
+    if (!isProductsOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        skipProductsOpenOnFocusRef.current = document.activeElement !== desktopProductsTriggerRef.current;
-        setIsDesktopProductsOpen(false);
-        setActiveDesktopCategory(null);
-        desktopProductsTriggerRef.current?.focus();
-      }
+      if (event.key !== 'Escape') return;
+      skipProductsOpenOnFocusRef.current = document.activeElement !== productsTriggerRef.current;
+      setIsProductsOpen(false);
+      productsTriggerRef.current?.focus();
     };
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!desktopProductsRef.current?.contains(event.target as Node)) {
-        setIsDesktopProductsOpen(false);
-        setActiveDesktopCategory(null);
-      }
+      if (!productsRef.current?.contains(event.target as Node)) setIsProductsOpen(false);
     };
 
     document.addEventListener('keydown', handleKeyDown);
@@ -82,19 +69,12 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handlePointerDown);
     };
-  }, [isDesktopProductsOpen]);
-
-  const openDesktopProducts = () => {
-    setIsDesktopProductsOpen(true);
-  };
+  }, [isProductsOpen]);
 
   const closeMenus = () => {
     const shouldReturnFocus = isMenuOpen;
     setIsMenuOpen(false);
-    setIsDesktopProductsOpen(false);
-    setIsMobileProductsOpen(false);
-    setActiveDesktopCategory(null);
-    setActiveMobileCategory(null);
+    setIsProductsOpen(false);
     if (shouldReturnFocus) menuButtonRef.current?.focus();
   };
 
@@ -103,34 +83,17 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
     navigateTo(href);
   };
 
-  /**
-   * Product links open the detail page in a new tab, so the menu is only closed
-   * here and the browser handles the navigation.
-   */
-  const renderProductLinks = (className: string, categoryProducts: InoxProduct[], tabIndex?: number) => categoryProducts.map((product) => {
-    const href = product.path;
-    return (
-      <a
-        key={product.slug}
-        className={className}
-        href={siteHref(href)}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={tabIndex}
-        onClick={closeMenus}
-      >
-        {product.title}
-        <ArrowUpRight aria-hidden="true" size={15} />
-      </a>
-    );
-  });
+  const linkTo = (href: RouteHref) => (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    handleNavigate(href);
+  };
 
   return (
     <header className={styles.header}>
       <div className={styles.mainBar}>
         <div className="container">
           <div className={styles.mastheadInner}>
-            <a className={styles.logoLink} href={siteHref('/')} aria-label="Tân Hoàng Phát - Trang chủ" onClick={(event) => { event.preventDefault(); handleNavigate('/'); }}>
+            <a className={styles.logoLink} href={siteHref('/')} aria-label="Tân Hoàng Phát - Trang chủ" onClick={linkTo('/')}>
               <img src={siteAsset('/assets/tan-hoang-phat-logo.jpeg')} alt="Logo Tân Hoàng Phát" />
             </a>
             <div className={styles.mastheadSearch}>
@@ -153,182 +116,150 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
               aria-label={isMenuOpen ? 'Đóng menu' : 'Mở menu'}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
-              onClick={() => {
-                if (isMenuOpen) {
-                  setIsMobileProductsOpen(false);
-                  setActiveMobileCategory(null);
-                }
-                setIsMenuOpen((open) => !open);
-              }}
+              onClick={() => setIsMenuOpen((open) => !open)}
             >
               {isMenuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
             </button>
           </div>
         </div>
       </div>
+
       <div className={styles.navBar}>
         <div className={styles.navInner}>
           <nav className={styles.desktopNav} aria-label="Điều hướng chính">
-            {navItems.map((item) => (
-              item.href === '/' ? (
-                <a
-                  key={item.href}
-                  className={`${styles.navLink} ${styles.homeLink} ${currentPath === '/' ? styles.homeLinkActive : ''}`}
-                  href={siteHref('/')}
-                  aria-label="Trang chủ"
-                  aria-current={currentPath === '/' ? 'page' : undefined}
-                  onClick={(event) => { event.preventDefault(); handleNavigate('/'); }}
-                >
-                  <House aria-hidden="true" size={17} />
-                  <span className="sr-only">{item.label}</span>
-                </a>
-              ) : (
-                <Fragment key={item.href}>
-                  {item.href === '/lien-he' && (
-                    <div
-                      ref={desktopProductsRef}
-                      className={styles.productsItem}
-                      onMouseEnter={openDesktopProducts}
-                      onMouseLeave={(event) => {
-                        if (!event.currentTarget.contains(document.activeElement)) {
-                          setIsDesktopProductsOpen(false);
-                          setActiveDesktopCategory(null);
-                        }
-                      }}
-                      onFocusCapture={() => {
-                        if (skipProductsOpenOnFocusRef.current) {
-                          skipProductsOpenOnFocusRef.current = false;
-                          return;
-                        }
-                        openDesktopProducts();
-                      }}
-                      onBlur={(event) => {
-                        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                          setIsDesktopProductsOpen(false);
-                          setActiveDesktopCategory(null);
-                        }
-                      }}
+            {navItems.map((item) => {
+              if (item.href === '/') {
+                return (
+                  <a
+                    key={item.href}
+                    className={`${styles.navLink} ${styles.homeLink} ${currentPath === '/' ? styles.homeLinkActive : ''}`}
+                    href={siteHref('/')}
+                    aria-label="Trang chủ"
+                    aria-current={currentPath === '/' ? 'page' : undefined}
+                    onClick={linkTo('/')}
+                  >
+                    <House aria-hidden="true" size={17} />
+                    <span className="sr-only">{item.label}</span>
+                  </a>
+                );
+              }
+
+              if (item.href === '/san-pham') {
+                const isActive = isProductsPath(currentPath);
+                return (
+                  <div
+                    key={item.href}
+                    ref={productsRef}
+                    className={styles.productsItem}
+                    onMouseEnter={() => setIsProductsOpen(true)}
+                    onMouseLeave={(event) => {
+                      if (!event.currentTarget.contains(document.activeElement)) setIsProductsOpen(false);
+                    }}
+                    onFocusCapture={() => {
+                      if (skipProductsOpenOnFocusRef.current) {
+                        skipProductsOpenOnFocusRef.current = false;
+                        return;
+                      }
+                      setIsProductsOpen(true);
+                    }}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsProductsOpen(false);
+                    }}
+                  >
+                    <a
+                      ref={productsTriggerRef}
+                      className={`${styles.navLink} ${styles.productsTrigger} ${isActive ? styles.navLinkActive : ''} ${isProductsOpen ? styles.productsTriggerOpen : ''}`.trim()}
+                      href={siteHref('/san-pham')}
+                      aria-expanded={isProductsOpen}
+                      aria-controls="products-mega-menu"
+                      aria-current={currentPath === '/san-pham' ? 'page' : undefined}
+                      onClick={linkTo('/san-pham')}
                     >
-                      <button
-                        ref={desktopProductsTriggerRef}
-                        className={`${styles.navLink} ${styles.productsTrigger} ${isDesktopProductsOpen || currentPath.startsWith('/san-pham/') ? styles.productsTriggerOpen : ''}`}
-                        type="button"
-                        aria-expanded={isDesktopProductsOpen}
-                        aria-controls="featured-products-dropdown"
-                        onClick={() => {
-                          if (isDesktopProductsOpen) {
-                            setIsDesktopProductsOpen(false);
-                            setActiveDesktopCategory(null);
-                          } else {
-                            openDesktopProducts();
-                          }
-                        }}
-                      >
-                        Sản phẩm
-                        <ChevronDown aria-hidden="true" size={14} className={isDesktopProductsOpen ? styles.productChevronOpen : ''} />
-                      </button>
-                      <div id="featured-products-dropdown" className={styles.productsDropdown} role="group" aria-label="Danh mục sản phẩm gia dụng" hidden={!isDesktopProductsOpen}>
-                        <div className={styles.productCategoryList} aria-label="Danh mục sản phẩm">
-                          {productCategories.map((category) => (
-                            <button
-                              key={category.category}
-                              className={`${styles.productCategoryButton} ${desktopCategory?.category === category.category ? styles.productCategoryButtonActive : ''}`}
-                              type="button"
-                              aria-expanded={desktopCategory?.category === category.category}
-                              aria-controls="featured-category-products-panel"
-                              onMouseEnter={() => setActiveDesktopCategory(category.category)}
-                              onFocus={() => setActiveDesktopCategory(category.category)}
-                              onClick={() => setActiveDesktopCategory(category.category)}
-                            >
-                              <span>{category.category}</span>
-                              <ChevronRight aria-hidden="true" size={15} />
-                            </button>
-                          ))}
-                        </div>
-                        <div id="featured-category-products-panel" className={styles.productsCategoryPanel} role="group" aria-label={desktopCategory ? `Sản phẩm: ${desktopCategory.category}` : 'Sản phẩm trong danh mục'}>
-                          {desktopCategory ? (
-                            <>
-                              <p className={styles.productsCategoryHeading}>{desktopCategory.category}</p>
-                              <div className={styles.productsSubmenu}>
-                                {renderProductLinks(styles.productDropdownLink, desktopCategory.products)}
-                              </div>
-                            </>
-                          ) : <p className={styles.productsCategoryEmpty}>Di chuột hoặc chọn danh mục để xem sản phẩm.</p>}
-                        </div>
+                      {item.label}
+                      <ChevronDown aria-hidden="true" size={14} className={isProductsOpen ? styles.productChevronOpen : ''} />
+                    </a>
+
+                    <div id="products-mega-menu" className={styles.megaMenu} hidden={!isProductsOpen}>
+                      <div className={styles.megaHeader}>
+                        <p>Danh mục sản phẩm</p>
+                        <a href={siteHref('/san-pham')} onClick={linkTo('/san-pham')}>
+                          Tất cả sản phẩm
+                          <ChevronRight aria-hidden="true" size={15} />
+                        </a>
+                      </div>
+                      <div className={styles.megaColumns}>
+                        {productCategories.map((category) => {
+                          const href = productCategoryPath(productCategorySlug(category.category));
+                          return (
+                            <div className={styles.megaColumn} key={category.category}>
+                              <a
+                                className={styles.megaCategoryLink}
+                                href={siteHref(href)}
+                                onClick={linkTo(href)}
+                              >
+                                {category.category}
+                                <span>{category.products.length}</span>
+                              </a>
+                              <ul className={styles.megaProductList}>
+                                {category.products.map((product) => (
+                                  <li key={product.slug}>
+                                    <a
+                                      className={styles.megaProductLink}
+                                      href={siteHref(product.path)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title={product.title}
+                                    >
+                                      {product.title}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  )}
-                  <a
-                    className={`${styles.navLink} ${currentPath === item.href ? styles.navLinkActive : ''}`}
-                    href={siteHref(item.href)}
-                    aria-current={currentPath === item.href ? 'page' : undefined}
-                    onClick={(event) => { event.preventDefault(); handleNavigate(item.href); }}
-                  >
-                    {item.label}
-                  </a>
-                </Fragment>
-              )
-            ))}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={item.href}
+                  className={`${styles.navLink} ${currentPath === item.href ? styles.navLinkActive : ''}`.trim()}
+                  href={siteHref(item.href)}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  onClick={linkTo(item.href)}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
         </div>
       </div>
-      <nav ref={menuPanelRef} id="mobile-navigation" className={`${styles.mobileNav} ${isMenuOpen ? styles.mobileNavOpen : ''}`} aria-label="Điều hướng di động" aria-hidden={!isMenuOpen}>
+
+      <nav
+        ref={menuPanelRef}
+        id="mobile-navigation"
+        className={`${styles.mobileNav} ${isMenuOpen ? styles.mobileNavOpen : ''}`.trim()}
+        aria-label="Điều hướng di động"
+        aria-hidden={!isMenuOpen}
+      >
         <div className="container">
           {navItems.map((item) => (
-            <Fragment key={item.href}>
-              {item.href === '/lien-he' && (
-                <div className={styles.mobileProductsItem}>
-                  <button
-                    className={`${styles.mobileProductsTrigger} ${isMobileProductsOpen ? styles.mobileProductsTriggerOpen : ''}`}
-                    type="button"
-                    tabIndex={isMenuOpen ? 0 : -1}
-                    aria-expanded={isMobileProductsOpen}
-                    aria-controls="mobile-featured-products-dropdown"
-                    onClick={() => {
-                      setIsMobileProductsOpen((open) => !open);
-                      setActiveMobileCategory(null);
-                    }}
-                  >
-                    <span>Sản phẩm</span>
-                    <ChevronDown aria-hidden="true" size={16} className={isMobileProductsOpen ? styles.mobileProductsChevronOpen : ''} />
-                  </button>
-                  <div id="mobile-featured-products-dropdown" className={styles.mobileProductsDropdown} hidden={!isMobileProductsOpen}>
-                    {productCategories.map((category) => {
-                      const categoryId = `mobile-category-products-${productCategories.indexOf(category)}`;
-                      const isCategoryOpen = activeMobileCategory === category.category;
-                      return (
-                        <div className={styles.mobileCategory} key={category.category}>
-                          <button
-                            className={`${styles.mobileCategoryButton} ${isCategoryOpen ? styles.mobileCategoryButtonActive : ''}`}
-                            type="button"
-                            tabIndex={isMenuOpen && isMobileProductsOpen ? 0 : -1}
-                            aria-expanded={isCategoryOpen}
-                            aria-controls={categoryId}
-                            onClick={() => setActiveMobileCategory((active) => active === category.category ? null : category.category)}
-                          >
-                            <span>{category.category}</span>
-                            <ChevronDown aria-hidden="true" size={15} className={isCategoryOpen ? styles.mobileProductsChevronOpen : ''} />
-                          </button>
-                          <div id={categoryId} className={styles.mobileCategoryProducts} hidden={!isCategoryOpen}>
-                            {renderProductLinks(styles.mobileProductLink, category.products, isMenuOpen && isCategoryOpen ? 0 : -1)}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-              <a
-                className={`${styles.mobileNavLink} ${currentPath === item.href ? styles.mobileNavLinkActive : ''}`}
-                href={siteHref(item.href)}
-                tabIndex={isMenuOpen ? 0 : -1}
-                aria-current={currentPath === item.href ? 'page' : undefined}
-                onClick={(event) => { event.preventDefault(); handleNavigate(item.href); }}
-              >
-                <span>{item.label}</span>
-                <ChevronDown aria-hidden="true" size={16} className={styles.mobileArrow} />
-              </a>
-            </Fragment>
+            <a
+              key={item.href}
+              className={`${styles.mobileNavLink} ${currentPath === item.href ? styles.mobileNavLinkActive : ''}`.trim()}
+              href={siteHref(item.href)}
+              tabIndex={isMenuOpen ? 0 : -1}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+              onClick={linkTo(item.href)}
+            >
+              <span>{item.label}</span>
+              <ChevronDown aria-hidden="true" size={16} className={styles.mobileArrow} />
+            </a>
           ))}
         </div>
       </nav>

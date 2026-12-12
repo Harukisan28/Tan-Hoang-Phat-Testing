@@ -1,17 +1,8 @@
 export type InoxProductSlug = string;
 export type InoxProductPath = `/san-pham/${string}`;
-export type RoutePath = '/' | '/linh-vuc-hoat-dong' | '/lien-he' | InoxProductPath;
-
-export type ServiceSlug =
-  | 'gia-cong-co-khi'
-  | 'san-xuat-theo-yeu-cau'
-  | 'thi-cong-lap-dat'
-  | 'san-pham-inox'
-  | 'vat-tu-co-khi';
-
-export type ServiceHref = `/linh-vuc-hoat-dong#${ServiceSlug}`;
-export type RouteHref = RoutePath | ServiceHref;
-
+export type ProductListPath = '/san-pham' | `/san-pham/danh-muc/${string}`;
+export type RoutePath = '/' | '/lien-he' | ProductListPath | InoxProductPath;
+export type RouteHref = RoutePath;
 
 export interface CompanyProfile {
   name: string;
@@ -30,14 +21,17 @@ export interface NavItem {
   href: RoutePath;
 }
 
-export interface ValueItem {
+export type PillarIcon = 'vision' | 'mission' | 'values';
+
+/** One of the three statements shown side by side under the business areas. */
+export interface PillarCard {
   title: string;
-  description: string;
-  icon: string;
+  body: string;
+  icon: PillarIcon;
 }
 
 export interface ServiceArea {
-  slug: ServiceSlug;
+  slug: string;
   title: string;
   shortTitle: string;
   summary: string;

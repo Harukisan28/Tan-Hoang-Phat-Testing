@@ -3,13 +3,13 @@ import { SiteFooter } from '../layout/SiteFooter';
 import { SiteHeader } from '../layout/SiteHeader';
 import { FloatingContactActions } from '../layout/FloatingContactActions';
 import { ScrollToTop } from '../layout/ScrollToTop';
-import { AreasPage } from '../../pages/AreasPage';
 import { ContactPage } from '../../pages/ContactPage';
 import { HomePage } from '../../pages/HomePage';
 import { ProductDetailPage } from '../../pages/ProductDetailPage';
+import { ProductsPage } from '../../pages/ProductsPage';
 import { useProductCatalog } from '../../hooks/useProductCatalog';
 import type { RouteHref, RoutePath } from '../../types/site';
-import { getCurrentPath, navigateTo, siteHref } from '../../utils/routing';
+import { getCategorySlugFromPath, getCurrentPath, navigateTo, siteHref } from '../../utils/routing';
 
 function NotFoundPage({ onNavigate }: { onNavigate: (href: RoutePath) => void }) {
   return (
@@ -17,7 +17,7 @@ function NotFoundPage({ onNavigate }: { onNavigate: (href: RoutePath) => void })
       <div className="container">
         <p className="eyebrow">Không tìm thấy trang</p>
         <h1 className="page-title">Nội dung bạn tìm kiếm chưa sẵn sàng.</h1>
-        <p className="lead">Hãy quay lại trang chủ để khám phá năng lực và các lĩnh vực hoạt động của Tân Hoàng Phát.</p>
+        <p className="lead">Hãy quay lại trang chủ để khám phá năng lực, lĩnh vực kinh doanh và sản phẩm của Tân Hoàng Phát.</p>
         <div className="button-row not-found-actions">
           <a className="button-link" href={siteHref('/')} onClick={(event) => { event.preventDefault(); onNavigate('/'); }}>Về trang chủ</a>
         </div>
@@ -46,6 +46,20 @@ export function AppRouter() {
   };
 
   const renderPage = () => {
+    if (path === '/san-pham') {
+      return <ProductsPage products={products} onNavigate={handleNavigate} />;
+    }
+
+    if (path?.startsWith('/san-pham/danh-muc/')) {
+      return (
+        <ProductsPage
+          products={products}
+          categorySlug={getCategorySlugFromPath(path)}
+          onNavigate={handleNavigate}
+        />
+      );
+    }
+
     if (path?.startsWith('/san-pham/')) {
       const product = products.find((item) => item.path === path);
       return product
@@ -55,9 +69,7 @@ export function AppRouter() {
 
     switch (path) {
       case '/':
-        return <HomePage products={products} />;
-      case '/linh-vuc-hoat-dong':
-        return <AreasPage onNavigate={handleNavigate} />;
+        return <HomePage onNavigate={handleNavigate} />;
       case '/lien-he':
         return <ContactPage onNavigate={handleNavigate} />;
       default:
@@ -70,7 +82,7 @@ export function AppRouter() {
       <ScrollToTop path={path ?? 'not-found'} />
       <SiteHeader currentPath={path ?? '/'} products={products} />
       <main>{renderPage()}</main>
-      <SiteFooter />
+      <SiteFooter products={products} />
       <FloatingContactActions />
     </div>
   );

@@ -1,5 +1,7 @@
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import type { RouteHref } from '../../types/site';
+import { siteHref } from '../../utils/routing';
 import { ButtonLink } from '../ui/ButtonLink';
 import styles from './PageHero.module.css';
 
@@ -8,6 +10,8 @@ interface PageHeroProps {
   title?: string;
   description?: string;
   currentLabel: string;
+  /** Extra breadcrumb steps shown between "Trang chủ" and the current label. */
+  parents?: { label: string; href: RouteHref }[];
   onNavigate: (href: RouteHref) => void;
   className?: string;
   children?: ReactNode;
@@ -17,6 +21,7 @@ export function PageHero({
   title,
   description,
   currentLabel,
+  parents,
   onNavigate,
   className = '',
   children,
@@ -31,6 +36,21 @@ export function PageHero({
             Trang chủ
           </ButtonLink>
           <span aria-hidden="true">/</span>
+          {parents?.map((parent) => (
+            <Fragment key={parent.href}>
+              <a
+                className={styles.breadcrumbLink}
+                href={siteHref(parent.href)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate(parent.href);
+                }}
+              >
+                {parent.label}
+              </a>
+              <span aria-hidden="true">/</span>
+            </Fragment>
+          ))}
           <span>{currentLabel}</span>
         </div>
         {hasIntro && (
