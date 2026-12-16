@@ -1,8 +1,17 @@
-import { ArrowUpRight, LayoutGrid, PackageSearch } from 'lucide-react';
-import { Fragment, useMemo } from 'react';
-import { findCategoryBySlug, groupProductsByCategory, productCategorySlug } from '../data/productCatalog';
+import { ArrowDownAZ, ArrowDownZA, LayoutGrid, PackageSearch } from 'lucide-react';
+
+import { useEffect, useMemo, useState } from 'react';
+import {
+  findCategoryBySlug,
+  findSubcategoryBySlug,
+  groupProductsByCategory,
+  productCategorySlug,
+  productSubcategorySlug,
+  sortProductsAlphabetically,
+  type ProductSortDirection,
+} from '../data/productCatalog';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { productCategoryPath, siteHref } from '../utils/routing';
+import { productCategoryPath } from '../utils/routing';
 import { InoxProductCard } from '../components/cards/InoxProductCard';
 import { PageHero } from '../components/sections/PageHero';
 import { Reveal } from '../components/ui/Reveal';
@@ -11,49 +20,85 @@ import styles from './ProductsPage.module.css';
 interface ProductsPageProps {
   products: InoxProduct[];
   categorySlug?: string;
+  subcategorySlug?: string;
   onNavigate: (href: RouteHref) => void;
 }
 
-export function ProductsPage({ products, categorySlug, onNavigate }: ProductsPageProps) {
+const sortOptions: { value: ProductSortDirection; label: string; icon: typeof ArrowDownAZ }[] = [
+  { value: 'asc', label: 'A → Z', icon: ArrowDownAZ },
+  { value: 'desc', label: 'Z → A', icon: ArrowDownZA },
+];
+
+export function ProductsPage({ products, categorySlug, subcategorySlug, onNavigate }: ProductsPageProps) {
+  const [sortDirection, setSortDirection] = useState<ProductSortDirection>('asc');
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+
   const categories = useMemo(() => groupProductsByCategory(products), [products]);
   const activeCategory = useMemo(
     () => (categorySlug ? findCategoryBySlug(categories, categorySlug) : null),
     [categories, categorySlug],
   );
-
-  const heading = activeCategory ? activeCategory.category : 'Tất cả sản phẩm';
-  const description = activeCategory
-    ? `Toàn bộ ${activeCategory.products.length} sản phẩm thuộc nhóm ${activeCategory.category.toLowerCase()} đang được Tân Hoàng Phát cung cấp và gia công theo yêu cầu.`
-    : 'Toàn bộ sản phẩm Tân Hoàng Phát đang cung cấp, xếp theo từng thể loại. Bấm vào một sản phẩm để xem thông tin chi tiết hoặc chọn thể loại ở cột bên trái.';
-
-  const renderCategoryLink = (label: string, href: RouteHref, count: number, isActive: boolean) => (
-    <a
-      className={`${styles.categoryLink} ${isActive ? styles.categoryLinkActive : ''}`.trim()}
-      href={siteHref(href)}
-      aria-current={isActive ? 'page' : undefined}
-      onClick={(event) => {
-        event.preventDefault();
-        onNavigate(href);
-      }}
-    >
-      <span>{label}</span>
-      <span className={styles.categoryCount}>{count}</span>
-    </a>
+  const activeSubcategory = useMemo(
+    () => (subcategorySlug ? findSubcategoryBySlug(activeCategory, subcategorySlug) : null),
+    [activeCategory, subcategorySlug],
   );
 
-  const renderGrid = (items: InoxProduct[]) => (
-    <Reveal className={styles.productGrid}>
-      {items.map((product) => <InoxProductCard key={product.slug} product={product} />)}
-    </Reveal>
-  );
+  // A deep link to a category ticks that category in the list; links to a sub-category narrow the pool.
+  const activeCategoryName = activeCategory?.category;
+  useEffect(() => {
+    if (activeCategoryName) setSelectedCategories([activeCategoryName]);
+  }, [activeCategoryName]);
+
+  const visibleProducts = useMemo(() => {
+    const pool = activeSubcategory ? activeSubcategory.products : products;
+    const filtered = selectedCategories.length > 0
+      ? pool.filter((product) => selectedCategories.includes(product.category))
+      : pool;
+    return sortProductsAlphabetically(filtered, sortDirection);
+  }, [activeSubcategory, products, selectedCategories, sortDirection]);
+
+  const categoryHref = activeCategory
+    ? productCategoryPath(productCategorySlug(activeCategory.category))
+    : '/san-pham';
+  const namedSubcategories = activeCategory?.subcategories.filter((group) => group.subcategory) ?? [];
+  const isFiltered = selectedCategories.length > 0;
+
+  const heading = activeSubcategory?.subcategory
+    ?? (selectedCategories.length === 1
+      ? selectedCategories[0]
+      : selectedCategories.length > 1
+        ? `${selectedCategories.length} nhóm đã chọn`
+        : 'Tất cả sản phẩm');
+
+  const description = activeSubcategory && activeCategory
+    ? `${activeSubcategory.products.length} sản phẩm thuộc nhóm ${activeSubcategory.subcategory.toLowerCase()} của ${activeCategory.category.toLowerCase()}.`
+    : isFiltered
+      ? 'Danh sách đang lọc theo ô danh mục bên trái. Bỏ chọn để xem lại toàn bộ sản phẩm.'
+      : 'Toàn bộ sản phẩm Tân Hoàng Phát đang cung cấp. Tích một hoặc nhiều loại sản phẩm ở cột bên trái để lọc danh sách.';
+
+  const toggleCategory = (category: string) => {
+    setSelectedCategories((current) => (
+      current.includes(category) ? current.filter((item) => item !== category) : [...current, category]
+    ));
+    // Leaving a category link keeps the address and the checkbox list in step.
+    if (categorySlug) onNavigate('/san-pham');
+  };
+
+  const clearFilters = () => {
+    setSelectedCategories([]);
+    if (categorySlug) onNavigate('/san-pham');
+  };
 
   return (
     <>
       <PageHero
         title="Sản phẩm"
-        description="Sản phẩm inox và chi tiết cơ khí do Tân Hoàng Phát cung cấp, sắp xếp theo từng nhóm để bạn tìm đúng loại nhanh hơn."
-        currentLabel={activeCategory ? activeCategory.category : 'Sản phẩm'}
-        parents={activeCategory ? [{ label: 'Sản phẩm', href: '/san-pham' }] : undefined}
+        description="Sản phẩm inox và chi tiết cơ khí do Tân Hoàng Phát cung cấp, lọc theo danh mục và sắp xếp theo tên A–Z hoặc Z–A."
+        currentLabel={activeSubcategory?.subcategory ?? activeCategory?.category ?? 'Sản phẩm'}
+        parents={[
+          ...(activeCategory ? [{ label: 'Sản phẩm', href: '/san-pham' as RouteHref }] : []),
+          ...(activeSubcategory && activeCategory ? [{ label: activeCategory.category, href: categoryHref }] : []),
+        ]}
         onNavigate={onNavigate}
       >
         <div className={styles.heroMeta}>
@@ -65,78 +110,101 @@ export function ProductsPage({ products, categorySlug, onNavigate }: ProductsPag
       <section className={`${styles.catalogSection} section`} aria-labelledby="catalog-title">
         <div className="container">
           <div className={styles.catalogLayout}>
-            <aside className={styles.sidebar} aria-label="Danh mục sản phẩm">
-              <p className={styles.sidebarTitle}>Danh mục sản phẩm</p>
-              <nav className={styles.categoryNav}>
-                {renderCategoryLink('Tất cả sản phẩm', '/san-pham', products.length, !activeCategory)}
+            <aside className={styles.categoryPanel} aria-label="Danh mục sản phẩm">
+              <p className={styles.categoryPanelTitle}>Danh mục sản phẩm</p>
+              <div className={styles.categoryOptions}>
                 {categories.map((category) => {
-                  const href = productCategoryPath(productCategorySlug(category.category));
+                  const isChecked = selectedCategories.includes(category.category);
                   return (
-                    <Fragment key={category.category}>
-                      {renderCategoryLink(category.category, href, category.products.length, activeCategory?.category === category.category)}
-                    </Fragment>
+                    <label key={category.category} className={styles.categoryOption}>
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleCategory(category.category)}
+                      />
+                      <span className={styles.categoryOptionName}>{category.category}</span>
+                    </label>
                   );
                 })}
-              </nav>
-              <p className={styles.sidebarHint}>
-                Không thấy nhóm cần tìm? Sản phẩm mới được cập nhật từ danh mục của công ty.
-              </p>
+              </div>
+              {isFiltered && (
+                <button type="button" className={styles.clearFilter} onClick={clearFilters}>
+                  Bỏ lọc, xem tất cả sản phẩm
+                </button>
+              )}
             </aside>
 
             <div className={styles.catalogMain}>
               <header className={styles.catalogHeader}>
-                <h2 id="catalog-title" className={styles.catalogTitle}>{heading}</h2>
-                <p className={styles.catalogDescription}>{description}</p>
-                <p className={styles.catalogCount}>
-                  {activeCategory ? activeCategory.products.length : products.length} sản phẩm
-                  {activeCategory && (
-                    <>
-                      {' · '}
-                      <a
-                        className={styles.resetLink}
-                        href={siteHref('/san-pham')}
-                        onClick={(event) => { event.preventDefault(); onNavigate('/san-pham'); }}
-                      >
-                        Xem tất cả
-                        <ArrowUpRight aria-hidden="true" size={14} />
-                      </a>
-                    </>
-                  )}
-                </p>
+                <div className={styles.catalogHeaderTop}>
+                  <div className={styles.catalogHeaderCopy}>
+                    <h2 id="catalog-title" className={styles.catalogTitle}>{heading}</h2>
+                    <p className={styles.catalogDescription}>{description}</p>
+                  </div>
+                  <div className={styles.sortControl} role="group" aria-label="Thứ tự sắp xếp">
+                    <span className={styles.sortLabel}>Sắp xếp</span>
+                    {sortOptions.map(({ value, label, icon: Icon }) => {
+                      const isActive = sortDirection === value;
+                      return (
+                        <button
+                          key={value}
+                          type="button"
+                          className={`${styles.sortButton} ${isActive ? styles.sortButtonActive : ''}`.trim()}
+                          aria-pressed={isActive}
+                          onClick={() => setSortDirection(value)}
+                        >
+                          <Icon aria-hidden="true" size={15} />
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <p className={styles.catalogCount}>{visibleProducts.length} sản phẩm</p>
               </header>
 
-              {activeCategory ? (
-                activeCategory.products.length > 0 ? (
-                  renderGrid(activeCategory.products)
-                ) : (
-                  <div className={styles.emptyState}>
-                    <PackageSearch aria-hidden="true" size={30} strokeWidth={1.6} />
-                    <h3>Nhóm sản phẩm này đang được cập nhật.</h3>
-                    <p>Vui lòng chọn nhóm khác hoặc liên hệ để được tư vấn sản phẩm tương đương.</p>
-                  </div>
-                )
-              ) : (
-                <div className={styles.categoryList}>
-                  {categories.map((category, index) => (
-                    <section
-                      key={category.category}
-                      className={styles.categoryBlock}
-                      aria-labelledby={`category-${productCategorySlug(category.category)}`}
-                    >
-                      <header className={styles.categoryBlockHeader}>
-                        <h3 id={`category-${productCategorySlug(category.category)}`} className={styles.categoryBlockTitle}>
-                          <span className={styles.categoryIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                          {category.category}
-                        </h3>
-                        <span className={styles.categoryBlockCount}>{category.products.length} sản phẩm</span>
-                      </header>
-                      {category.products.length > 0 ? (
-                        renderGrid(category.products)
-                      ) : (
-                        <p className={styles.categoryBlockEmpty}>Nhóm này đang được cập nhật sản phẩm.</p>
-                      )}
-                    </section>
+              {namedSubcategories.length > 0 && activeCategory && (
+                <div className={styles.subcategoryFilter} role="group" aria-label={`Nhóm con của ${activeCategory.category}`}>
+                  <button
+                    type="button"
+                    className={`${styles.subcategoryChip} ${!activeSubcategory ? styles.subcategoryChipActive : ''}`.trim()}
+                    aria-pressed={!activeSubcategory}
+                    onClick={() => onNavigate(categoryHref)}
+                  >
+                    Tất cả
+                  </button>
+                  {namedSubcategories.map((group) => {
+                    const href = productCategoryPath(
+                      productCategorySlug(activeCategory.category),
+                      productSubcategorySlug(group.subcategory),
+                    );
+                    const isActive = activeSubcategory?.subcategory === group.subcategory;
+                    return (
+                      <button
+                        key={group.subcategory}
+                        type="button"
+                        className={`${styles.subcategoryChip} ${isActive ? styles.subcategoryChipActive : ''}`.trim()}
+                        aria-pressed={isActive}
+                        onClick={() => onNavigate(href)}
+                      >
+                        {group.subcategory}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {visibleProducts.length > 0 ? (
+                <Reveal className={styles.productGrid}>
+                  {visibleProducts.map((product) => (
+                    <InoxProductCard key={product.slug} product={product} />
                   ))}
+                </Reveal>
+              ) : (
+                <div className={styles.emptyState}>
+                  <PackageSearch aria-hidden="true" size={30} strokeWidth={1.6} />
+                  <h3>Chưa có sản phẩm trong nhóm đã chọn.</h3>
+                  <p>Bỏ một vài ô danh mục hoặc liên hệ để được tư vấn sản phẩm tương đương.</p>
                 </div>
               )}
             </div>

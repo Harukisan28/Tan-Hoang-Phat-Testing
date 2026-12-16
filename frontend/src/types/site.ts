@@ -1,7 +1,7 @@
 export type InoxProductSlug = string;
 export type InoxProductPath = `/san-pham/${string}`;
 export type ProductListPath = '/san-pham' | `/san-pham/danh-muc/${string}`;
-export type RoutePath = '/' | '/lien-he' | ProductListPath | InoxProductPath;
+export type RoutePath = '/' | '/lien-he' | '/chinh-sach-bao-mat' | ProductListPath | InoxProductPath;
 export type RouteHref = RoutePath;
 
 export interface CompanyProfile {
@@ -46,6 +46,8 @@ export interface InoxProduct {
   path: InoxProductPath;
   title: string;
   category: string;
+  /** Optional second level, from the sheet's `category 2` column. */
+  subcategory?: string;
   shortDescription: string;
   description: string;
   highlights?: string[];
@@ -53,7 +55,6 @@ export interface InoxProduct {
   imageUrl: string;
   imageAlt: string;
   imageCredit?: string;
-  popular: boolean;
   showMaterialReferences?: boolean;
 }
 
@@ -62,16 +63,27 @@ export interface MaterialReference {
   url: string;
 }
 
-export interface ContactFormValues {
+/** One block of the privacy policy page. */
+export interface PolicySection {
+  id: string;
+  title: string;
+  paragraphs: string[];
+}
+
+export type ContactAudienceId = 'new' | 'existing' | 'partner' | 'career' | 'other';
+
+/** Everything the three-step contact form collects before it is sent. */
+export interface ContactInquiry {
+  audience: ContactAudienceId;
   name: string;
   email: string;
   phone: string;
+  company: string;
+  position: string;
+  industry: string;
+  province: string;
+  interests: string[];
   message: string;
 }
 
-export interface ContactFormErrors {
-  name?: string;
-  email?: string;
-  phone?: string;
-  message?: string;
-}
+export type ContactInquiryErrors = Partial<Record<'name' | 'email' | 'phone' | 'company' | 'message', string>>;

@@ -237,7 +237,7 @@
   top: 100%;
   left: 0;
   display: flex;
-  width: min(56rem, calc(100vw - 6rem));
+  width: min(38rem, calc(100vw - 6rem));
   flex-direction: column;
   border: 1px solid var(--color-line);
   background: var(--color-white);
@@ -318,15 +318,6 @@
   text-transform: uppercase;
 }
 
-.megaCategoryLink span {
-  flex: 0 0 auto;
-  color: var(--color-muted);
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
 .megaCategoryLink:hover,
 .megaCategoryLink:focus-visible {
   color: var(--color-green-700);
@@ -334,37 +325,36 @@
   text-underline-offset: 0.22em;
 }
 
-/* Products of a category sit directly below its name and flow into as many columns as fit. */
-.megaProductList {
-  display: grid;
-  gap: 0 0.9rem;
-  margin: 0.4rem 0 0;
+/* Second level from the sheet's `category 2` column, listed under its category. */
+.megaSubcategoryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.3rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
 }
 
-.megaProductList li {
+.megaSubcategoryList li {
   min-width: 0;
 }
 
-.megaProductLink {
-  display: block;
+.megaSubcategoryLink {
+  display: inline-flex;
   min-width: 0;
-  overflow: hidden;
-  padding: 0.28rem 0.45rem;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.28rem 0.5rem;
   border-left: 2px solid transparent;
   color: var(--color-ink);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 500;
   line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   transition: background var(--motion-standard), border-color var(--motion-standard), color var(--motion-standard);
 }
 
-.megaProductLink:hover,
-.megaProductLink:focus-visible {
+.megaSubcategoryLink:hover,
+.megaSubcategoryLink:focus-visible {
   border-left-color: var(--color-green-700);
   background: var(--color-green-100);
   color: var(--color-green-800);

@@ -1,39 +1,68 @@
-import { Clock3 } from 'lucide-react';
-import type { RouteHref } from '../types/site';
+import { useMemo } from 'react';
+import { Star } from 'lucide-react';
+import type { InoxProduct, RouteHref } from '../types/site';
+import { groupProductsByCategory } from '../data/productCatalog';
+import { contactIntro } from '../data/siteData';
 import { ContactDetails } from '../components/contact/ContactDetails';
-import { ContactForm } from '../components/contact/ContactForm';
+import { ContactInquiryForm } from '../components/contact/ContactInquiryForm';
 import { PageHero } from '../components/sections/PageHero';
+import { siteAsset } from '../utils/routing';
 import styles from './ContactPage.module.css';
 
+/** Shown when the catalogue is still loading or the sheet has no categories yet. */
+const fallbackInterests = ['Sản phẩm inox', 'Gia công cơ khí', 'Thi công – lắp đặt', 'Vật tư cơ khí'];
+
 interface ContactPageProps {
+  products: InoxProduct[];
   onNavigate: (href: RouteHref) => void;
 }
 
-export function ContactPage({ onNavigate }: ContactPageProps) {
+export function ContactPage({ products, onNavigate }: ContactPageProps) {
+  const interestOptions = useMemo(() => {
+    const categories = groupProductsByCategory(products).map((category) => category.category);
+    return categories.length > 0 ? categories : fallbackInterests;
+  }, [products]);
+
   return (
     <>
-      <PageHero
-        title="Cùng bắt đầu từ một cuộc trao đổi rõ ràng."
-        description="Bạn đang có một bản vẽ, một yêu cầu gia công hoặc một hạng mục cần triển khai? Hãy gửi thông tin để chúng tôi có cơ hội đồng hành."
-        currentLabel="Liên hệ"
-        onNavigate={onNavigate}
-        className={styles.hero}
-      >
-        <div className={styles.heroAvailability}><Clock3 aria-hidden="true" size={21} /><span>Phản hồi trong giờ<br />hành chính</span></div>
-      </PageHero>
+      <PageHero currentLabel="Liên hệ" onNavigate={onNavigate} className={styles.breadcrumbOnly} />
 
-      <section className="section">
+      <section className={styles.contact}>
         <div className="container">
-          <div className={styles.contactLayout}>
-            <ContactDetails />
-            <ContactForm />
+          <div className={styles.layout}>
+            <aside className={styles.aside}>
+              <div className={styles.collage}>
+                <figure className={styles.collageMain}>
+                  <img src={siteAsset(contactIntro.images.primary.src)} alt={contactIntro.images.primary.alt} />
+                </figure>
+                {contactIntro.images.secondary.map((image) => (
+                  <figure key={image.src} className={styles.collageTile}>
+                    <img src={image.src} alt={image.alt} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+
+              <div className={styles.notes}>
+                <h2>{contactIntro.notesTitle}</h2>
+                <ul>
+                  {contactIntro.notes.map((note) => (
+                    <li key={note}>
+                      <Star aria-hidden="true" size={15} />
+                      <p>{note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+
+            <ContactInquiryForm interestOptions={interestOptions} />
           </div>
         </div>
       </section>
 
-      <section className={styles.noteSection}>
+      <section className={styles.detailsSection}>
         <div className="container">
-          <div className={styles.note}><span>Thông tin cần chuẩn bị</span><p>Nếu có thể, hãy gửi kèm bản vẽ, kích thước, vật liệu mong muốn hoặc hình ảnh hiện trạng để đội ngũ tư vấn nhanh và chính xác hơn.</p></div>
+          <ContactDetails />
         </div>
       </section>
     </>

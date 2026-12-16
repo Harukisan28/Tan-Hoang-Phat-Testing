@@ -25,14 +25,14 @@
 
 .catalogLayout {
   display: grid;
-  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
   gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
-/* ------------------------------------------------------------- Sidebar */
+/* -------------------------------------------------- Category checkboxes */
 
-.sidebar {
+.categoryPanel {
   position: sticky;
   /* Clears the sticky masthead (11rem) plus the green navigation bar. */
   top: calc(15.5rem + 0.75rem);
@@ -41,7 +41,7 @@
   background: var(--color-white);
 }
 
-.sidebarTitle {
+.categoryPanelTitle {
   margin: 0;
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--color-line);
@@ -54,62 +54,69 @@
   text-transform: uppercase;
 }
 
-.categoryNav {
+.categoryOptions {
   display: grid;
-  padding: 0.35rem;
+  gap: 0.1rem;
+  padding: 0.45rem;
 }
 
-.categoryLink {
+.categoryOption {
   display: flex;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.65rem 0.7rem;
-  border-left: 3px solid transparent;
+  gap: 0.55rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 2px;
   color: var(--color-ink);
-  font-size: 0.95rem;
+  cursor: pointer;
+  font-size: 0.92rem;
   font-weight: 600;
-  transition: background var(--motion-standard), color var(--motion-standard), border-color var(--motion-standard);
+  line-height: 1.35;
+  transition: background var(--motion-standard), color var(--motion-standard);
 }
 
-.categoryLink:hover,
-.categoryLink:focus-visible {
+.categoryOption:hover {
   background: var(--color-green-100);
   color: var(--color-green-800);
 }
 
-.categoryLinkActive {
-  border-left-color: var(--color-green-700);
-  background: var(--color-green-100);
-  color: var(--color-green-800);
-  font-weight: 700;
-}
-
-.categoryCount {
+.categoryOption input {
+  width: 1.05rem;
+  height: 1.05rem;
   flex: 0 0 auto;
-  min-width: 1.65rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.categoryLinkActive .categoryCount {
-  background: var(--color-green-800);
-  color: var(--color-white);
-}
-
-.sidebarHint {
   margin: 0;
-  padding: 0.75rem 1rem 0.95rem;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-muted);
-  font-size: 0.82rem;
-  line-height: 1.5;
+  accent-color: var(--color-green-700);
+  cursor: pointer;
+}
+
+.categoryOptionName {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clearFilter {
+  width: calc(100% - 0.9rem);
+  margin: 0 0.45rem 0.55rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: var(--color-surface);
+  color: var(--color-green-800);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  transition: background var(--motion-standard), border-color var(--motion-standard);
+}
+
+.clearFilter:hover {
+  border-color: var(--color-green-300);
+  background: var(--color-green-100);
 }
 
 /* ---------------------------------------------------------- Catalog main */
@@ -123,6 +130,22 @@
   border-bottom: 2px solid var(--color-green-800);
 }
 
+.catalogHeaderTop {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.catalogHeaderTop > * {
+  min-width: 0;
+}
+
+.catalogHeaderCopy {
+  min-width: 0;
+}
+
 .catalogTitle {
   margin: 0;
   color: var(--color-black);
@@ -133,7 +156,7 @@
 }
 
 .catalogDescription {
-  max-width: 78ch;
+  max-width: 72ch;
   margin: 0.5rem 0 0;
   color: var(--color-muted);
   font-size: 0.96rem;
@@ -141,98 +164,110 @@
 }
 
 .catalogCount {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
   margin: 0.7rem 0 0;
   color: var(--color-ink);
   font-size: 0.88rem;
   font-weight: 700;
 }
 
-.resetLink {
+/* A→Z / Z→A sits on top of the listing, next to its heading. */
+.sortControl {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.25rem;
-  color: var(--color-green-800);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  gap: 0.4rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
 }
 
-.resetLink:hover {
-  color: var(--color-green-700);
-}
-
-/* ------------------------------------------- Category blocks (all products) */
-
-.categoryList {
-  display: grid;
-}
-
-.categoryBlock {
-  margin-top: clamp(1.6rem, 2.8vw, 2.25rem);
-}
-
-.categoryBlock:first-child {
-  margin-top: 1.6rem;
-}
-
-.categoryBlockHeader {
-  display: flex;
-  min-width: 0;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--color-line);
-}
-
-.categoryBlockTitle {
-  display: inline-flex;
-  min-width: 0;
-  align-items: baseline;
-  gap: 0.55rem;
-  margin: 0;
-  color: var(--color-green-800);
-  font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.categoryIndex {
-  flex: 0 0 auto;
-  color: var(--color-green-500);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.categoryBlockCount {
-  flex: 0 0 auto;
+.sortLabel {
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.categoryBlockEmpty {
-  margin: 1rem 0 0;
-  color: var(--color-muted);
-  font-size: 0.94rem;
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background var(--motion-standard), color var(--motion-standard), border-color var(--motion-standard);
 }
 
-.categoryBlock .productGrid {
+.sortButton svg {
+  color: var(--color-green-700);
+}
+
+.sortButton:hover {
+  background: var(--color-green-100);
+  color: var(--color-green-800);
+}
+
+.sortButtonActive {
+  background: var(--color-green-800);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.sortButtonActive svg {
+  color: var(--color-white);
+}
+
+/* Filter by the sheet's `category 2` column inside the active category. */
+.subcategoryFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   margin-top: 1rem;
+}
+
+.subcategoryChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background var(--motion-standard), border-color var(--motion-standard), color var(--motion-standard);
+}
+
+.subcategoryChip:hover {
+  border-color: var(--color-green-300);
+  background: var(--color-green-100);
+  color: var(--color-green-800);
+}
+
+.subcategoryChipActive {
+  border-color: var(--color-green-800);
+  background: var(--color-green-800);
+  color: var(--color-white);
 }
 
 .productGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.1rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .productGrid > * {
@@ -275,7 +310,7 @@
 }
 
 @media (max-width: 920px) {
-  .sidebar {
+  .categoryPanel {
     position: static;
   }
 }
@@ -285,56 +320,46 @@
     grid-template-columns: 1fr;
   }
 
-  .sidebar {
+  .categoryPanel {
     position: static;
     border: 0;
     background: transparent;
   }
 
-  .sidebarTitle {
+  .categoryPanelTitle {
     padding: 0 0 0.5rem;
     border: 0;
     background: transparent;
     color: var(--color-green-800);
   }
 
-  /* Categories become a horizontal chip row above the grid on small screens. */
-  .categoryNav {
+  /* Checkboxes sit in a wrapping row above the grid on small screens. */
+  .categoryOptions {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     padding: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
-  .categoryNav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .categoryLink {
+  .categoryOption {
     flex: 0 0 auto;
     gap: 0.45rem;
-    padding: 0.5rem 0.8rem;
+    padding: 0.45rem 0.75rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
     background: var(--color-white);
+    font-size: 0.86rem;
     white-space: nowrap;
   }
 
-  .categoryLinkActive {
-    border-color: var(--color-green-700);
-    border-left-width: 1px;
-    background: var(--color-green-800);
-    color: var(--color-white);
+  .clearFilter {
+    width: auto;
+    margin: 0.6rem 0 0;
   }
 
-  .categoryLinkActive .categoryCount {
-    background: rgba(255, 255, 255, 0.18);
-    color: var(--color-white);
-  }
-
-  .sidebarHint {
-    display: none;
+  .catalogHeaderTop {
+    flex-direction: column;
+    gap: 0.9rem;
   }
 
   .productGrid {

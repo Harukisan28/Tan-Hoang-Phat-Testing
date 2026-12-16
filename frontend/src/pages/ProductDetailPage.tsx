@@ -31,7 +31,10 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
               {product.imageCredit && <figcaption>{product.imageCredit}</figcaption>}
             </figure>
             <div className={styles.productCopy}>
-              <p className="eyebrow">{product.category}</p>
+              <p className="eyebrow">
+                {product.category}
+                {product.subcategory && ` / ${product.subcategory}`}
+              </p>
               <h1 id="product-detail-title">{product.title}</h1>
               {details.intro.length > 0 && (
                 <p className={styles.description}>{details.intro.join(' ')}</p>

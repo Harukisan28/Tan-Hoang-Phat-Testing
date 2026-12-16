@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, House, Mail, Menu, PhoneCall, X } from 'lucide-react';
 import { companyProfile, navItems } from '../../data/siteData';
-import { groupProductsByCategory, productCategorySlug } from '../../data/productCatalog';
+import { groupProductsByCategory, productCategorySlug, productSubcategorySlug } from '../../data/productCatalog';
 import type { InoxProduct, RouteHref, RoutePath } from '../../types/site';
 import { navigateTo, productCategoryPath, siteAsset, siteHref } from '../../utils/routing';
 import { ProductSearch } from './ProductSearch';
@@ -189,31 +189,48 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
                       </div>
                       <div className={styles.megaColumns}>
                         {productCategories.map((category) => {
-                          const href = productCategoryPath(productCategorySlug(category.category));
+                          const categoryHref = productCategoryPath(productCategorySlug(category.category));
+                          const subcategories = category.subcategories.filter((group) => group.subcategory);
+
                           return (
                             <div className={styles.megaColumn} key={category.category}>
                               <a
                                 className={styles.megaCategoryLink}
-                                href={siteHref(href)}
-                                onClick={linkTo(href)}
+                                href={siteHref(categoryHref)}
+                                onClick={linkTo(categoryHref)}
                               >
                                 {category.category}
-                                <span>{category.products.length}</span>
                               </a>
-                              <ul className={styles.megaProductList}>
-                                {category.products.map((product) => (
-                                  <li key={product.slug}>
+
+                              {/* Second level only; picking one opens the products of that sub-category. */}
+                              <ul className={styles.megaSubcategoryList}>
+                                {subcategories.length > 0 ? subcategories.map((group) => {
+                                  const subcategoryHref = productCategoryPath(
+                                    productCategorySlug(category.category),
+                                    productSubcategorySlug(group.subcategory),
+                                  );
+                                  return (
+                                    <li key={group.subcategory}>
+                                      <a
+                                        className={styles.megaSubcategoryLink}
+                                        href={siteHref(subcategoryHref)}
+                                        onClick={linkTo(subcategoryHref)}
+                                      >
+                                        {group.subcategory}
+                                      </a>
+                                    </li>
+                                  );
+                                }) : (
+                                  <li>
                                     <a
-                                      className={styles.megaProductLink}
-                                      href={siteHref(product.path)}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      title={product.title}
+                                      className={styles.megaSubcategoryLink}
+                                      href={siteHref(categoryHref)}
+                                      onClick={linkTo(categoryHref)}
                                     >
-                                      {product.title}
+                                      Xem tất cả
                                     </a>
                                   </li>
-                                ))}
+                                )}
                               </ul>
                             </div>
                           );

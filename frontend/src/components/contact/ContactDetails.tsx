@@ -6,9 +6,11 @@ import styles from './ContactDetails.module.css';
 export function ContactDetails() {
   return (
     <div className={styles.details}>
-      <p className="eyebrow">Kết nối trực tiếp</p>
-      <h2>Hãy kể chúng tôi nghe về nhu cầu của bạn.</h2>
-      <p className={styles.copy}>Dù là một chi tiết cần gia công, một hệ thống inox hay một hạng mục cần thi công, đội ngũ Tân Hoàng Phát sẵn sàng lắng nghe.</p>
+      <div className={styles.intro}>
+        <p className="eyebrow">Kết nối trực tiếp</p>
+        <h2>Hãy kể chúng tôi nghe về nhu cầu của bạn.</h2>
+        <p className={styles.copy}>Dù là một chi tiết cần gia công, một hệ thống inox hay một hạng mục cần thi công, đội ngũ Tân Hoàng Phát sẵn sàng lắng nghe.</p>
+      </div>
       <ul>
         <li><span><PhoneCall aria-hidden="true" size={19} /></span><div><small>Điện thoại</small><a href={`tel:${companyProfile.phone}`}>{companyProfile.phone}</a></div></li>
         <li><span><Mail aria-hidden="true" size={19} /></span><div><small>Email</small><a href={`mailto:${companyProfile.email}`}>{companyProfile.email}</a></div></li>

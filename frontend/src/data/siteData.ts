@@ -117,6 +117,7 @@ export const inoxProducts: InoxProduct[] = [
     path: '/san-pham/ban-inox',
     title: 'Bàn inox',
     category: 'Sản phẩm inox',
+    subcategory: 'Bàn và kệ inox',
     shortDescription: 'Bàn có bề mặt inox nhẵn, phù hợp những khu vực cần vệ sinh thường xuyên.',
     description: 'Bàn inox là lựa chọn phổ biến cho khu vực cần mặt bàn dễ lau chùi sau khi sử dụng. Thiết kế thực tế có thể được cân nhắc theo không gian, thao tác công việc và quy trình vệ sinh; thông số cụ thể cần được xác nhận theo yêu cầu từng đơn hàng.',
     highlights: [
@@ -128,7 +129,6 @@ export const inoxProducts: InoxProduct[] = [
     imageUrl: `https://images.unsplash.com/photo-1755604708691-cd9b930a56b9?auto=format&fit=crop&w=1600&q=85`,
     imageAlt: 'Bàn inox trong không gian ăn uống, ảnh của Johnny Ho trên Unsplash',
     imageCredit: 'Ảnh tham khảo: Johnny Ho / Unsplash',
-    popular: true,
     showMaterialReferences: true,
   },
   {
@@ -136,6 +136,7 @@ export const inoxProducts: InoxProduct[] = [
     path: '/san-pham/ghe-inox',
     title: 'Ghế inox',
     category: 'Sản phẩm inox',
+    subcategory: 'Ghế inox',
     shortDescription: 'Ghế khung inox gọn nhẹ, dễ lau chùi và phù hợp nhiều không gian sử dụng.',
     description: 'Ghế inox có thể được lựa chọn cho khu vực cần bề mặt dễ làm sạch và sử dụng thường xuyên. Hình dáng, cấu tạo mặt ngồi và kết cấu cụ thể tùy theo phương án sản phẩm; vui lòng trao đổi để xác định cấu hình phù hợp với không gian và nhu cầu.',
     highlights: [
@@ -147,10 +148,44 @@ export const inoxProducts: InoxProduct[] = [
     imageUrl: `https://images.unsplash.com/photo-1701948866896-6bef1cdc958e?auto=format&fit=crop&w=1600&q=85`,
     imageAlt: 'Ghế khung kim loại sáng màu, ảnh của ZENG YILI trên Unsplash',
     imageCredit: 'Ảnh tham khảo: ZENG YILI / Unsplash',
-    popular: true,
     showMaterialReferences: true,
   },
 ];
+
+/**
+ * Left column of the contact page: the workshop photo plus two production photos,
+ * followed by what happens after the form is submitted.
+ */
+export const contactIntro: {
+  notesTitle: string;
+  notes: string[];
+  images: {
+    primary: { src: string; alt: string };
+    secondary: { src: string; alt: string }[];
+  };
+} = {
+  notesTitle: 'Sau khi gửi biểu mẫu',
+  notes: [
+    'Email xác nhận sẽ được gửi tới bạn ngay sau khi biểu mẫu hoàn tất. Đại diện của Tân Hoàng Phát sẽ liên hệ trong vòng 24 giờ làm việc, tuỳ theo mức độ phức tạp của yêu cầu.',
+    'Chúng tôi sẽ sắp xếp một cuộc gọi hoặc buổi làm việc để trao đổi chi tiết về hạng mục bạn cần gia công.',
+  ],
+  images: {
+    primary: {
+      src: '/assets/tan-hoang-phat-factory.png',
+      alt: 'Nhà xưởng sản xuất của Tân Hoàng Phát tại Hà Nội',
+    },
+    secondary: [
+      {
+        src: `https://images.pexels.com/photos/7598915/pexels-photo-7598915.jpeg${imageParams}`,
+        alt: 'Khu vực sản xuất thiết bị inox, ảnh của Daniel Dan trên Pexels',
+      },
+      {
+        src: `https://images.pexels.com/photos/7254419/pexels-photo-7254419.jpeg${imageParams}`,
+        alt: 'Máy laser cắt kim loại trong xưởng, ảnh của Opt Lasers trên Pexels',
+      },
+    ],
+  },
+};
 
 export const materialReferences: MaterialReference[] = [
   {

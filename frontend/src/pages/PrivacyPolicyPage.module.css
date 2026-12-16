@@ -1,0 +1,136 @@
+.page {
+  padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+/* One reading column for the whole policy; long legal copy stays narrow on wide screens. */
+.sheet {
+  width: min(100%, 76ch);
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  gap: 0.9rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hero :global(.page-title) {
+  max-width: 24ch;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta svg {
+  flex: 0 0 auto;
+  color: var(--color-green-700);
+}
+
+/* ---------------------------------------------------------------- Document */
+
+.document {
+  display: grid;
+  min-width: 0;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.section {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.7vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.section p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.contactList {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+  margin: 0.2rem 0 0;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.contactList li {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.contactList svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--color-green-700);
+}
+
+.contactList strong {
+  margin-right: 0.25rem;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.contactList a {
+  color: var(--color-green-800);
+  font-weight: 600;
+  transition: color var(--motion-standard);
+}
+
+.contactList a:hover {
+  color: var(--color-green-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.closing {
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .contactList {
+    padding: 0.9rem;
+  }
+}

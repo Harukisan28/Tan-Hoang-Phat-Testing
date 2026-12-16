@@ -16,7 +16,10 @@ interface VisualizationResponse {
   };
 }
 
-const requiredColumns = ['name', 'category', 'image', 'details', 'popular'] as const;
+const requiredColumns = ['name', 'category', 'image', 'details'] as const;
+
+/** `category 2` is optional: it adds a second level inside a category. */
+const subcategoryColumns = ['category 2', 'category2', 'category 2 (tùy chọn)'] as const;
 
 let activeRequest: { key: string; promise: Promise<InoxProduct[]> } | null = null;
 
@@ -38,6 +41,7 @@ export function searchProducts(products: InoxProduct[], query: string): InoxProd
   return products.filter((product) => normalizeSearchText([
     product.title,
     product.category,
+    product.subcategory ?? '',
     product.shortDescription,
     product.description,
   ].join(' ')).includes(normalizedQuery));
@@ -46,11 +50,6 @@ export function searchProducts(products: InoxProduct[], query: string): InoxProd
 const asText = (value: unknown) => typeof value === 'string' || typeof value === 'number'
   ? String(value).trim()
   : '';
-
-const isPopular = (value: unknown) => {
-  if (value === true || value === 1) return true;
-  return ['true', '1', 'yes', 'y', 'checked', 'có', 'co'].includes(asText(value).toLocaleLowerCase('vi'));
-};
 
 const shortText = (value: string, maxLength = 160) => {
   if (value.length <= maxLength) return value;
@@ -75,22 +74,29 @@ export function parseProductCatalogResponse(response: VisualizationResponse): In
   ]));
 
   if (requiredColumns.some((column) => !columnIndexes.has(column))) {
-    throw new Error('The sheet must include name, category, image, details, and popular columns.');
+    throw new Error('The sheet must include name, category, image, and details columns.');
   }
+
+  const subcategoryIndex = subcategoryColumns
+    .map((column) => columnIndexes.get(column))
+    .find((index): index is number => index !== undefined);
 
   const usedSlugs = new Set<string>();
   const products: InoxProduct[] = [];
 
   for (const row of response.table?.rows ?? []) {
-    const valueAt = (column: (typeof requiredColumns)[number]) => {
-      const cell = row.c?.[columnIndexes.get(column) ?? -1];
-      return cell?.v ?? cell?.f ?? '';
+    const cellValue = (index: number | undefined) => {
+      if (index === undefined) return '';
+      const cell = row.c?.[index];
+      return asText(cell?.v ?? cell?.f ?? '');
     };
+    const valueAt = (column: (typeof requiredColumns)[number]) => cellValue(columnIndexes.get(column));
 
-    const title = asText(valueAt('name'));
-    const category = asText(valueAt('category'));
-    const imageUrl = asText(valueAt('image'));
-    const description = asText(valueAt('details'));
+    const title = valueAt('name');
+    const category = valueAt('category');
+    const imageUrl = valueAt('image');
+    const description = valueAt('details');
+    const subcategory = cellValue(subcategoryIndex);
 
     if (!title || !category || !description) continue;
 
@@ -116,11 +122,11 @@ export function parseProductCatalogResponse(response: VisualizationResponse): In
       path: `/san-pham/${slug}`,
       title,
       category,
+      subcategory: subcategory || undefined,
       shortDescription: productSummary(description),
       description,
       imageUrl,
       imageAlt: `Ảnh ${title}`,
-      popular: isPopular(valueAt('popular')),
     });
   }
 
@@ -187,9 +193,17 @@ export function fetchProductCatalogFromSheet(sheetId: string, sheetGid = '0'): P
   return promise;
 }
 
+export interface ProductSubcategory {
+  /** Empty when the sheet leaves `category 2` blank for these rows. */
+  subcategory: string;
+  products: InoxProduct[];
+}
+
 export interface ProductCategory {
   category: string;
   products: InoxProduct[];
+  /** Products of this category split by the optional `category 2` column. */
+  subcategories: ProductSubcategory[];
 }
 
 /** URL-safe slug for a category name, used by `/san-pham/danh-muc/<slug>`. */
@@ -198,18 +212,57 @@ export const productCategorySlug = (category: string): string => normalizeSlug(c
 export const findCategoryBySlug = (categories: ProductCategory[], slug: string): ProductCategory | null =>
   categories.find((category) => productCategorySlug(category.category) === slug) ?? null;
 
+/** Sub-category URL slug, used by `/san-pham/danh-muc/<category>/<sub-category>`. */
+export const productSubcategorySlug = (subcategory: string): string => normalizeSlug(subcategory) || 'khac';
+
+export const findSubcategoryBySlug = (
+  category: ProductCategory | null,
+  slug: string,
+): ProductSubcategory | null =>
+  category?.subcategories.find(
+    (group) => group.subcategory && productSubcategorySlug(group.subcategory) === slug,
+  ) ?? null;
+
+export type ProductSortDirection = 'asc' | 'desc';
+
+/** Listing pages read A–Z (or Z–A) whatever order the sheet rows arrive in. */
+export const sortProductsAlphabetically = (
+  products: InoxProduct[],
+  direction: ProductSortDirection = 'asc',
+): InoxProduct[] => {
+  const sorted = [...products].sort((first, second) => first.title.localeCompare(second.title, 'vi'));
+  return direction === 'desc' ? sorted.reverse() : sorted;
+};
+
 export function groupProductsByCategory(products: InoxProduct[]): ProductCategory[] {
-  const groupedProducts = new Map<string, InoxProduct[]>();
+  const groupedProducts = new Map<string, Map<string, InoxProduct[]>>();
 
   for (const product of products) {
     const category = product.category.trim() || 'Khác';
-    const categoryProducts = groupedProducts.get(category) ?? [];
-    categoryProducts.push(product);
-    groupedProducts.set(category, categoryProducts);
+    const subcategory = product.subcategory?.trim() ?? '';
+    const categoryGroups = groupedProducts.get(category) ?? new Map<string, InoxProduct[]>();
+    const subcategoryProducts = categoryGroups.get(subcategory) ?? [];
+    subcategoryProducts.push(product);
+    categoryGroups.set(subcategory, subcategoryProducts);
+    groupedProducts.set(category, categoryGroups);
   }
 
-  return Array.from(groupedProducts, ([category, categoryProducts]) => ({ category, products: categoryProducts }))
-    .sort((first, second) => first.category.localeCompare(second.category, 'vi'));
+  return Array.from(groupedProducts, ([category, categoryGroups]) => {
+    const subcategories = Array.from(categoryGroups, ([subcategory, subcategoryProducts]) => ({
+      subcategory,
+      products: subcategoryProducts,
+    })).sort((first, second) => {
+      // Rows without `category 2` stay at the top instead of sorting as an empty label.
+      if (!first.subcategory || !second.subcategory) return (first.subcategory ? 1 : 0) - (second.subcategory ? 1 : 0);
+      return first.subcategory.localeCompare(second.subcategory, 'vi');
+    });
+
+    return {
+      category,
+      products: subcategories.flatMap((group) => group.products),
+      subcategories,
+    };
+  }).sort((first, second) => first.category.localeCompare(second.category, 'vi'));
 }
 
 export const fallbackProducts = inoxProducts;

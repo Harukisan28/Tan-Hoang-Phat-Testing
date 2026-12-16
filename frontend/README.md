@@ -62,8 +62,8 @@ After the records resolve, press **Check again** in **Settings → Pages** and e
 
 The product catalog can read from a public, view-only Google Sheet. To set it up:
 
-1. Create a sheet with a header row containing these five column names: `name`, `category`, `image`, `details`, `popular`.
-2. Add products below the header. Use a Google Sheets checkbox for `popular`; checked products are featured in **Sản phẩm nổi bật** and also remain in their category in **Sản phẩm tiêu biểu**.
+1. Create a sheet with a header row containing these column names: `name`, `category`, `image`, `details`. The optional `category 2` column adds a second level inside a category.
+2. Add products below the header. `category 2` may stay empty. Each sub-category becomes a filter chip on its category page and a link inside the **Sản phẩm** menu; picking one opens `/san-pham/danh-muc/<category>/<sub-category>`. Listings are always flat, sorted A–Z by default. The sort control above the grid switches between A→Z and Z→A, and the **Danh mục sản phẩm** panel lists every category as a checkbox, so several categories can be combined; a link to `/san-pham/danh-muc/:category` pre-ticks that category.
 3. In Google Sheets, share the sheet as **Anyone with the link — Viewer**. The website only reads product data; it cannot edit the sheet.
 4. Put a direct, public HTTPS image URL in each `image` cell. The URL must load the actual image without sign-in; a Google Drive preview/share page is not a direct image URL.
 5. Copy the spreadsheet ID from its URL (the part between `/d/` and `/edit`). For the first sheet tab, use `0` for the tab ID; for another tab, copy its `gid` from the sheet URL.
@@ -75,8 +75,11 @@ The page checks the sheet on load, about once per minute, and when a hidden tab 
 ## Routes
 
 - `/`
-- `/linh-vuc-hoat-dong`
+- `/san-pham` (every product, sorted A–Z)
+- `/san-pham/danh-muc/:category` (one category, sorted A–Z, with sub-category filter chips)
+- `/san-pham/danh-muc/:category/:sub-category` (one sub-category)
 - `/san-pham/:slug` (generated from the product name)
 - `/lien-he`
+- `/chinh-sach-bao-mat` (privacy policy, linked from the footer and opened in a new tab)
 
 The site is informational only. It intentionally contains no purchase, cart, checkout, account, or pricing flows.

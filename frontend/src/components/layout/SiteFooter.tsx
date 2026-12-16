@@ -1,43 +1,38 @@
 import type { MouseEvent } from 'react';
-import { ArrowUpRight, Factory, Globe, Mail, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
+import { Factory, Globe, Mail, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
 import { companyProfile, navItems } from '../../data/siteData';
-import { groupProductsByCategory, productCategorySlug } from '../../data/productCatalog';
-import type { InoxProduct, RouteHref } from '../../types/site';
+import type { RouteHref, RoutePath } from '../../types/site';
 import { displayUrl } from '../../utils/format';
-import { navigateTo, productCategoryPath, siteHref } from '../../utils/routing';
+import { navigateTo, siteAsset, siteHref } from '../../utils/routing';
 import styles from './SiteFooter.module.css';
 
-interface SiteFooterProps {
-  products: InoxProduct[];
-}
+/**
+ * The privacy policy opens in its own tab, so a visitor reading the footer keeps
+ * the page they were browsing in place.
+ */
+const privacyPolicyPath: RoutePath = '/chinh-sach-bao-mat';
 
-/** The footer is a directory, so it lists at most six groups before linking to the full catalogue. */
-const footerCategoryLimit = 6;
-
-export function SiteFooter({ products }: SiteFooterProps) {
+export function SiteFooter() {
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>, href: RouteHref) => {
     event.preventDefault();
     navigateTo(href);
   };
-
-  const categories = groupProductsByCategory(products).slice(0, footerCategoryLimit);
 
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>
-            <h2 className={styles.title}>Công ty</h2>
+            <a
+              className={styles.brand}
+              href={siteHref('/')}
+              aria-label="Tân Hoàng Phát - Trang chủ"
+              onClick={(event) => handleNavigate(event, '/')}
+            >
+              <img src={siteAsset('/assets/tan-hoang-phat-logo.jpeg')} alt="Logo Công ty TNHH Tân Hoàng Phát" />
+            </a>
             <p className={styles.legalName}>{companyProfile.legalName}</p>
             <p className={styles.aboutText}>{companyProfile.description}</p>
-            <nav className={styles.pageLinks} aria-label="Liên kết trang">
-              {navItems.map((item) => (
-                <a key={item.href} href={siteHref(item.href)} onClick={(event) => handleNavigate(event, item.href)}>
-                  {item.label}
-                  <ArrowUpRight aria-hidden="true" size={13} />
-                </a>
-              ))}
-            </nav>
           </div>
 
           <div>
@@ -55,28 +50,22 @@ export function SiteFooter({ products }: SiteFooterProps) {
           </div>
 
           <div>
-            <h2 className={styles.title}>Danh mục sản phẩm</h2>
-            {categories.length > 0 ? (
-              <ul className={styles.categoryList}>
-                {categories.map((category) => {
-                  const href = productCategoryPath(productCategorySlug(category.category));
-                  return (
-                    <li key={category.category}>
-                      <a className={styles.categoryLink} href={siteHref(href)} onClick={(event) => handleNavigate(event, href)}>
-                        <span className={styles.categoryName}>{category.category}</span>
-                        <span className={styles.categoryCount}>{category.products.length}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className={styles.aboutText}>Danh mục sản phẩm đang được cập nhật.</p>
-            )}
-            <a className={styles.allLink} href={siteHref('/san-pham')} onClick={(event) => handleNavigate(event, '/san-pham')}>
-              Tất cả sản phẩm
-              <ArrowUpRight aria-hidden="true" size={13} />
-            </a>
+            <h2 className={styles.title}>Truy cập nhanh</h2>
+            <ul className={styles.quickList}>
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a href={siteHref(item.href)} onClick={(event) => handleNavigate(event, item.href)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                {/* Listed with the other shortcuts; the policy itself opens in its own tab. */}
+                <a href={siteHref(privacyPolicyPath)} target="_blank" rel="noopener noreferrer">
+                  Chính sách bảo mật
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div>
