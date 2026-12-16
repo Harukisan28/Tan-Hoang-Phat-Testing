@@ -20,7 +20,6 @@
   margin: 0;
   color: var(--color-black);
   font-family: var(--font-heading);
-  font-size: clamp(1.85rem, 3.1vw, 2.6rem);
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.02em;
@@ -30,7 +29,6 @@
   max-width: 62ch;
   margin: 1rem 0 0;
   color: var(--color-muted);
-  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -56,13 +54,11 @@
   border-top: 1px solid var(--color-line);
   background: var(--color-white);
   color: var(--color-ink);
-  font-size: 0.92rem;
   font-weight: 600;
 }
 
 .introMedia figcaption span {
   color: var(--color-green-800);
-  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -91,7 +87,6 @@
   margin: 0;
   color: var(--color-green-800);
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -105,7 +100,6 @@
   padding-bottom: 0.15rem;
   border-bottom: 1px solid currentColor;
   color: var(--color-green-800);
-  font-size: 0.92rem;
   font-weight: 700;
   white-space: nowrap;
   transition: gap var(--motion-standard), color var(--motion-standard);
@@ -154,7 +148,6 @@
   margin: 0;
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -163,7 +156,6 @@
   max-width: 62ch;
   margin: 0.55rem 0 0;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 0.98rem;
   line-height: 1.6;
 }
 
@@ -177,7 +169,6 @@
 
 .ctaPhone {
   color: var(--color-white);
-  font-size: 0.95rem;
   font-weight: 700;
   border-bottom: 1px solid rgba(255, 255, 255, 0.55);
 }

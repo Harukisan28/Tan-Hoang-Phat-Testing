@@ -41,7 +41,6 @@
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
   font-weight: 400;
 }
 
@@ -108,7 +107,6 @@
 .suggestionTitle {
   overflow: hidden;
   font-family: var(--font-body);
-  font-size: 0.9375rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -117,7 +115,6 @@
 .suggestionCategory {
   overflow: hidden;
   color: var(--color-muted);
-  font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -126,7 +123,6 @@
   margin: 0;
   padding: 0.85rem;
   color: var(--color-muted);
-  font-size: 0.875rem;
 }
 
 @media (max-width: 920px) {
