@@ -1,29 +1,36 @@
+/*
+ * Two pick-up buttons, icons only. 48px targets stay comfortable to tap while the
+ * whole control stays small enough not to sit on top of the page content.
+ */
 .actions {
   position: fixed;
   z-index: 15;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
-  /* A single shared column keeps both buttons exactly the same width. */
+  /* A single column keeps the desktop pair stacked at the right edge. */
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .action {
   display: inline-flex;
-  width: 100%;
-  min-height: 48px;
+  width: 3rem;
+  height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.65rem 0.9rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-button);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--motion-standard), border-color var(--motion-standard), color var(--motion-standard);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-soft);
+  transition:
+    background var(--motion-standard),
+    border-color var(--motion-standard),
+    color var(--motion-standard);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-green-700);
+  outline-offset: 2px;
 }
 
 .call {
@@ -38,38 +45,33 @@
   color: var(--color-white);
 }
 
+/* The real Zalo mark sits white on the brand blue so it stays recognisable at 48px. */
 .zalo {
-  border-color: var(--color-green-700);
-  background: var(--color-white);
-  color: var(--color-green-800);
+  border-color: var(--color-zalo);
+  background: var(--color-zalo);
+  color: var(--color-white);
 }
 
 .zalo:hover {
-  background: var(--color-green-100);
+  border-color: var(--color-zalo-dark);
+  background: var(--color-zalo-dark);
+  color: var(--color-white);
 }
 
-.mobileLabel {
-  display: none;
+/* The Zalo glyph is a wide wordmark, so it is sized by width rather than a square box. */
+.zaloMark {
+  width: 1.6rem;
+  height: auto;
+  fill: currentColor;
 }
 
 @media (max-width: 760px) {
+  /* Phones get the pair side by side, hugging the bottom-right corner. */
   .actions {
-    width: min(15rem, calc(100vw - 1.5rem));
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, 3rem);
+    grid-auto-flow: column;
+    gap: 0.45rem;
     right: max(0.75rem, env(safe-area-inset-right));
     bottom: max(0.75rem, env(safe-area-inset-bottom));
-  }
-
-  .action {
-    padding-inline: 0.6rem;
-  }
-
-  .desktopLabel {
-    display: none;
-  }
-
-  .mobileLabel {
-    display: inline;
   }
 }

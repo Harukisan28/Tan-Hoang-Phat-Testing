@@ -26,6 +26,10 @@
   --color-green-100: #eaf5ed;
   --color-danger: #b42318;
 
+  /* Zalo brand blue, used only on the Zalo contact shortcut. */
+  --color-zalo: #0068ff;
+  --color-zalo-dark: #0056d6;
+
   /* Legacy accent names map to the company green for existing component styles. */
   --color-gold-500: var(--color-green-700);
   --color-gold-300: var(--color-green-500);

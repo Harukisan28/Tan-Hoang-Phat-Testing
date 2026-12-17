@@ -53,25 +53,6 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className={styles.title}>Truy cập nhanh</h2>
-            <ul className={styles.quickList}>
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <a href={siteHref(item.href)} onClick={(event) => handleNavigate(event, item.href)}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                {/* Listed with the other shortcuts; the policy itself opens in its own tab. */}
-                <a href={siteHref(privacyPolicyPath)} target="_blank" rel="noopener noreferrer">
-                  Chính sách bảo mật
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
             <h2 className={styles.title}>Liên hệ</h2>
             <a className={styles.hotline} href={`tel:${companyProfile.phone}`}>
               <PhoneCall aria-hidden="true" size={19} />
@@ -96,14 +77,32 @@ export function SiteFooter() {
               </li>
             </ul>
           </div>
+
+          <div>
+            <h2 className={styles.title}>Truy cập nhanh</h2>
+            <ul className={styles.quickList}>
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a href={siteHref(item.href)} onClick={(event) => handleNavigate(event, item.href)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                {/* Listed with the other shortcuts; the policy itself opens in its own tab. */}
+                <a href={siteHref(privacyPolicyPath)} target="_blank" rel="noopener noreferrer">
+                  Chính sách bảo mật
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div className={styles.bottomBar}>
         <div className="container">
           <div className={styles.bottom}>
-            <span>© {new Date().getFullYear()} {companyProfile.legalName}. Bảo lưu mọi quyền.</span>
-            <span className={styles.slogan}>{companyProfile.tagline}</span>
+            <span>© {new Date().getFullYear()} {companyProfile.legalName}. All rights reserved.</span>
           </div>
         </div>
       </div>

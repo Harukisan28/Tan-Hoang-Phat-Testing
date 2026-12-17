@@ -1,6 +1,7 @@
 .footer {
   position: relative;
-  padding: clamp(2.5rem, 4vw, 3.5rem) 0 calc(7.5rem + env(safe-area-inset-bottom));
+  /* Enough room under the copyright line for the text itself, no blank band. */
+  padding: clamp(2.5rem, 4vw, 3.5rem) 0 calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--color-white);
   box-shadow: var(--shadow-footer);
   color: var(--color-ink);
@@ -9,11 +10,12 @@
 .grid {
   display: grid;
   min-width: 0;
+  /* Width follows content: contact needs room for the email, shortcuts size to their links. */
   grid-template-columns:
-    minmax(0, 1.5fr)
+    minmax(0, 1.4fr)
     minmax(0, 1.15fr)
-    minmax(0, 0.8fr)
-    minmax(0, 1.05fr);
+    minmax(0, 1.05fr)
+    auto;
   gap: clamp(1.5rem, 3vw, 2.5rem);
   padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
@@ -22,14 +24,15 @@
   min-width: 0;
 }
 
+/* Column headings are bold again, but keep sentence case. */
 .title {
   margin: 0 0 0.85rem;
   color: var(--color-green-800);
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
 }
 
 /* --------------------------------------------------------------- Company */
@@ -165,23 +168,20 @@
 }
 
 .bottom {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
   padding-top: 1.1rem;
   color: var(--color-muted);
   line-height: 1.5;
   text-align: center;
 }
 
-.slogan {
-  color: var(--color-green-800);
-  font-weight: 600;
-}
-
 /* ------------------------------------------------------------ Breakpoints */
 
 @media (max-width: 1080px) {
+  /* The shortcuts column now ends at the right edge, under the floating call bar. */
+  .footer {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
@@ -194,8 +194,9 @@
 }
 
 @media (max-width: 900px) {
+  /* The floating call bar spans the width here, so the last line clears it exactly. */
   .footer {
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
   .grid {
@@ -205,5 +206,15 @@
 
   .about {
     grid-column: auto;
+  }
+}
+
+/*
+ * Between 761px and 900px the two icons stack into a narrow column, so the
+ * footer only needs the same snug bottom padding as a wide screen.
+ */
+@media (min-width: 761px) and (max-width: 900px) {
+  .footer {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   }
 }

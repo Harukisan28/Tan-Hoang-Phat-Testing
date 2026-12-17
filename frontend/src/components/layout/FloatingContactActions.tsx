@@ -1,7 +1,12 @@
 import { PhoneCall } from 'lucide-react';
 import { companyProfile } from '../../data/siteData';
+import { ZaloMark } from '../ui/ZaloMark';
 import styles from './FloatingContactActions.module.css';
 
+/**
+ * Icon-only shortcuts to the hotline and Zalo. The labels live in `aria-label`
+ * and `title` so the buttons stay compact over the page content.
+ */
 export function FloatingContactActions() {
   return (
     <nav className={styles.actions} aria-label="Liên hệ nhanh">
@@ -9,10 +14,9 @@ export function FloatingContactActions() {
         className={`${styles.action} ${styles.call}`}
         href={`tel:${companyProfile.phone}`}
         aria-label={`Gọi ${companyProfile.phone}, mở trình quay số`}
+        title={`Gọi ${companyProfile.phone}`}
       >
-        <PhoneCall aria-hidden="true" size={19} strokeWidth={2} />
-        <span className={styles.desktopLabel}>Gọi {companyProfile.phone}</span>
-        <span className={styles.mobileLabel}>Gọi điện</span>
+        <PhoneCall aria-hidden="true" size={20} strokeWidth={2} />
       </a>
       <a
         className={`${styles.action} ${styles.zalo}`}
@@ -20,9 +24,9 @@ export function FloatingContactActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Nhắn Zalo qua số ${companyProfile.phone}, mở trong tab mới`}
+        title={`Nhắn Zalo ${companyProfile.phone}`}
       >
-        <span className={styles.desktopLabel}>Nhắn Zalo</span>
-        <span className={styles.mobileLabel}>Zalo</span>
+        <ZaloMark className={styles.zaloMark} />
       </a>
     </nav>
   );
