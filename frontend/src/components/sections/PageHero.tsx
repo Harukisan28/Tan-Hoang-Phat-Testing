@@ -35,7 +35,7 @@ export function PageHero({
           <ButtonLink href="/" variant="outline" size="small" onNavigate={onNavigate}>
             Trang chủ
           </ButtonLink>
-          <span aria-hidden="true">/</span>
+          <span className={styles.separator} aria-hidden="true">/</span>
           {parents?.map((parent) => (
             <Fragment key={parent.href}>
               <a
@@ -48,10 +48,10 @@ export function PageHero({
               >
                 {parent.label}
               </a>
-              <span aria-hidden="true">/</span>
+              <span className={styles.separator} aria-hidden="true">/</span>
             </Fragment>
           ))}
-          <span>{currentLabel}</span>
+          <span className={styles.current}>{currentLabel}</span>
         </div>
         {hasIntro && (
           <div className={styles.inner}>
