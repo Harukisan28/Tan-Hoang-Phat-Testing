@@ -17,6 +17,8 @@ const isProductsPath = (path: RoutePath) => path === '/san-pham' || path.startsW
 export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
+  /** Mobile only: the arrow next to "Sản phẩm" expands the category list in place. */
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const menuPanelRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
@@ -32,12 +34,14 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setIsMenuOpen(false);
+      setIsMobileProductsOpen(false);
       menuButtonRef.current?.focus();
     };
 
     const handlePointerDown = (event: PointerEvent) => {
       if (menuPanelRef.current?.contains(event.target as Node) || menuButtonRef.current?.contains(event.target as Node)) return;
       setIsMenuOpen(false);
+      setIsMobileProductsOpen(false);
       menuButtonRef.current?.focus();
     };
 
@@ -75,6 +79,7 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
     const shouldReturnFocus = isMenuOpen;
     setIsMenuOpen(false);
     setIsProductsOpen(false);
+    setIsMobileProductsOpen(false);
     if (shouldReturnFocus) menuButtonRef.current?.focus();
   };
 
@@ -265,19 +270,105 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
         aria-hidden={!isMenuOpen}
       >
         <div className="container">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              className={`${styles.mobileNavLink} ${currentPath === item.href ? styles.mobileNavLinkActive : ''}`.trim()}
-              href={siteHref(item.href)}
-              tabIndex={isMenuOpen ? 0 : -1}
-              aria-current={currentPath === item.href ? 'page' : undefined}
-              onClick={linkTo(item.href)}
-            >
-              <span>{item.label}</span>
-              <ChevronDown aria-hidden="true" size={16} className={styles.mobileArrow} />
-            </a>
-          ))}
+          {navItems.map((item) => {
+            if (item.href !== '/san-pham') {
+              return (
+                <a
+                  key={item.href}
+                  className={`${styles.mobileNavLink} ${currentPath === item.href ? styles.mobileNavLinkActive : ''}`.trim()}
+                  href={siteHref(item.href)}
+                  tabIndex={isMenuOpen ? 0 : -1}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  onClick={linkTo(item.href)}
+                >
+                  <span>{item.label}</span>
+                </a>
+              );
+            }
+
+            /* Label goes to the catalogue; the arrow opens the category list under it. */
+            return (
+              <div key={item.href} className={styles.mobileNavGroup}>
+                <div className={styles.mobileNavRow}>
+                  <a
+                    className={`${styles.mobileNavLink} ${isProductsPath(currentPath) ? styles.mobileNavLinkActive : ''}`.trim()}
+                    href={siteHref('/san-pham')}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    aria-current={currentPath === '/san-pham' ? 'page' : undefined}
+                    onClick={linkTo('/san-pham')}
+                  >
+                    <span>{item.label}</span>
+                  </a>
+                  <button
+                    type="button"
+                    className={`${styles.mobileNavToggle} ${isMobileProductsOpen ? styles.mobileNavToggleOpen : ''}`.trim()}
+                    aria-expanded={isMobileProductsOpen}
+                    aria-controls="mobile-products-panel"
+                    aria-label={isMobileProductsOpen ? 'Thu gọn danh mục sản phẩm' : 'Mở danh mục sản phẩm'}
+                    tabIndex={isMenuOpen ? 0 : -1}
+                    onClick={() => setIsMobileProductsOpen((open) => !open)}
+                  >
+                    <ChevronDown
+                      aria-hidden="true"
+                      size={20}
+                      className={isMobileProductsOpen ? styles.mobileArrowOpen : ''}
+                    />
+                  </button>
+                </div>
+
+                <div id="mobile-products-panel" className={styles.mobileProductsPanel} hidden={!isMobileProductsOpen}>
+                  {productCategories.map((category) => {
+                    const categoryHref = productCategoryPath(productCategorySlug(category.category));
+                    const subcategories = category.subcategories.filter((group) => group.subcategory);
+
+                    return (
+                      <div className={styles.mobileCategoryBlock} key={category.category}>
+                        <a
+                          className={styles.mobileCategoryLink}
+                          href={siteHref(categoryHref)}
+                          tabIndex={isMenuOpen && isMobileProductsOpen ? 0 : -1}
+                          onClick={linkTo(categoryHref)}
+                        >
+                          {category.category}
+                        </a>
+                        <ul className={styles.mobileSubcategoryList}>
+                          {subcategories.length > 0 ? subcategories.map((group) => {
+                            const subcategoryHref = productCategoryPath(
+                              productCategorySlug(category.category),
+                              productSubcategorySlug(group.subcategory),
+                            );
+                            return (
+                              <li key={group.subcategory}>
+                                <a
+                                  className={styles.mobileSubcategoryLink}
+                                  href={siteHref(subcategoryHref)}
+                                  tabIndex={isMenuOpen && isMobileProductsOpen ? 0 : -1}
+                                  onClick={linkTo(subcategoryHref)}
+                                >
+                                  {group.subcategory}
+                                </a>
+                              </li>
+                            );
+                          }) : (
+                            <li>
+                              <a
+                                className={styles.mobileSubcategoryLink}
+                                href={siteHref(categoryHref)}
+                                tabIndex={isMenuOpen && isMobileProductsOpen ? 0 : -1}
+                                onClick={linkTo(categoryHref)}
+                              >
+                                Xem tất cả
+                              </a>
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </nav>
     </header>

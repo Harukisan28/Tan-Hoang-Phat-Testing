@@ -18,6 +18,9 @@ export function SiteFooter() {
     navigateTo(href);
   };
 
+  /* Falls back to the full address if it has no "@", so the wrap hint is always safe. */
+  const [emailUser, emailDomain] = companyProfile.email.split('@');
+
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -83,7 +86,9 @@ export function SiteFooter() {
               </li>
               <li>
                 <Mail aria-hidden="true" size={17} />
-                <a href={`mailto:${companyProfile.email}`}>{companyProfile.email}</a>
+                <a href={`mailto:${companyProfile.email}`}>
+                  {emailDomain ? <>{emailUser}@<wbr />{emailDomain}</> : companyProfile.email}
+                </a>
               </li>
               <li>
                 <Globe aria-hidden="true" size={17} />

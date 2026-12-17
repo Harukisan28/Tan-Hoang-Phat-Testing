@@ -6,12 +6,11 @@
   --font-weight-heading: 700;
 
   /*
-   * Two text sizes for the whole site: every heading is 32px (the size of
-   * "Tất cả sản phẩm" on the products page) and every other line is 25.6px
-   * (the size of the "Tầm nhìn" heading). Only weight changes between them.
+   * Two text sizes for the whole site, scaled to two thirds of the 32px / 25.6px
+   * pair measured on the products page. Only weight changes between them.
    */
-  --size-heading: 2rem;
-  --size-text: 1.6rem;
+  --size-heading: calc(2rem * 2 / 3);
+  --size-text: calc(1.6rem * 2 / 3);
 
   --color-black: #080808;
   --color-ink: #171717;
@@ -44,8 +43,7 @@
   --size-contact-heading: clamp(1.5rem, 2.6vw, 2rem);
   --size-contact-body: 1rem;
 
-  /* Wider shell so the larger type keeps comfortable line lengths. */
-  --content-max: 1360px;
+  --content-max: 1200px;
   --section-space: clamp(3rem, 6vw, 5.5rem);
   --radius-card: 4px;
   --radius-button: 4px;
