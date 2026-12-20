@@ -1,0 +1,82 @@
+.section {
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.header > * {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-green-800);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  /* Sentence case: only the first letter is capitalised. */
+  text-transform: none;
+}
+
+.link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--color-green-800);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: gap var(--motion-standard), color var(--motion-standard);
+}
+
+.link:hover {
+  gap: 0.7rem;
+  color: var(--color-green-700);
+}
+
+/* Five areas across a wide screen, then 4 / 3 / 2 as room runs out. */
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}

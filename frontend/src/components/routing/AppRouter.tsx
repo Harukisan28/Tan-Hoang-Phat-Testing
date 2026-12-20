@@ -5,6 +5,7 @@ import { FloatingContactActions } from '../layout/FloatingContactActions';
 import { ScrollToTop } from '../layout/ScrollToTop';
 import { ContactPage } from '../../pages/ContactPage';
 import { HomePage } from '../../pages/HomePage';
+import { IntroductionPage } from '../../pages/IntroductionPage';
 import { PrivacyPolicyPage } from '../../pages/PrivacyPolicyPage';
 import { ProductDetailPage } from '../../pages/ProductDetailPage';
 import { ProductsPage } from '../../pages/ProductsPage';
@@ -77,7 +78,9 @@ export function AppRouter() {
 
     switch (path) {
       case '/':
-        return <HomePage onNavigate={handleNavigate} />;
+        return <HomePage products={products} onNavigate={handleNavigate} />;
+      case '/gioi-thieu':
+        return <IntroductionPage onNavigate={handleNavigate} />;
       case '/lien-he':
         return <ContactPage products={products} onNavigate={handleNavigate} />;
       case '/chinh-sach-bao-mat':

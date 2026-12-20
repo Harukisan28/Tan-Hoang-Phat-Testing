@@ -47,6 +47,8 @@
   --size-contact-heading: clamp(1.5rem, 2.6vw, 2rem);
   --size-contact-body: 1rem;
 
+  /* Overwritten with the measured height of the sticky header on mount. */
+  --site-header-height: 15rem;
   --content-max: 1200px;
   --section-space: clamp(3rem, 6vw, 5.5rem);
   --radius-card: 4px;

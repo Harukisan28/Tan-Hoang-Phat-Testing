@@ -19,12 +19,29 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   /** Mobile only: the arrow next to "Sản phẩm" expands the category list in place. */
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuPanelRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const productsTriggerRef = useRef<HTMLAnchorElement>(null);
   const skipProductsOpenOnFocusRef = useRef(false);
   const productCategories = useMemo(() => groupProductsByCategory(products), [products]);
+
+  /* Publishes the sticky header height so long columns can offset their own sticky parts. */
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === 'undefined') return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty(
+        '--site-header-height',
+        `${Math.round(entry.contentRect.height)}px`,
+      );
+    });
+
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -94,7 +111,7 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   };
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={styles.mainBar}>
         <div className="container">
           <div className={styles.mastheadInner}>

@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { Factory, Globe, Mail, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
+import { Factory, Globe, Mail, MapPin, PhoneCall } from 'lucide-react';
 import { companyProfile, navItems } from '../../data/siteData';
 import type { RouteHref, RoutePath } from '../../types/site';
 import { displayUrl } from '../../utils/format';
@@ -32,7 +32,10 @@ export function SiteFooter() {
               aria-label="Tân Hoàng Phát - Trang chủ"
               onClick={(event) => handleNavigate(event, '/')}
             >
-              <img src={siteAsset('/assets/tan-hoang-phat-logo.jpeg')} alt="Logo Công ty TNHH Tân Hoàng Phát" />
+              <img
+                src={siteAsset('/assets/tan-hoang-phat-logo.jpeg')}
+                alt={`Logo ${companyProfile.legalName}`}
+              />
             </a>
             <p className={styles.legalName}>{companyProfile.legalName}</p>
             <p className={styles.aboutText}>{companyProfile.description}</p>
@@ -43,28 +46,27 @@ export function SiteFooter() {
             <ul className={styles.list}>
               <li>
                 <MapPin aria-hidden="true" size={17} />
-                <span><strong>Trụ sở</strong> {companyProfile.address}</span>
+                <span><strong>Trụ sở:</strong> {companyProfile.address}</span>
               </li>
               <li>
                 <Factory aria-hidden="true" size={17} />
-                <span><strong>Xưởng sản xuất</strong> {companyProfile.workshop}</span>
+                <span><strong>Xưởng sản xuất:</strong> {companyProfile.workshop}</span>
               </li>
             </ul>
           </div>
 
           <div>
             <h2 className={styles.title}>Liên hệ</h2>
-            <a className={styles.hotline} href={`tel:${companyProfile.phone}`}>
-              <PhoneCall aria-hidden="true" size={19} />
-              {companyProfile.phone}
-            </a>
+            {/* One list keeps every row of this column on the same rhythm. */}
             <ul className={styles.list}>
-              <li>
-                <MessageCircle aria-hidden="true" size={17} />
-                <a href={`https://zalo.me/${companyProfile.phone}`} target="_blank" rel="noopener noreferrer">
-                  Nhắn Zalo {companyProfile.phone}
-                </a>
-              </li>
+              {companyProfile.contacts.map((contact) => (
+                <li key={contact.phone}>
+                  <PhoneCall aria-hidden="true" size={17} />
+                  <a href={`tel:${contact.phone}`}>
+                    {contact.name}: {contact.phone}
+                  </a>
+                </li>
+              ))}
               <li>
                 <Mail aria-hidden="true" size={17} />
                 <a href={`mailto:${companyProfile.email}`}>

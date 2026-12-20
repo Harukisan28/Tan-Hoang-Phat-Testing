@@ -1,8 +1,14 @@
 export type InoxProductSlug = string;
 export type InoxProductPath = `/san-pham/${string}`;
 export type ProductListPath = '/san-pham' | `/san-pham/danh-muc/${string}`;
-export type RoutePath = '/' | '/lien-he' | '/chinh-sach-bao-mat' | ProductListPath | InoxProductPath;
+export type RoutePath = '/' | '/gioi-thieu' | '/lien-he' | '/chinh-sach-bao-mat' | ProductListPath | InoxProductPath;
 export type RouteHref = RoutePath;
+
+/** A named person customers can call directly. */
+export interface CompanyContact {
+  name: string;
+  phone: string;
+}
 
 export interface CompanyProfile {
   name: string;
@@ -14,6 +20,7 @@ export interface CompanyProfile {
   website: string;
   address: string;
   workshop: string;
+  contacts: CompanyContact[];
 }
 
 export interface NavItem {

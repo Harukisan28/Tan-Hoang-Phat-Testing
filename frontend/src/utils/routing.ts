@@ -4,6 +4,7 @@ const categoryPathPrefix = '/san-pham/danh-muc/';
 
 export const isRoutePath = (value: string): value is RoutePath =>
   value === '/' ||
+  value === '/gioi-thieu' ||
   value === '/lien-he' ||
   value === '/chinh-sach-bao-mat' ||
   value === '/san-pham' ||

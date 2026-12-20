@@ -9,19 +9,24 @@ import type {
 
 export const companyProfile: CompanyProfile = {
   name: 'Tân Hoàng Phát',
-  legalName: 'CÔNG TY TNHH TÂN HOÀNG PHÁT',
+  legalName: 'CÔNG TY TNHH THƯƠNG MẠI VÀ SẢN XUẤT TÂN HOÀNG PHÁT',
   tagline: 'Giải pháp cơ khí chất lượng – đồng hành cùng phát triển',
   description:
-    'Công ty TNHH Tân Hoàng Phát là đơn vị chuyên thiết kế, gia công và lắp đặt các sản phẩm cơ khí, inox theo yêu cầu. Với đội ngũ kỹ thuật giàu kinh nghiệm và hệ thống máy móc hiện đại, chúng tôi cam kết mang đến những giải pháp tối ưu, sản phẩm chất lượng, bền bỉ và hiệu quả.',
+    'Công ty TNHH Thương mại và Sản xuất Tân Hoàng Phát là đơn vị chuyên thiết kế, gia công và lắp đặt các sản phẩm cơ khí, inox theo yêu cầu. Với đội ngũ kỹ thuật giàu kinh nghiệm và hệ thống máy móc hiện đại, chúng tôi cam kết mang đến những giải pháp tối ưu, sản phẩm chất lượng, bền bỉ và hiệu quả.',
   phone: '0357138686',
   email: 'Dt.tanhoangphat@gmail.com',
   website: 'https://tanhoangphat-m.com',
   address: 'Số 138 đường Thượng Cát, P. Thượng Cát, TP. Hà Nội',
   workshop: 'Ô Diên, Hà Nội',
+  contacts: [
+    { name: 'Mr.Trung', phone: '0357138686' },
+    { name: 'Mr.Điệp', phone: '0978131710' },
+  ],
 };
 
 export const navItems: NavItem[] = [
   { label: 'Trang chủ', href: '/' },
+  { label: 'Giới thiệu', href: '/gioi-thieu' },
   { label: 'Sản phẩm', href: '/san-pham' },
   { label: 'Liên hệ', href: '/lien-he' },
 ];
@@ -36,8 +41,13 @@ export const companyIntro: {
   eyebrow: 'Về Tân Hoàng Phát',
   title: 'Xưởng cơ khí inox tại Hà Nội, nhận gia công theo bản vẽ.',
   paragraphs: [
-    'Công ty TNHH Tân Hoàng Phát thiết kế, gia công và lắp đặt sản phẩm cơ khí, inox theo yêu cầu. Công việc bắt đầu từ bản vẽ hoặc hiện trạng thực tế tại công trình, sau đó được xử lý tại xưởng trước khi đưa tới nơi sử dụng.',
-    'Chúng tôi tập trung vào những hạng mục cần đúng kích thước, chắc kết cấu và thuận tiện vệ sinh: sản phẩm inox, kết cấu thép, băng tải, kệ giá cùng vật tư cơ khí đi kèm.',
+    'Kính chào quý khách!',
+    'Lời đầu tiên, công ty TNHH thương mại và sản xuất Tân Hoàng Phát xin gửi tới Quý khách hàng lời cám ơn chân thành nhất tới những khách hàng đã, đang và sẽ cho phép chúng tôi được trở thành người bạn đồng hành cũng như đã dành sự tín nhiệm và ủng hộ tới sản phẩm, dịch vụ mà Công ty chúng tôi cung cấp.',
+    'Công ty TNHH thương mại và sản xuất Tân Hoàng Phát là Công ty thương mại, kỹ thuật và dịch vụ chuyên sâu trong lĩnh vực tư vấn, cung cấp các sản phẩm và cung cấp các thiết bị cho ngành công nghiệp như hàng kết cấu phụ trợ, bàn thao tác, xe đẩy, tủ điện, băng tải con lăn, chế tạo các thiết bị phòng sạch, gia công cơ khí chính xác thiết bị công nghiệp và thiết bị môi trường.',
+    'Với đội ngũ nòng cốt hiện tại của công ty có nhiều năm kinh nghiệm trong ngành cơ khí, Công ty đã có những bước tiến rõ nét và có vị thế nhất định trên thị trường. Điều này được thể hiện bằng số lượng khách hàng đã tăng trưởng rất nhanh kèm theo sự hài lòng về dịch vụ và chất lượng sản phẩm với lợi thế là một công ty trẻ năng động, Công ty luôn cập nhật những công nghệ hiện đại của ngành cơ khí, từ đó có những thay đổi để đáp ứng tốt nhất cho nhu cầu của mỗi khách hàng.',
+    'Mang tới cho khách hàng, đối tác những sản phẩm Chất lượng Cao nhất với Chi phí hợp lý nhất cùng Dịch vụ tốt nhất',
+    'Rất mong nhận được sự quan tâm và hợp tác từ Quý khách hàng!',
+    'Trân trọng.',
   ],
   imageUrl: '/assets/tan-hoang-phat-factory.png',
   imageAlt: 'Xưởng sản xuất của Tân Hoàng Phát tại Hà Nội',

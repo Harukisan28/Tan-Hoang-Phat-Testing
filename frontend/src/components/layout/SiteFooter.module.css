@@ -139,27 +139,6 @@
   color: var(--color-green-800);
 }
 
-.hotline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.85rem;
-  color: var(--color-green-800);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
-.hotline svg {
-  flex: 0 0 auto;
-  color: var(--color-green-700);
-}
-
-.hotline:hover {
-  color: var(--color-green-700);
-}
-
 /* ------------------------------------------------------------ Bottom line */
 
 /* The rule above the copyright runs the full width of the page, not just the column grid. */
