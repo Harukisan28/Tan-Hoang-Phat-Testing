@@ -15,12 +15,12 @@
   background: var(--color-surface);
 }
 
+/* The banner artwork already ships at the frame's ratio, so it only needs centring. */
 .factoryFrame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Holds the logo band on the building inside the wide crop. */
-  object-position: center 30%;
+  object-position: center;
 }
 
 @media (min-width: 700px) {

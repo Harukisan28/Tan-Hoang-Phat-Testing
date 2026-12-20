@@ -156,12 +156,11 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
                     key={item.href}
                     className={`${styles.navLink} ${styles.homeLink} ${currentPath === '/' ? styles.homeLinkActive : ''}`}
                     href={siteHref('/')}
-                    aria-label="Trang chủ"
                     aria-current={currentPath === '/' ? 'page' : undefined}
                     onClick={linkTo('/')}
                   >
                     <House aria-hidden="true" size={17} />
-                    <span className="sr-only">{item.label}</span>
+                    <span>{item.label}</span>
                   </a>
                 );
               }

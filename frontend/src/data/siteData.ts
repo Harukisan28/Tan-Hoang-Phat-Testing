@@ -49,8 +49,8 @@ export const companyIntro: {
     'Rất mong nhận được sự quan tâm và hợp tác từ Quý khách hàng!',
     'Trân trọng.',
   ],
-  imageUrl: '/assets/tan-hoang-phat-factory.png',
-  imageAlt: 'Xưởng sản xuất của Tân Hoàng Phát tại Hà Nội',
+  imageUrl: '/assets/banner-company-introduction.jpg',
+  imageAlt: 'Tân Hoàng Phát — giải pháp cơ khí chất lượng: logo công ty và xưởng gia công chi tiết chính xác',
 };
 
 export const pillarCards: PillarCard[] = [

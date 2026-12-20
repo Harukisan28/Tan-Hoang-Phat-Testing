@@ -152,17 +152,19 @@
   transition: color var(--motion-standard), background var(--motion-standard);
 }
 
+/* House icon plus the label, sized so the row keeps the same optical weight. */
 .homeLink {
   width: auto;
   flex: 0 0 auto;
   justify-content: center;
+  gap: 0.45rem;
   padding-block: 0;
-  padding-inline: 0.9rem;
+  padding-inline: 1rem;
 }
 
 .homeLink svg {
-  width: 1.65rem;
-  height: 1.65rem;
+  width: 1.3rem;
+  height: 1.3rem;
   color: var(--color-white);
 }
 

@@ -30,8 +30,8 @@ export function IntroductionPage({ onNavigate }: IntroductionPageProps) {
         <img
           src={siteAsset(companyIntro.imageUrl)}
           alt={companyIntro.imageAlt}
-          width={704}
-          height={901}
+          width={1912}
+          height={823}
           fetchPriority="high"
           decoding="async"
         />
