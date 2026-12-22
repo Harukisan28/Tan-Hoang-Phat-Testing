@@ -14,6 +14,8 @@ interface ProductDetailPageProps {
 
 export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProps) {
   const details = parseProductDetails(product.description);
+  /* The `mô tả` cell is read the same way as `details`, line by line. */
+  const summaryDetails = product.summary ? parseProductDetails(product.summary) : null;
 
   return (
     <>
@@ -69,7 +71,32 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
           </div>
 
           {/* The sheet's `mô tả` sits under both the photo and the specs. */}
-          {product.summary && <p className={styles.summary}>{product.summary}</p>}
+          {summaryDetails && (
+            <section className={styles.summaryBlock} aria-labelledby="product-summary-title">
+              <h2 id="product-summary-title" className={styles.summaryTitle}>Mô tả</h2>
+
+              {summaryDetails.intro.map((line) => (
+                <p className={styles.summaryLine} key={line}>{line}</p>
+              ))}
+
+              {summaryDetails.specs.length + summaryDetails.notes.length > 0 && (
+                <dl className={`${styles.specs} ${styles.summarySpecs}`}>
+                  {summaryDetails.specs.map((spec) => (
+                    <div key={spec.label} className={styles.specRow}>
+                      <dt>{spec.label}</dt>
+                      <dd>{spec.value}</dd>
+                    </div>
+                  ))}
+                  {summaryDetails.notes.map((note) => (
+                    <div key={`note-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
+                      <dt>{note.label}</dt>
+                      <dd>{note.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </section>
+          )}
         </div>
       </section>
 
