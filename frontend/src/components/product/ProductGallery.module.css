@@ -1,0 +1,218 @@
+/* The frame hugs the photo, so no white bands run down either side of it. */
+.media {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+}
+
+.zoomButton {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.zoomButton img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  transition: opacity var(--motion-standard);
+}
+
+.zoomButton:hover img {
+  opacity: 0.94;
+}
+
+.zoomBadge {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.62);
+  color: var(--color-white);
+  font-size: 0.78em;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/*
+ * `width: 0` keeps the long description from widening the frame; `min-width:
+ * 100%` then stretches it to exactly the photo's width so both edges line up.
+ */
+.caption {
+  width: 0;
+  min-width: 100%;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-white);
+  text-align: left;
+}
+
+.captionText {
+  margin: 0;
+  color: var(--color-ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.credit {
+  margin: 0.45rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------ Enlarged view */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(3.5rem, 8vw, 6rem);
+  background: rgba(8, 8, 8, 0.9);
+  animation: overlay-in 160ms ease-out both;
+}
+
+.viewer {
+  display: flex;
+  max-width: min(100%, 1100px);
+  max-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.viewerImage {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 8rem);
+  object-fit: contain;
+  background: var(--color-white);
+}
+
+.viewerCounter {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.roundButton {
+  position: fixed;
+  z-index: 121;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-black);
+  cursor: pointer;
+  transition: background var(--motion-standard), transform var(--motion-standard);
+}
+
+.roundButton:hover {
+  background: var(--color-white);
+  transform: scale(1.05);
+}
+
+.roundButton:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.closeButton {
+  top: 1rem;
+  right: 1rem;
+}
+
+.prevButton,
+.nextButton {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prevButton {
+  left: 0.75rem;
+}
+
+.nextButton {
+  right: 0.75rem;
+}
+
+.prevButton:hover,
+.nextButton:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .overlay {
+    padding: 3.75rem 1rem 2.5rem;
+  }
+
+  .viewer {
+    gap: 0.5rem;
+  }
+
+  .viewerImage {
+    max-height: calc(100dvh - 11rem);
+  }
+
+  .prevButton,
+  .nextButton {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+
+  .prevButton {
+    left: 50%;
+    margin-left: -3.1rem;
+  }
+
+  .nextButton {
+    right: 50%;
+    margin-right: -3.1rem;
+  }
+
+  .prevButton:hover,
+  .nextButton:hover {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import type { InoxProduct, RouteHref } from '../types/site';
 import { parseProductDetails } from '../utils/productDetails';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { PageHero } from '../components/sections/PageHero';
+import { ProductGallery } from '../components/product/ProductGallery';
 import styles from './ProductDetailPage.module.css';
 
 interface ProductDetailPageProps {
@@ -26,10 +27,12 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
       <section className={`${styles.detailSection} section`} aria-labelledby="product-detail-title">
         <div className="container">
           <div className={styles.detailGrid}>
-            <figure className={styles.productMedia}>
-              <img className={styles.productImage} src={product.imageUrl} alt={product.imageAlt} loading="eager" decoding="async" />
-              {product.imageCredit && <figcaption>{product.imageCredit}</figcaption>}
-            </figure>
+            <ProductGallery
+              images={product.imageUrls?.length ? product.imageUrls : [product.imageUrl]}
+              alt={product.imageAlt}
+              caption={product.summary}
+              credit={product.imageCredit}
+            />
             <div className={styles.productCopy}>
               <p className="eyebrow">
                 {product.category}

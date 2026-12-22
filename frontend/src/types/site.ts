@@ -57,9 +57,13 @@ export interface InoxProduct {
   subcategory?: string;
   shortDescription: string;
   description: string;
+  /** Line printed right under the product photo, from the sheet's `mô tả` column. */
+  summary?: string;
   highlights?: string[];
   useCases?: string[];
   imageUrl: string;
+  /** Every photo in the sheet's `image` cell; `imageUrl` is always the first one. */
+  imageUrls?: string[];
   imageAlt: string;
   imageCredit?: string;
   showMaterialReferences?: boolean;
