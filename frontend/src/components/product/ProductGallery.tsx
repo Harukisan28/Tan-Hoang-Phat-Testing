@@ -7,9 +7,7 @@ interface ProductGalleryProps {
   /** Every photo of the product; the first one is the one shown on the page. */
   images: string[];
   alt: string;
-  /** Description printed directly under the photo. */
-  caption?: string;
-  /** Photo credit, shown under the description when the sheet provides one. */
+  /** Photo credit, printed under the photo when the sheet provides one. */
   credit?: string;
 }
 
@@ -18,7 +16,7 @@ interface ProductGalleryProps {
  * enlarged view, where the other photos are reachable with the arrow buttons,
  * the arrow keys, or a click outside the photo to close.
  */
-export function ProductGallery({ images, alt, caption, credit }: ProductGalleryProps) {
+export function ProductGallery({ images, alt, credit }: ProductGalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const zoomButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -76,11 +74,8 @@ export function ProductGallery({ images, alt, caption, credit }: ProductGalleryP
           </span>
         </button>
 
-        {(caption || credit) && (
-          <figcaption className={styles.caption}>
-            {caption && <p className={styles.captionText}>{caption}</p>}
-            {credit && <p className={styles.credit}>{credit}</p>}
-          </figcaption>
+        {credit && (
+          <figcaption className={styles.figureCaption}>{credit}</figcaption>
         )}
       </figure>
 

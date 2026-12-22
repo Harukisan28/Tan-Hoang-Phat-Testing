@@ -30,7 +30,6 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
             <ProductGallery
               images={product.imageUrls?.length ? product.imageUrls : [product.imageUrl]}
               alt={product.imageAlt}
-              caption={product.summary}
               credit={product.imageCredit}
             />
             <div className={styles.productCopy}>
@@ -68,6 +67,9 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
               <ButtonLink href="/lien-he" onNavigate={onNavigate}>Tư vấn sản phẩm</ButtonLink>
             </div>
           </div>
+
+          {/* The sheet's `mô tả` sits under both the photo and the specs. */}
+          {product.summary && <p className={styles.summary}>{product.summary}</p>}
         </div>
       </section>
 

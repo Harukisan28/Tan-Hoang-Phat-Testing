@@ -34,6 +34,13 @@
   line-height: 1.7;
 }
 
+/* Under the photo and the specs, a short step below both. */
+.summary {
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
 .specs {
   margin: 1.1rem 0 1.5rem;
 }
