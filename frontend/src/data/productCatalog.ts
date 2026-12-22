@@ -56,8 +56,10 @@ const asText = (value: unknown) => typeof value === 'string' || typeof value ===
   : '';
 
 /**
- * The `image` cell may hold several links, separated by spaces, commas or
- * newlines. Only `https` links survive so a stray note in the cell is ignored.
+ * The `image` cell holds one or more links, separated by a space (a line break
+ * works too). Only `https` links survive, so a stray note in the cell is
+ * ignored. Commas only split when another link follows, because Cloudinary
+ * transformations (`c_limit,w_1200`) contain one.
  */
 const parseImageUrls = (value: string): string[] => {
   /* A comma only separates two links when another link follows it; Cloudinary
@@ -153,7 +155,8 @@ export function parseProductCatalogResponse(response: VisualizationResponse): In
       title,
       category,
       subcategory: subcategory || undefined,
-      shortDescription: summary || productSummary(details),
+      /* Search reads one flat line; the rendered cell keeps its own line breaks. */
+      shortDescription: summary.replace(/\s+/g, ' ').trim() || productSummary(details),
       description: details,
       summary: summary || undefined,
       imageUrl,

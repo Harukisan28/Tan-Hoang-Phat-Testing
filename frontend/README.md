@@ -62,10 +62,10 @@ After the records resolve, press **Check again** in **Settings → Pages** and e
 
 The product catalog can read from a public, view-only Google Sheet. To set it up:
 
-1. Create a sheet with a header row containing these column names: `name`, `category`, `image`, `details`. The optional `category 2` column adds a second level inside a category.
+1. Create a sheet with a header row containing these column names: `name`, `category`, `image`, `details`. The optional `category 2` column adds a second level inside a category, and the optional `mô tả` column prints a description under the product photo (line breaks and `Nhãn: giá trị` lines are read the same way as `details`).
 2. Add products below the header. `category 2` may stay empty. Each sub-category becomes a filter chip on its category page and a link inside the **Sản phẩm** menu; picking one opens `/san-pham/danh-muc/<category>/<sub-category>`. Listings are always flat, sorted A–Z by default. The sort control above the grid switches between A→Z and Z→A, and the **Danh mục sản phẩm** panel lists every category as a checkbox, so several categories can be combined; a link to `/san-pham/danh-muc/:category` pre-ticks that category.
 3. In Google Sheets, share the sheet as **Anyone with the link — Viewer**. The website only reads product data; it cannot edit the sheet.
-4. Put a direct, public HTTPS image URL in each `image` cell. The URL must load the actual image without sign-in; a Google Drive preview/share page is not a direct image URL.
+4. Put a direct, public HTTPS image URL in each `image` cell. Several photos go in the same cell, separated by a **space** (a line break also works): the first link is the photo shown on the page, and every link is offered in the enlarged view on the product page. Each URL must load the actual image without sign-in; a Google Drive preview/share page is not a direct image URL.
 5. Copy the spreadsheet ID from its URL (the part between `/d/` and `/edit`). For the first sheet tab, use `0` for the tab ID; for another tab, copy its `gid` from the sheet URL.
 6. For local development, copy `.env.example` to `.env.local` and set `VITE_PRODUCT_SHEET_ID` and `VITE_PRODUCT_SHEET_GID`.
 7. GitHub Pages uses this sheet (ID `1TJ3ni1bJfRdWwMUopChnjMLibzWqCrp4WZMN9nwwHRU`, tab `0`) by default. If you later use a different sheet, set **Actions repository variables** named `VITE_PRODUCT_SHEET_ID` and `VITE_PRODUCT_SHEET_GID` to override it. A new deploy is needed only when changing the sheet configuration, not when adding or editing product rows.

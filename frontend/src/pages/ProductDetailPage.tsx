@@ -1,4 +1,5 @@
-import { Check, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { Check, ChevronDown, ExternalLink } from 'lucide-react';
 import { materialReferences } from '../data/siteData';
 import type { InoxProduct, RouteHref } from '../types/site';
 import { parseProductDetails } from '../utils/productDetails';
@@ -12,10 +13,18 @@ interface ProductDetailPageProps {
   onNavigate: (href: RouteHref) => void;
 }
 
+/** Lines a description may show before it is folded behind "Xem thêm". */
+const summaryVisibleLines = 10;
+
 export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProps) {
+  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const details = parseProductDetails(product.description);
   /* The `mô tả` cell is read the same way as `details`, line by line. */
   const summaryDetails = product.summary ? parseProductDetails(product.summary) : null;
+  const summaryLineCount = summaryDetails
+    ? summaryDetails.intro.length + summaryDetails.specs.length + summaryDetails.notes.length
+    : 0;
+  const canFoldSummary = summaryLineCount > summaryVisibleLines;
 
   return (
     <>
@@ -75,25 +84,47 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
             <section className={styles.summaryBlock} aria-labelledby="product-summary-title">
               <h2 id="product-summary-title" className={styles.summaryTitle}>Mô tả</h2>
 
-              {summaryDetails.intro.map((line) => (
-                <p className={styles.summaryLine} key={line}>{line}</p>
-              ))}
+              <div
+                id="product-summary-content"
+                className={`${styles.summaryContent} ${canFoldSummary && !isSummaryOpen ? styles.summaryFolded : ''}`.trim()}
+              >
+                {summaryDetails.intro.map((line) => (
+                  <p className={styles.summaryLine} key={line}>{line}</p>
+                ))}
 
-              {summaryDetails.specs.length + summaryDetails.notes.length > 0 && (
-                <dl className={`${styles.specs} ${styles.summarySpecs}`}>
-                  {summaryDetails.specs.map((spec) => (
-                    <div key={spec.label} className={styles.specRow}>
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
-                  {summaryDetails.notes.map((note) => (
-                    <div key={`note-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
-                      <dt>{note.label}</dt>
-                      <dd>{note.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {summaryDetails.specs.length + summaryDetails.notes.length > 0 && (
+                  <dl className={`${styles.specs} ${styles.summarySpecs}`}>
+                    {summaryDetails.specs.map((spec) => (
+                      <div key={spec.label} className={styles.specRow}>
+                        <dt>{spec.label}</dt>
+                        <dd>{spec.value}</dd>
+                      </div>
+                    ))}
+                    {summaryDetails.notes.map((note) => (
+                      <div key={`note-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
+                        <dt>{note.label}</dt>
+                        <dd>{note.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+
+              {canFoldSummary && (
+                <button
+                  type="button"
+                  className={styles.summaryToggle}
+                  aria-expanded={isSummaryOpen}
+                  aria-controls="product-summary-content"
+                  onClick={() => setIsSummaryOpen((open) => !open)}
+                >
+                  {isSummaryOpen ? 'Thu gọn' : 'Xem thêm'}
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={16}
+                    className={isSummaryOpen ? styles.summaryToggleOpen : ''}
+                  />
+                </button>
               )}
             </section>
           )}
