@@ -262,8 +262,9 @@
   color: var(--color-green-800);
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  /* Sentence case inside the dropdown. */
+  text-transform: none;
 }
 
 .megaHeader a {
@@ -307,10 +308,11 @@
   color: var(--color-green-800);
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.3;
   text-align: left;
-  text-transform: uppercase;
+  /* Category names keep sentence case, like the sheet writes them. */
+  text-transform: none;
 }
 
 .megaCategoryLink:hover,
@@ -498,9 +500,10 @@
     color: var(--color-green-800);
     font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     line-height: 1.3;
-    text-transform: uppercase;
+    /* Same sentence case as the desktop dropdown. */
+    text-transform: none;
   }
 
   .mobileCategoryLink:hover {
