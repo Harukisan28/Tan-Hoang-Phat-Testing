@@ -51,13 +51,17 @@
   padding: clamp(0.7rem, 1.1vw, 0.9rem) clamp(0.75rem, 1.2vw, 1rem);
 }
 
-/* Product names are never truncated: they wrap to as many lines as needed. */
+/*
+ * Product names read as plain catalogue text: the body size in black,
+ * never truncated, wrapping to as many lines as the name needs.
+ */
 .content h3 {
   margin: 0;
   color: var(--color-black);
   font-family: var(--font-body);
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: var(--size-text);
+  font-weight: 400;
+  line-height: 1.35;
 }
 
 .action {
