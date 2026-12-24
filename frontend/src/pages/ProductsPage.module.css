@@ -1,21 +1,7 @@
-.heroMeta {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.85rem 1rem;
-  border-left: 3px solid var(--color-green-700);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-.heroMeta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.heroMeta svg {
-  color: var(--color-green-700);
+/* The path is the only thing in the hero now, so it is pulled tight to the grid. */
+.compactHero {
+  --page-hero-padding-bottom: clamp(0.9rem, 1.6vw, 1.4rem);
+  --page-hero-breadcrumb-gap: 0;
 }
 
 .catalogSection {
@@ -120,45 +106,24 @@
   min-width: 0;
 }
 
+/* Count on the left, sort on the right, on one rule above the grid. */
 .catalogHeader {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
   padding-bottom: 1.1rem;
   border-bottom: 2px solid var(--color-green-800);
 }
 
-.catalogHeaderTop {
-  display: flex;
+.catalogHeader > * {
   min-width: 0;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.catalogHeaderTop > * {
-  min-width: 0;
-}
-
-.catalogHeaderCopy {
-  min-width: 0;
-}
-
-.catalogTitle {
-  margin: 0;
-  color: var(--color-black);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.catalogDescription {
-  max-width: 72ch;
-  margin: 0.5rem 0 0;
-  color: var(--color-muted);
-  line-height: 1.65;
 }
 
 .catalogCount {
-  margin: 0.7rem 0 0;
+  margin: 0;
   color: var(--color-ink);
   font-weight: 700;
 }
@@ -346,9 +311,9 @@
     margin: 0.6rem 0 0;
   }
 
-  .catalogHeaderTop {
-    flex-direction: column;
-    gap: 0.9rem;
+  .catalogHeader {
+    gap: 0.7rem;
+    align-items: flex-start;
   }
 
   .productGrid {

@@ -13,7 +13,8 @@
   margin-bottom: var(--page-hero-breadcrumb-gap, clamp(1.5rem, 3vw, 2.5rem));
   color: var(--color-muted);
   font-family: var(--font-heading);
-  font-size: var(--size-heading);
+  /* Pages that need another path size set --breadcrumb-size. */
+  font-size: var(--breadcrumb-size, var(--size-heading));
   font-weight: var(--font-weight-heading);
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -25,7 +26,7 @@
   padding: 0;
   color: var(--color-black);
   font-family: var(--font-heading);
-  font-size: var(--size-heading);
+  font-size: var(--breadcrumb-size, var(--size-heading));
   letter-spacing: -0.015em;
   line-height: 1.2;
 }

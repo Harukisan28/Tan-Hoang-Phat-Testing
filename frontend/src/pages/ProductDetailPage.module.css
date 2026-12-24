@@ -2,6 +2,8 @@
 .compactHero {
   --page-hero-padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
   --page-hero-breadcrumb-gap: 0;
+  /* The path reads at 18px here, above a 32px product name. */
+  --breadcrumb-size: var(--size-detail-breadcrumb);
 }
 
 .detailSection {
@@ -20,18 +22,25 @@
 }
 
 .productCopy h1 {
-  max-width: 18ch;
+  max-width: 24ch;
   margin: 0;
   color: var(--color-black);
+  font-size: var(--size-detail-title);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 
+/* Every line of detail copy on the page shares one 16px size. */
 .description {
   margin: 0.9rem 0 0;
   color: var(--color-muted);
+  font-size: var(--size-detail-body);
   line-height: 1.7;
+}
+
+.productCopy :global(.button-link) {
+  font-size: var(--size-detail-body);
 }
 
 /* Under the photo and the specs, a short step below both. */
@@ -39,10 +48,12 @@
   margin: clamp(1rem, 2vw, 1.5rem) 0 0;
 }
 
+/* The green block heading is the largest line inside the description. */
 .summaryTitle {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.7rem;
   color: var(--color-green-800);
   font-family: var(--font-heading);
+  font-size: var(--size-detail-section);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.3;
@@ -54,7 +65,26 @@
 .summaryLine {
   margin: 0 0 0.35rem;
   color: var(--color-ink);
+  font-size: var(--size-detail-body);
   line-height: 1.7;
+}
+
+/* The opening and closing lines the sheet writes in capitals. */
+.summaryLead {
+  margin: 0 0 0.55rem;
+  color: var(--color-ink);
+  font-size: var(--size-detail-topic);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Numbered topics ("1. …") and short lines used as sub-headings. */
+.summaryHeading {
+  margin: 0.95rem 0 0.3rem;
+  color: var(--color-ink);
+  font-size: var(--size-detail-topic);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .summaryLine:last-child {
@@ -63,6 +93,11 @@
 
 .summarySpecs {
   margin-bottom: 0;
+}
+
+/* Table rows inside the block sit one step below the body copy. */
+.summarySpecs .specRow {
+  font-size: var(--size-detail-spec);
 }
 
 .summaryContent {
@@ -125,6 +160,7 @@
   flex-wrap: wrap;
   gap: 0 0.3rem;
   padding: 0.16rem 0;
+  font-size: var(--size-detail-body);
   line-height: 1.6;
 }
 
@@ -187,6 +223,7 @@
   gap: 0.65rem;
   align-items: flex-start;
   color: var(--color-ink);
+  font-size: var(--size-detail-body);
 }
 
 .highlights svg {
@@ -280,5 +317,10 @@
   .usesGrid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  /* A 32px name would wrap awkwardly on a phone, so it steps down once. */
+  .productCopy h1 {
+    font-size: 26px;
   }
 }

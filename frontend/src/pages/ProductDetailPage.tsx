@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronDown, ExternalLink } from 'lucide-react';
 import { materialReferences } from '../data/siteData';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { parseProductDetails } from '../utils/productDetails';
+import { classifySummaryLine, parseProductDetails } from '../utils/productDetails';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { PageHero } from '../components/sections/PageHero';
 import { ProductGallery } from '../components/product/ProductGallery';
@@ -44,24 +44,22 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
               credit={product.imageCredit}
             />
             <div className={styles.productCopy}>
-              <p className="eyebrow">
-                {product.category}
-                {product.subcategory && ` / ${product.subcategory}`}
-              </p>
+              {/* The path above already names the category, so the name stands alone. */}
               <h1 id="product-detail-title">{product.title}</h1>
               {details.intro.length > 0 && (
                 <p className={styles.description}>{details.intro.join(' ')}</p>
               )}
               {details.specs.length + details.notes.length > 0 && (
                 <dl className={styles.specs}>
-                  {details.specs.map((spec) => (
-                    <div key={spec.label} className={styles.specRow}>
+                  {/* Sheet cells can repeat a label, so the row index keeps keys unique. */}
+                  {details.specs.map((spec, index) => (
+                    <div key={`spec-${index}-${spec.label}`} className={styles.specRow}>
                       <dt>{spec.label}</dt>
                       <dd>{spec.value}</dd>
                     </div>
                   ))}
-                  {details.notes.map((note) => (
-                    <div key={`note-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
+                  {details.notes.map((note, index) => (
+                    <div key={`note-${index}-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
                       <dt>{note.label}</dt>
                       <dd>{note.value}</dd>
                     </div>
@@ -88,20 +86,27 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
                 id="product-summary-content"
                 className={`${styles.summaryContent} ${canFoldSummary && !isSummaryOpen ? styles.summaryFolded : ''}`.trim()}
               >
-                {summaryDetails.intro.map((line) => (
-                  <p className={styles.summaryLine} key={line}>{line}</p>
-                ))}
+                {summaryDetails.intro.map((line, index) => {
+                  const kind = classifySummaryLine(line);
+                  const lineClass = kind === 'lead'
+                    ? styles.summaryLead
+                    : kind === 'heading'
+                      ? styles.summaryHeading
+                      : styles.summaryLine;
+
+                  return <p className={lineClass} key={`summary-line-${index}-${line}`}>{line}</p>;
+                })}
 
                 {summaryDetails.specs.length + summaryDetails.notes.length > 0 && (
                   <dl className={`${styles.specs} ${styles.summarySpecs}`}>
-                    {summaryDetails.specs.map((spec) => (
-                      <div key={spec.label} className={styles.specRow}>
+                    {summaryDetails.specs.map((spec, index) => (
+                      <div key={`summary-spec-${index}-${spec.label}`} className={styles.specRow}>
                         <dt>{spec.label}</dt>
                         <dd>{spec.value}</dd>
                       </div>
                     ))}
-                    {summaryDetails.notes.map((note) => (
-                      <div key={`note-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
+                    {summaryDetails.notes.map((note, index) => (
+                      <div key={`summary-note-${index}-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
                         <dt>{note.label}</dt>
                         <dd>{note.value}</dd>
                       </div>

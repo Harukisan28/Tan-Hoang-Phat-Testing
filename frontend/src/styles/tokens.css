@@ -47,6 +47,19 @@
   --size-contact-heading: clamp(1.5rem, 2.6vw, 2rem);
   --size-contact-body: 1rem;
 
+  /*
+   * Product detail pages use their own three-step scale, taken from the
+   * annotated reference: 18px path, 32px product name, 16px for every line
+   * of detail copy (description, spec rows, notes and the summary).
+   */
+  --size-detail-breadcrumb: 18px;
+  --size-detail-title: 32px;
+  --size-detail-body: 16px;
+  /* Inside the `mô tả` block: block heading, topic line, spec row. */
+  --size-detail-section: clamp(20px, 3vw, 26px);
+  --size-detail-topic: clamp(17px, 2.4vw, 22px);
+  --size-detail-spec: 15px;
+
   /* Overwritten with the measured height of the sticky header on mount. */
   --site-header-height: 12.9rem;
   --content-max: 1200px;

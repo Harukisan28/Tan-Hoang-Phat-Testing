@@ -1,4 +1,4 @@
-import { ArrowDownAZ, ArrowDownZA, LayoutGrid, PackageSearch } from 'lucide-react';
+import { ArrowDownAZ, ArrowDownZA, PackageSearch } from 'lucide-react';
 
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -63,19 +63,6 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
   const namedSubcategories = activeCategory?.subcategories.filter((group) => group.subcategory) ?? [];
   const isFiltered = selectedCategories.length > 0;
 
-  const heading = activeSubcategory?.subcategory
-    ?? (selectedCategories.length === 1
-      ? selectedCategories[0]
-      : selectedCategories.length > 1
-        ? `${selectedCategories.length} nhóm đã chọn`
-        : 'Tất cả sản phẩm');
-
-  const description = activeSubcategory && activeCategory
-    ? `${activeSubcategory.products.length} sản phẩm thuộc nhóm ${activeSubcategory.subcategory.toLowerCase()} của ${activeCategory.category.toLowerCase()}.`
-    : isFiltered
-      ? 'Danh sách đang lọc theo ô danh mục bên trái. Bỏ chọn để xem lại toàn bộ sản phẩm.'
-      : 'Toàn bộ sản phẩm Tân Hoàng Phát đang cung cấp. Tích một hoặc nhiều loại sản phẩm ở cột bên trái để lọc danh sách.';
-
   const toggleCategory = (category: string) => {
     setSelectedCategories((current) => (
       current.includes(category) ? current.filter((item) => item !== category) : [...current, category]
@@ -91,23 +78,18 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
 
   return (
     <>
+      {/* Only the path here; the catalogue itself is the page. */}
       <PageHero
-        title="Sản phẩm"
-        description="Sản phẩm inox và chi tiết cơ khí do Tân Hoàng Phát cung cấp, lọc theo danh mục và sắp xếp theo tên A–Z hoặc Z–A."
+        className={styles.compactHero}
         currentLabel={activeSubcategory?.subcategory ?? activeCategory?.category ?? 'Sản phẩm'}
         parents={[
           ...(activeCategory ? [{ label: 'Sản phẩm', href: '/san-pham' as RouteHref }] : []),
           ...(activeSubcategory && activeCategory ? [{ label: activeCategory.category, href: categoryHref }] : []),
         ]}
         onNavigate={onNavigate}
-      >
-        <div className={styles.heroMeta}>
-          <span><LayoutGrid aria-hidden="true" size={17} />{categories.length} nhóm sản phẩm</span>
-          <span>{products.length} sản phẩm đang giới thiệu</span>
-        </div>
-      </PageHero>
+      />
 
-      <section className={`${styles.catalogSection} section`} aria-labelledby="catalog-title">
+      <section className={`${styles.catalogSection} section`} aria-label="Danh sách sản phẩm">
         <div className="container">
           <div className={styles.catalogLayout}>
             <aside className={styles.categoryPanel} aria-label="Danh mục sản phẩm">
@@ -136,31 +118,25 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
 
             <div className={styles.catalogMain}>
               <header className={styles.catalogHeader}>
-                <div className={styles.catalogHeaderTop}>
-                  <div className={styles.catalogHeaderCopy}>
-                    <h2 id="catalog-title" className={styles.catalogTitle}>{heading}</h2>
-                    <p className={styles.catalogDescription}>{description}</p>
-                  </div>
-                  <div className={styles.sortControl} role="group" aria-label="Thứ tự sắp xếp">
-                    <span className={styles.sortLabel}>Sắp xếp</span>
-                    {sortOptions.map(({ value, label, icon: Icon }) => {
-                      const isActive = sortDirection === value;
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          className={`${styles.sortButton} ${isActive ? styles.sortButtonActive : ''}`.trim()}
-                          aria-pressed={isActive}
-                          onClick={() => setSortDirection(value)}
-                        >
-                          <Icon aria-hidden="true" size={15} />
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
                 <p className={styles.catalogCount}>{visibleProducts.length} sản phẩm</p>
+                <div className={styles.sortControl} role="group" aria-label="Thứ tự sắp xếp">
+                  <span className={styles.sortLabel}>Sắp xếp</span>
+                  {sortOptions.map(({ value, label, icon: Icon }) => {
+                    const isActive = sortDirection === value;
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        className={`${styles.sortButton} ${isActive ? styles.sortButtonActive : ''}`.trim()}
+                        aria-pressed={isActive}
+                        onClick={() => setSortDirection(value)}
+                      >
+                        <Icon aria-hidden="true" size={15} />
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </header>
 
               {namedSubcategories.length > 0 && activeCategory && (
