@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Check, ChevronDown, ExternalLink } from 'lucide-react';
-import { materialReferences } from '../data/siteData';
+import { materialReferences, productOrderNotes } from '../data/siteData';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { classifySummaryLine, parseProductDetails } from '../utils/productDetails';
+import { parseDetailBlocks, parseProductDetails } from '../utils/productDetails';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { PageHero } from '../components/sections/PageHero';
 import { ProductGallery } from '../components/product/ProductGallery';
@@ -19,11 +19,16 @@ const summaryVisibleLines = 10;
 export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProps) {
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const details = parseProductDetails(product.description);
-  /* The `mô tả` cell is read the same way as `details`, line by line. */
-  const summaryDetails = product.summary ? parseProductDetails(product.summary) : null;
-  const summaryLineCount = summaryDetails
-    ? summaryDetails.intro.length + summaryDetails.specs.length + summaryDetails.notes.length
-    : 0;
+  /*
+   * The `mô tả` cell is read as ordered blocks, so a spec table stays inside the
+   * section it belongs to instead of being collected at the end of the block.
+   */
+  const summaryBlocks = product.summary ? parseDetailBlocks(product.summary) : [];
+  const summaryLineCount = summaryBlocks.reduce((total, block) => {
+    if (block.kind === 'list') return total + block.items.length;
+    if (block.kind === 'table') return total + block.rows.length;
+    return total + 1;
+  }, 0);
   const canFoldSummary = summaryLineCount > summaryVisibleLines;
 
   return (
@@ -73,12 +78,21 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
                   ))}
                 </ul>
               )}
+              <ul className={styles.orderNotes} aria-label="Thông tin liên hệ đặt hàng">
+                {productOrderNotes.map((note) => (
+                  <li key={note.label}>
+                    <span className={styles.orderCheck} aria-hidden="true"><Check size={11} strokeWidth={3.5} /></span>
+                    <span>{note.label}: {note.value}</span>
+                  </li>
+                ))}
+              </ul>
+
               <ButtonLink href="/lien-he" onNavigate={onNavigate}>Tư vấn sản phẩm</ButtonLink>
             </div>
           </div>
 
           {/* The sheet's `mô tả` sits under both the photo and the specs. */}
-          {summaryDetails && (
+          {summaryBlocks.length > 0 && (
             <section className={styles.summaryBlock} aria-labelledby="product-summary-title">
               <h2 id="product-summary-title" className={styles.summaryTitle}>Mô tả</h2>
 
@@ -86,33 +100,38 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
                 id="product-summary-content"
                 className={`${styles.summaryContent} ${canFoldSummary && !isSummaryOpen ? styles.summaryFolded : ''}`.trim()}
               >
-                {summaryDetails.intro.map((line, index) => {
-                  const kind = classifySummaryLine(line);
-                  const lineClass = kind === 'lead'
+                {summaryBlocks.map((block, index) => {
+                  if (block.kind === 'list') {
+                    return (
+                      <ul className={styles.summaryList} key={`summary-list-${index}`}>
+                        {block.items.map((item, itemIndex) => (
+                          <li key={`summary-item-${index}-${itemIndex}`}>{item}</li>
+                        ))}
+                      </ul>
+                    );
+                  }
+
+                  if (block.kind === 'table') {
+                    return (
+                      <dl className={`${styles.specs} ${styles.summarySpecs}`} key={`summary-table-${index}`}>
+                        {block.rows.map((row, rowIndex) => (
+                          <div key={`summary-row-${index}-${rowIndex}`} className={styles.specRow}>
+                            <dt>{row.label}</dt>
+                            <dd>{row.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    );
+                  }
+
+                  const lineClass = block.kind === 'lead'
                     ? styles.summaryLead
-                    : kind === 'heading'
+                    : block.kind === 'heading'
                       ? styles.summaryHeading
                       : styles.summaryLine;
 
-                  return <p className={lineClass} key={`summary-line-${index}-${line}`}>{line}</p>;
+                  return <p className={lineClass} key={`summary-line-${index}`}>{block.text}</p>;
                 })}
-
-                {summaryDetails.specs.length + summaryDetails.notes.length > 0 && (
-                  <dl className={`${styles.specs} ${styles.summarySpecs}`}>
-                    {summaryDetails.specs.map((spec, index) => (
-                      <div key={`summary-spec-${index}-${spec.label}`} className={styles.specRow}>
-                        <dt>{spec.label}</dt>
-                        <dd>{spec.value}</dd>
-                      </div>
-                    ))}
-                    {summaryDetails.notes.map((note, index) => (
-                      <div key={`summary-note-${index}-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
-                        <dt>{note.label}</dt>
-                        <dd>{note.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
               </div>
 
               {canFoldSummary && (

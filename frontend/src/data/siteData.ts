@@ -24,6 +24,16 @@ export const companyProfile: CompanyProfile = {
   ],
 };
 
+/**
+ * The three lines every product page shows above its enquiry button. They are
+ * read from the company profile so a new phone number is changed in one place.
+ */
+export const productOrderNotes: { label: string; value: string }[] = [
+  { label: 'Hotline', value: companyProfile.contacts.map((contact) => contact.phone).join(' hoặc ') },
+  { label: 'Địa chỉ xưởng', value: `${companyProfile.workshop}.` },
+  { label: 'Email', value: companyProfile.email },
+];
+
 export const navItems: NavItem[] = [
   { label: 'Trang chủ', href: '/' },
   { label: 'Giới thiệu', href: '/gioi-thieu' },

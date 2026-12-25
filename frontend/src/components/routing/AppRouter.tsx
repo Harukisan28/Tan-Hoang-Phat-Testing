@@ -34,9 +34,21 @@ function NotFoundPage({ onNavigate }: { onNavigate: (href: RoutePath) => void })
   );
 }
 
+/** Shown when a product link is opened before the browser has the sheet. */
+function CatalogLoadingPage() {
+  return (
+    <section className="section" aria-busy="true">
+      <div className="container">
+        <p className="eyebrow">Đang tải sản phẩm</p>
+        <h1 className="page-title">Danh mục sản phẩm đang được tải.</h1>
+      </div>
+    </section>
+  );
+}
+
 export function AppRouter() {
   const [path, setPath] = useState<RoutePath | null>(() => getCurrentPath());
-  const { products } = useProductCatalog();
+  const { products, status } = useProductCatalog();
 
   useEffect(() => {
     const handlePopState = () => setPath(getCurrentPath());
@@ -71,9 +83,15 @@ export function AppRouter() {
 
     if (path?.startsWith('/san-pham/')) {
       const product = products.find((item) => item.path === path);
-      return product
-        ? <ProductDetailPage product={product} onNavigate={handleNavigate} />
-        : <NotFoundPage onNavigate={handleNavigate} />;
+
+      if (product) {
+        return <ProductDetailPage product={product} onNavigate={handleNavigate} />;
+      }
+
+      /* Every card opens its own tab, so a detail link often arrives mid-fetch. */
+      if (status === 'loading') return <CatalogLoadingPage />;
+
+      return <NotFoundPage onNavigate={handleNavigate} />;
     }
 
     switch (path) {
