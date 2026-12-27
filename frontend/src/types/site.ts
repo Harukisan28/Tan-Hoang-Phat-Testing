@@ -47,6 +47,28 @@ export interface ServiceArea {
   imageAlt: string;
 }
 
+/** One numbered step of the production flow (8 steps). */
+export interface ProductionStep {
+  title: string;
+}
+
+export type SalesStepIcon =
+  | 'documents'
+  | 'prospect'
+  | 'approach'
+  | 'presentation'
+  | 'quote'
+  | 'close'
+  | 'care';
+
+/** One numbered step of the sales flow (7 steps). */
+export interface SalesStep {
+  /** "Bước 1" … "Bước 7". */
+  step: string;
+  title: string;
+  icon: SalesStepIcon;
+}
+
 
 export interface InoxProduct {
   slug: InoxProductSlug;

@@ -26,6 +26,19 @@
   --color-green-100: #eaf5ed;
   --color-danger: #b42318;
 
+  /*
+   * The two process diagrams keep the brochure palette: orange and blue for the
+   * production ribbons, light green for the sales chain. Nothing else on the
+   * site uses these, so they stay scoped to those two sections.
+   */
+  --color-process-orange: #ef8211;
+  --color-process-orange-deep: #d4730a;
+  --color-process-blue: #0b4ea2;
+  --color-process-blue-ink: #06356f;
+  --color-process-green: #a5d24e;
+  --color-process-green-light: #b8dd6a;
+  --color-process-rail: #cfd6dc;
+
   /* Zalo brand blue, used only on the Zalo contact shortcut. */
   --color-zalo: #0068ff;
   --color-zalo-dark: #0056d6;

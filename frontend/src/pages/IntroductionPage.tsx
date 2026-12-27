@@ -7,6 +7,8 @@ import { ProofStrip } from '../components/home/ProofStrip';
 import { BusinessAreasSection } from '../components/sections/BusinessAreasSection';
 import { EnquiryCta } from '../components/sections/EnquiryCta';
 import { PageHero } from '../components/sections/PageHero';
+import { ProductionProcess } from '../components/sections/ProductionProcess';
+import { SalesProcess } from '../components/sections/SalesProcess';
 import styles from './IntroductionPage.module.css';
 
 interface IntroductionPageProps {
@@ -15,8 +17,9 @@ interface IntroductionPageProps {
 
 /**
  * The company introduction: the workshop photo at banner width, the letter
- * running the full banner width, the five business areas, the vision /
- * mission / values cards, the working principles and the enquiry call to action.
+ * running the full banner width, the five business areas, the production and
+ * sales flows, the vision / mission / values cards, the working principles and
+ * the enquiry call to action.
  */
 export function IntroductionPage({ onNavigate }: IntroductionPageProps) {
   const [greeting, ...letterParagraphs] = companyIntro.paragraphs;
@@ -54,6 +57,10 @@ export function IntroductionPage({ onNavigate }: IntroductionPageProps) {
       </section>
 
       <BusinessAreasSection onNavigate={onNavigate} headingId="intro-areas-title" />
+
+      <ProductionProcess headingId="intro-production-title" />
+
+      <SalesProcess headingId="intro-sales-title" />
 
       <section className={`${styles.directionSection} section`} aria-label="Tầm nhìn, sứ mệnh và giá trị cốt lõi">
         <div className="container">

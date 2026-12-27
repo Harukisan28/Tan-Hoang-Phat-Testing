@@ -1,0 +1,38 @@
+.block {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  /* Sentence case, like every other heading on the site. */
+  text-transform: none;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.rule {
+  display: block;
+  width: clamp(3rem, 9vw, 7rem);
+  height: 2px;
+  background: var(--color-process-rail);
+}
+
+.gear {
+  flex: 0 0 auto;
+  color: var(--color-process-blue);
+}

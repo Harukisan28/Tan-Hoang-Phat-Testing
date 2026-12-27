@@ -1,0 +1,161 @@
+.section {
+  background: var(--color-surface);
+}
+
+.chain {
+  /* Half of the arrow notch each panel cuts on both of its sides. */
+  --pointer: 16px;
+  /* White hairline that keeps two neighbouring panels visually apart. */
+  --seam: 3px;
+
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  min-width: 0;
+}
+
+/* Each panel tucks under the notch of the next one, leaving a thin seam. */
+.step + .step {
+  margin-left: calc(var(--seam) - var(--pointer));
+}
+
+.panel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.85rem calc(var(--pointer) + 0.55rem) 1.75rem;
+  background: linear-gradient(180deg, var(--color-process-green-light), var(--color-process-green));
+  text-align: center;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--pointer)) 0,
+    100% 50%,
+    calc(100% - var(--pointer)) 100%,
+    0 100%,
+    var(--pointer) 50%
+  );
+  transition: filter var(--motion-standard);
+}
+
+/* The band opens and closes flat, so only the inner seams point. */
+.step:first-child .panel {
+  padding-left: 1rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--pointer)) 0,
+    100% 50%,
+    calc(100% - var(--pointer)) 100%,
+    0 100%
+  );
+}
+
+.step:last-child .panel {
+  padding-right: 1rem;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    var(--pointer) 50%
+  );
+}
+
+.icon {
+  width: clamp(2.2rem, 3vw, 2.8rem);
+  height: clamp(2.2rem, 3vw, 2.8rem);
+  flex: 0 0 auto;
+  color: var(--color-process-blue-ink);
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.label {
+  color: var(--color-process-blue-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 0.45vw + 0.86rem, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.title {
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: clamp(0.84rem, 0.3vw + 0.76rem, 0.94rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .panel:hover {
+    filter: brightness(1.04);
+  }
+}
+
+/* ------------------------------------------------------------ Breakpoints */
+
+@media (max-width: 1080px) {
+  .panel {
+    padding-inline: calc(var(--pointer) + 0.35rem);
+  }
+
+  .title {
+    font-size: 0.84rem;
+  }
+}
+
+/* Below a tablet the chain reads downwards: icon on the left, copy beside it. */
+@media (max-width: 900px) {
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .step + .step {
+    margin-left: 0;
+  }
+
+  .panel,
+  .step:first-child .panel,
+  .step:last-child .panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 4px;
+    clip-path: none;
+    text-align: left;
+  }
+
+  .icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .copy {
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .label {
+    font-size: 0.95rem;
+  }
+
+  .title {
+    font-size: 0.95rem;
+  }
+}
