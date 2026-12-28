@@ -6,13 +6,14 @@
   background: var(--color-white);
 }
 
+/* Every block title on the homepage sits in the middle of its band. */
 .productsHeader {
   display: flex;
   min-width: 0;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
+  align-items: center;
+  justify-content: center;
   margin-bottom: clamp(1.4rem, 2.6vw, 2rem);
+  text-align: center;
 }
 
 .productsHeader > * {
@@ -25,24 +26,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
   letter-spacing: 0.01em;
-}
-
-.productsLink {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.45rem;
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid currentColor;
-  color: var(--color-green-800);
-  font-weight: 700;
-  white-space: nowrap;
-  transition: gap var(--motion-standard), color var(--motion-standard);
-}
-
-.productsLink:hover {
-  gap: 0.7rem;
-  color: var(--color-green-700);
+  text-wrap: balance;
 }
 
 /* Five previews across a wide screen, then 4 / 3 / 2 as room runs out. */
@@ -77,12 +61,6 @@
 }
 
 @media (max-width: 760px) {
-  .productsHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-
   .productGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;

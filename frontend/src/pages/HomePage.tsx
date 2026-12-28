@@ -1,6 +1,4 @@
-import { ArrowRight } from 'lucide-react';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { siteHref } from '../utils/routing';
 import { HeroBannerCarousel } from '../components/home/HeroBannerCarousel';
 import { InoxProductCard } from '../components/cards/InoxProductCard';
 import { ProofStrip } from '../components/home/ProofStrip';
@@ -24,11 +22,6 @@ const homeProductCount = 5;
  * closes with the enquiry band. The full company story lives on /gioi-thieu.
  */
 export function HomePage({ products, onNavigate }: HomePageProps) {
-  const goTo = (href: RouteHref) => (event: { preventDefault: () => void }) => {
-    event.preventDefault();
-    onNavigate(href);
-  };
-
   const previewProducts = products.slice(0, homeProductCount);
 
   return (
@@ -44,10 +37,6 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
           <Reveal>
             <div className={styles.productsHeader}>
               <h2 id="home-products-title" className={styles.productsTitle}>Sản phẩm bán chạy</h2>
-              <a className={styles.productsLink} href={siteHref('/san-pham')} onClick={goTo('/san-pham')}>
-                Tất cả sản phẩm
-                <ArrowRight aria-hidden="true" size={17} />
-              </a>
             </div>
           </Reveal>
 

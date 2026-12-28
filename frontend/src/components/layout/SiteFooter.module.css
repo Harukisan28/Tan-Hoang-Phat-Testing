@@ -18,6 +18,8 @@
     auto;
   gap: clamp(1.5rem, 3vw, 2.5rem);
   padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  /* Every column, heading and line sits on the centre line of its own column. */
+  text-align: center;
 }
 
 .grid > * {
@@ -42,6 +44,7 @@
   position: relative;
   display: block;
   width: clamp(9rem, 12vw, 11rem);
+  margin-inline: auto;
   aspect-ratio: 1.497 / 1;
   overflow: hidden;
   background: var(--color-white);
@@ -67,8 +70,8 @@
 }
 
 .aboutText {
-  max-width: 42ch;
-  margin: 0.7rem 0 0;
+  max-width: 46ch;
+  margin: 0.7rem auto 0;
   color: var(--color-muted);
   line-height: 1.65;
 }
@@ -83,13 +86,16 @@
   list-style: none;
 }
 
+/* Icon and text travel together on the centre line, like the column heading. */
 .list li {
   display: flex;
   min-width: 0;
   align-items: flex-start;
+  justify-content: center;
   gap: 0.5rem;
   color: var(--color-ink);
   line-height: 1.55;
+  text-align: center;
 }
 
 .list svg {

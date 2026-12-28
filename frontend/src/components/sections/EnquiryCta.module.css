@@ -4,12 +4,14 @@
   color: var(--color-white);
 }
 
+/* The band stacks on the centre line: question, one line of context, then actions. */
 .inner {
   display: flex;
   min-width: 0;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.75rem;
+  gap: 1.35rem;
+  text-align: center;
 }
 
 .inner > * {
@@ -17,17 +19,18 @@
 }
 
 .title {
-  max-width: 32ch;
-  margin: 0;
+  max-width: 34ch;
+  margin: 0 auto;
   color: var(--color-white);
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .copy {
   max-width: 62ch;
-  margin: 0.55rem 0 0;
+  margin: 0.55rem auto 0;
   color: rgba(255, 255, 255, 0.82);
   line-height: 1.6;
 }
@@ -52,8 +55,6 @@
 
 @media (max-width: 760px) {
   .inner {
-    align-items: flex-start;
-    flex-direction: column;
     gap: 1.25rem;
   }
 }
