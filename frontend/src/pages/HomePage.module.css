@@ -6,13 +6,14 @@
   background: var(--color-white);
 }
 
-/* The title alone now, sitting on the page's left edge like every other block. */
+/* The title alone, sitting in the middle of the band like the supply block above. */
 .productsHeader {
   display: flex;
   min-width: 0;
-  align-items: flex-end;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   margin-bottom: clamp(1.4rem, 2.6vw, 2rem);
+  text-align: center;
 }
 
 .productsHeader > * {
@@ -59,12 +60,6 @@
 }
 
 @media (max-width: 760px) {
-  .productsHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-
   .productGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.8rem;
