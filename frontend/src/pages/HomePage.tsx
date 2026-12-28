@@ -28,7 +28,7 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
     <>
       <HeroBannerCarousel />
 
-      <BusinessAreasSection onNavigate={onNavigate} headingId="home-areas-title" />
+      <BusinessAreasSection headingId="home-areas-title" />
 
       <SupplyCatalogue products={products} onNavigate={onNavigate} headingId="home-supply-title" />
 

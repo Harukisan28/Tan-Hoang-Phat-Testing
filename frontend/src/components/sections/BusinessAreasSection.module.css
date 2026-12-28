@@ -37,24 +37,6 @@
   text-transform: none;
 }
 
-.link {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.45rem;
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid currentColor;
-  color: var(--color-green-800);
-  font-weight: 700;
-  white-space: nowrap;
-  transition: gap var(--motion-standard), color var(--motion-standard);
-}
-
-.link:hover {
-  gap: 0.7rem;
-  color: var(--color-green-700);
-}
-
 /* Five areas across a wide screen, then 4 / 3 / 2 as room runs out. */
 .rail {
   display: grid;

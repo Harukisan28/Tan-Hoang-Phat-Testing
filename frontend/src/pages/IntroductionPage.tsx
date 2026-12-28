@@ -56,7 +56,7 @@ export function IntroductionPage({ onNavigate }: IntroductionPageProps) {
         </div>
       </section>
 
-      <BusinessAreasSection onNavigate={onNavigate} headingId="intro-areas-title" />
+      <BusinessAreasSection headingId="intro-areas-title" />
 
       <ProductionProcess headingId="intro-production-title" />
 
