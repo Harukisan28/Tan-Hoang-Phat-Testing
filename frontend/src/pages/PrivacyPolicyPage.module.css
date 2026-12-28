@@ -65,6 +65,7 @@
   margin: 0;
   color: var(--color-muted);
   line-height: 1.75;
+  text-align: justify;
 }
 
 .contactList {
@@ -116,6 +117,7 @@
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
   line-height: 1.7;
+  text-align: justify;
 }
 
 .actions {
