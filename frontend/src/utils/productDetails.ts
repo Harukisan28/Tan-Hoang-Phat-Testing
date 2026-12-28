@@ -1,6 +1,8 @@
 export interface ProductSpec {
   label: string;
   value: string;
+  /** A "Chú ý / Lưu ý" row, which the detail page sets in green. */
+  isNote?: boolean;
 }
 
 export interface ProductDetails {
@@ -113,9 +115,13 @@ export function parseDetailBlocks(value: string): DetailBlock[] {
   const blocks: DetailBlock[] = [];
 
   const pushRow = (label: string, rowValue: string) => {
+    const row: ProductSpec = noteLabels.has(label.toLocaleLowerCase('vi'))
+      ? { label, value: rowValue, isNote: true }
+      : { label, value: rowValue };
+
     const last = blocks[blocks.length - 1];
-    if (last && last.kind === 'table') last.rows.push({ label, value: rowValue });
-    else blocks.push({ kind: 'table', rows: [{ label, value: rowValue }] });
+    if (last && last.kind === 'table') last.rows.push(row);
+    else blocks.push({ kind: 'table', rows: [row] });
   };
 
   const pushItem = (text: string) => {
@@ -169,8 +175,9 @@ export function parseDetailBlocks(value: string): DetailBlock[] {
 /** One-line summary for cards and page headers when the cell holds specs only. */
 export function summarizeProductDetails(details: string, maxLength = 160): string {
   const { intro, specs } = parseProductDetails(details);
+  /* Card copy is one flat line, so the sheet's bullet markers are dropped. */
   const source = intro.length > 0
-    ? intro.join(' ')
+    ? intro.map((line) => line.replace(bulletPattern, '').trim()).filter(Boolean).join(' ')
     : specs.map((spec) => spec.value).join(' – ');
 
   const text = (source || details.replace(/\s+/g, ' ').trim());

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronDown, ExternalLink } from 'lucide-react';
 import { materialReferences, productOrderNotes } from '../data/siteData';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { parseDetailBlocks, parseProductDetails } from '../utils/productDetails';
+import { parseDetailBlocks } from '../utils/productDetails';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { PageHero } from '../components/sections/PageHero';
 import { ProductGallery } from '../components/product/ProductGallery';
@@ -18,7 +18,12 @@ const summaryVisibleLines = 10;
 
 export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProps) {
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
-  const details = parseProductDetails(product.description);
+  /*
+   * The `details` cell keeps the line breaks typed in the sheet, so it is read
+   * as ordered blocks as well: bullets stay a list, "Nhãn: giá trị" rows stay a
+   * table and everything else keeps its own paragraph.
+   */
+  const detailBlocks = parseDetailBlocks(product.description);
   /*
    * The `mô tả` cell is read as ordered blocks, so a spec table stays inside the
    * section it belongs to instead of being collected at the end of the block.
@@ -51,25 +56,46 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
             <div className={styles.productCopy}>
               {/* The path above already names the category, so the name stands alone. */}
               <h1 id="product-detail-title">{product.title}</h1>
-              {details.intro.length > 0 && (
-                <p className={styles.description}>{details.intro.join(' ')}</p>
-              )}
-              {details.specs.length + details.notes.length > 0 && (
-                <dl className={styles.specs}>
-                  {/* Sheet cells can repeat a label, so the row index keeps keys unique. */}
-                  {details.specs.map((spec, index) => (
-                    <div key={`spec-${index}-${spec.label}`} className={styles.specRow}>
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
-                  {details.notes.map((note, index) => (
-                    <div key={`note-${index}-${note.label}`} className={`${styles.specRow} ${styles.specRowNote}`}>
-                      <dt>{note.label}</dt>
-                      <dd>{note.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+              {detailBlocks.length > 0 && (
+                <div className={styles.detailCopy}>
+                  {detailBlocks.map((block, index) => {
+                    if (block.kind === 'list') {
+                      return (
+                        <ul className={styles.detailList} key={`detail-list-${index}`}>
+                          {block.items.map((item, itemIndex) => (
+                            <li key={`detail-item-${index}-${itemIndex}`}>{item}</li>
+                          ))}
+                        </ul>
+                      );
+                    }
+
+                    if (block.kind === 'table') {
+                      return (
+                        <dl className={styles.specs} key={`detail-table-${index}`}>
+                          {/* Sheet cells can repeat a label, so the row index keeps keys unique. */}
+                          {block.rows.map((row, rowIndex) => (
+                            <div
+                              key={`detail-row-${index}-${rowIndex}`}
+                              className={`${styles.specRow} ${row.isNote ? styles.specRowNote : ''}`.trim()}
+                            >
+                              <dt>{row.label}</dt>
+                              <dd>{row.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      );
+                    }
+
+                    return (
+                      <p
+                        className={block.kind === 'heading' ? styles.detailHeading : undefined}
+                        key={`detail-line-${index}`}
+                      >
+                        {block.text}
+                      </p>
+                    );
+                  })}
+                </div>
               )}
               {product.highlights && product.highlights.length > 0 && (
                 <ul className={styles.highlights}>

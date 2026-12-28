@@ -33,11 +33,52 @@
 }
 
 /* Every line of detail copy on the page shares one 16px size. */
-.description {
-  margin: 0.9rem 0 0;
+/*
+ * The `details` cell prints line by line, in the order typed in the sheet:
+ * paragraphs keep their own row, bullets stay a list and "Nhãn: giá trị" stays
+ * a table, so a wrapped cell no longer reads as one long sentence.
+ */
+.detailCopy {
+  margin-top: 0.9rem;
   color: var(--color-muted);
   font-size: var(--size-detail-body);
   line-height: 1.7;
+}
+
+.detailCopy > * {
+  margin: 0 0 0.35rem;
+}
+
+.detailCopy > :last-child {
+  margin-bottom: 0;
+}
+
+/* Numbered sheet lines ("1. …") act as sub-headings inside the cell. */
+.detailHeading {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Bulleted sheet lines keep a hanging indent and a visible marker. */
+.detailList {
+  padding: 0 0 0 1.15rem;
+  list-style: none;
+}
+
+.detailList li {
+  position: relative;
+  margin-bottom: 0.2rem;
+}
+
+.detailList li::before {
+  position: absolute;
+  left: -1.1rem;
+  content: '\2022';
+}
+
+/* A spec table sits close to the line it belongs to. */
+.detailCopy .specs {
+  margin: 0.4rem 0 0.6rem;
 }
 
 .productCopy :global(.button-link) {
