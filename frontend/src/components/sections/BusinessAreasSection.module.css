@@ -2,7 +2,7 @@
   background: var(--color-surface);
 }
 
-/* Title, lead and the catalogue shortcut all sit on the centre line. */
+/* The title sits on the centre line; the lead keeps the page's left edge. */
 .header {
   display: flex;
   min-width: 0;
@@ -17,8 +17,14 @@
   min-width: 0;
 }
 
+/* The text block fills the row, so its lead starts on the cards' left edge. */
+.header > div {
+  align-self: stretch;
+}
+
 .header p {
-  margin-inline: auto;
+  margin-inline: 0;
+  text-align: left;
 }
 
 .heading {
