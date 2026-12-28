@@ -50,6 +50,27 @@
     overflow-wrap: anywhere;
   }
 
+  /*
+   * Line breaking: headings balance their two sides, running copy avoids a
+   * solitary word on the last line, so no paragraph ends in a stray syllable.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  dt,
+  figcaption {
+    text-wrap: pretty;
+  }
+
   button,
   input,
   textarea,
@@ -164,18 +185,21 @@
     color: var(--color-gold-500);
   }
 
+  /* Whole paragraphs share one straight left and right edge as they wrap. */
   .lead {
     max-width: 62ch;
     margin: 0.85rem 0 0;
     color: var(--color-muted);
     font-size: var(--size-text);
     line-height: 1.6;
+    text-align: justify;
   }
 
   .body-copy {
     margin: 0;
     color: var(--color-muted);
     font-size: var(--size-text);
+    text-align: justify;
   }
 
   .not-found-actions {

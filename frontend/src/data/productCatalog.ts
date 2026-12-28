@@ -247,6 +247,24 @@ export const productCategorySlug = (category: string): string => normalizeSlug(c
 export const findCategoryBySlug = (categories: ProductCategory[], slug: string): ProductCategory | null =>
   categories.find((category) => productCategorySlug(category.category) === slug) ?? null;
 
+/**
+ * Finds the catalogue category that matches every keyword, ignoring case and
+ * Vietnamese diacritics, so a homepage tile can follow a category the moment
+ * the sheet gains one.
+ */
+export const findCategoryByKeywords = (
+  categories: ProductCategory[],
+  keywords: string[],
+): ProductCategory | null => {
+  const needles = keywords.map(normalizeSearchText).filter(Boolean);
+  if (needles.length === 0) return null;
+
+  return categories.find(({ category }) => {
+    const haystack = normalizeSearchText(category);
+    return needles.every((needle) => haystack.includes(needle));
+  }) ?? null;
+};
+
 /** Sub-category URL slug, used by `/san-pham/danh-muc/<category>/<sub-category>`. */
 export const productSubcategorySlug = (subcategory: string): string => normalizeSlug(subcategory) || 'khac';
 

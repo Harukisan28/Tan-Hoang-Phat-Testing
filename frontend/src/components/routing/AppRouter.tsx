@@ -76,6 +76,7 @@ export function AppRouter() {
           products={products}
           categorySlug={getCategorySlugFromPath(path)}
           subcategorySlug={getSubcategorySlugFromPath(path)}
+          isLoading={status === 'loading'}
           onNavigate={handleNavigate}
         />
       );
@@ -85,7 +86,18 @@ export function AppRouter() {
       const product = products.find((item) => item.path === path);
 
       if (product) {
-        return <ProductDetailPage product={product} onNavigate={handleNavigate} />;
+        /* Same-category neighbours, so the page ends on something to browse next. */
+        const relatedProducts = products
+          .filter((item) => item.category === product.category && item.slug !== product.slug)
+          .slice(0, 4);
+
+        return (
+          <ProductDetailPage
+            product={product}
+            relatedProducts={relatedProducts}
+            onNavigate={handleNavigate}
+          />
+        );
       }
 
       /* Every card opens its own tab, so a detail link often arrives mid-fetch. */

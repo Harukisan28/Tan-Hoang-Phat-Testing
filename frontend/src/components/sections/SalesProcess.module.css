@@ -69,8 +69,8 @@
 }
 
 .icon {
-  width: clamp(2.2rem, 3vw, 2.8rem);
-  height: clamp(2.2rem, 3vw, 2.8rem);
+  width: clamp(2.3rem, 3.1vw, 3.1rem);
+  height: clamp(2.3rem, 3.1vw, 3.1rem);
   flex: 0 0 auto;
   color: var(--color-process-blue-ink);
 }
@@ -86,7 +86,7 @@
 .label {
   color: var(--color-process-blue-ink);
   font-family: var(--font-heading);
-  font-size: clamp(1rem, 0.45vw + 0.86rem, 1.15rem);
+  font-size: clamp(1.05rem, 0.5vw + 0.9rem, 1.3rem);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
@@ -95,9 +95,10 @@
 .title {
   color: var(--color-black);
   font-family: var(--font-heading);
-  font-size: clamp(0.84rem, 0.3vw + 0.76rem, 0.94rem);
+  font-size: clamp(0.9rem, 0.35vw + 0.8rem, 1.02rem);
   font-weight: 700;
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 @media (hover: hover) {
@@ -107,6 +108,13 @@
 }
 
 /* ------------------------------------------------------------ Breakpoints */
+
+/* A wide screen lends the chain extra width so all seven steps stay legible. */
+@media (min-width: 1180px) {
+  .section :global(.container) {
+    width: min(calc(100% - 5rem), 1340px);
+  }
+}
 
 @media (max-width: 1080px) {
   .panel {

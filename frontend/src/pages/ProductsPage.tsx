@@ -11,7 +11,7 @@ import {
   type ProductSortDirection,
 } from '../data/productCatalog';
 import type { InoxProduct, RouteHref } from '../types/site';
-import { productCategoryPath } from '../utils/routing';
+import { productCategoryPath, siteHref } from '../utils/routing';
 import { InoxProductCard } from '../components/cards/InoxProductCard';
 import { PageHero } from '../components/sections/PageHero';
 import { Reveal } from '../components/ui/Reveal';
@@ -21,6 +21,8 @@ interface ProductsPageProps {
   products: InoxProduct[];
   categorySlug?: string;
   subcategorySlug?: string;
+  /** True while the sheet is still on its way, so a missing slug is not final yet. */
+  isLoading?: boolean;
   onNavigate: (href: RouteHref) => void;
 }
 
@@ -29,7 +31,13 @@ const sortOptions: { value: ProductSortDirection; label: string; icon: typeof Ar
   { value: 'desc', label: 'Z → A', icon: ArrowDownZA },
 ];
 
-export function ProductsPage({ products, categorySlug, subcategorySlug, onNavigate }: ProductsPageProps) {
+export function ProductsPage({
+  products,
+  categorySlug,
+  subcategorySlug,
+  isLoading = false,
+  onNavigate,
+}: ProductsPageProps) {
   const [sortDirection, setSortDirection] = useState<ProductSortDirection>('asc');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
@@ -62,6 +70,8 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
     : '/san-pham';
   const namedSubcategories = activeCategory?.subcategories.filter((group) => group.subcategory) ?? [];
   const isFiltered = selectedCategories.length > 0;
+  /* A homepage tile can name a supply group the sheet has no products for yet. */
+  const isPendingCategory = Boolean(categorySlug) && !activeCategory;
 
   const toggleCategory = (category: string) => {
     setSelectedCategories((current) => (
@@ -81,7 +91,11 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
       {/* Only the path here; the catalogue itself is the page. */}
       <PageHero
         className={styles.compactHero}
-        currentLabel={activeSubcategory?.subcategory ?? activeCategory?.category ?? 'Sản phẩm'}
+        currentLabel={
+          isPendingCategory
+            ? 'Danh mục đang cập nhật'
+            : activeSubcategory?.subcategory ?? activeCategory?.category ?? 'Sản phẩm'
+        }
         parents={[
           ...(activeCategory ? [{ label: 'Sản phẩm', href: '/san-pham' as RouteHref }] : []),
           ...(activeSubcategory && activeCategory ? [{ label: activeCategory.category, href: categoryHref }] : []),
@@ -89,6 +103,33 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
         onNavigate={onNavigate}
       />
 
+      {isPendingCategory ? (
+        <section className={`${styles.catalogSection} section`} aria-labelledby="catalog-pending-title">
+          <div className="container">
+            <div className={styles.emptyState}>
+              <PackageSearch aria-hidden="true" size={30} strokeWidth={1.6} />
+              <h2 id="catalog-pending-title">
+                {isLoading ? 'Danh mục đang được tải.' : 'Danh mục đang cập nhật.'}
+              </h2>
+              <p>
+                {isLoading
+                  ? 'Danh mục sản phẩm đang được tải từ Google Sheet, vui lòng chờ trong giây lát.'
+                  : 'Nhóm sản phẩm này chưa có trong danh mục. Xem toàn bộ sản phẩm đang cung cấp hoặc liên hệ để được tư vấn.'}
+              </p>
+              <a
+                className={`button-link ${styles.pendingLink}`.trim()}
+                href={siteHref('/san-pham')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('/san-pham');
+                }}
+              >
+                Xem tất cả sản phẩm
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className={`${styles.catalogSection} section`} aria-label="Danh sách sản phẩm">
         <div className="container">
           <div className={styles.catalogLayout}>
@@ -187,6 +228,7 @@ export function ProductsPage({ products, categorySlug, subcategorySlug, onNaviga
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

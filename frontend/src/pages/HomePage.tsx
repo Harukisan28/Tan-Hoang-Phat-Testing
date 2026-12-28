@@ -6,6 +6,7 @@ import { InoxProductCard } from '../components/cards/InoxProductCard';
 import { ProofStrip } from '../components/home/ProofStrip';
 import { BusinessAreasSection } from '../components/sections/BusinessAreasSection';
 import { EnquiryCta } from '../components/sections/EnquiryCta';
+import { SupplyCatalogue } from '../components/sections/SupplyCatalogue';
 import { Reveal } from '../components/ui/Reveal';
 import styles from './HomePage.module.css';
 
@@ -19,8 +20,8 @@ const homeProductCount = 5;
 
 /**
  * The homepage opens with the banner carousel, names the five business areas,
- * previews the first five catalogue products and closes with the enquiry band.
- * The full company story lives on /gioi-thieu.
+ * lists the eight supply groups, previews the first five catalogue products and
+ * closes with the enquiry band. The full company story lives on /gioi-thieu.
  */
 export function HomePage({ products, onNavigate }: HomePageProps) {
   const goTo = (href: RouteHref) => (event: { preventDefault: () => void }) => {
@@ -35,6 +36,8 @@ export function HomePage({ products, onNavigate }: HomePageProps) {
       <HeroBannerCarousel />
 
       <BusinessAreasSection onNavigate={onNavigate} headingId="home-areas-title" />
+
+      <SupplyCatalogue products={products} onNavigate={onNavigate} headingId="home-supply-title" />
 
       <section className={styles.productsSection} aria-labelledby="home-products-title">
         <div className="container">

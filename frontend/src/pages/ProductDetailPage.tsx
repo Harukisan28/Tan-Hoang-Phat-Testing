@@ -3,6 +3,7 @@ import { Check, ChevronDown, ExternalLink } from 'lucide-react';
 import { materialReferences, productOrderNotes } from '../data/siteData';
 import type { InoxProduct, RouteHref } from '../types/site';
 import { parseDetailBlocks } from '../utils/productDetails';
+import { InoxProductCard } from '../components/cards/InoxProductCard';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { PageHero } from '../components/sections/PageHero';
 import { ProductGallery } from '../components/product/ProductGallery';
@@ -10,13 +11,15 @@ import styles from './ProductDetailPage.module.css';
 
 interface ProductDetailPageProps {
   product: InoxProduct;
+  /** Other products of the same category, shown under the description. */
+  relatedProducts: InoxProduct[];
   onNavigate: (href: RouteHref) => void;
 }
 
 /** Lines a description may show before it is folded behind "Xem thêm". */
 const summaryVisibleLines = 10;
 
-export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProps) {
+export function ProductDetailPage({ product, relatedProducts, onNavigate }: ProductDetailPageProps) {
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   /*
    * The `details` cell keeps the line breaks typed in the sheet, so it is read
@@ -180,6 +183,20 @@ export function ProductDetailPage({ product, onNavigate }: ProductDetailPageProp
           )}
         </div>
       </section>
+
+      {/* The catalogue neighbours, so a visitor landing from search can keep browsing. */}
+      {relatedProducts.length > 0 && (
+        <section className={`${styles.relatedSection} section`} aria-labelledby="product-related-title">
+          <div className="container">
+            <h2 id="product-related-title" className={styles.relatedTitle}>Sản phẩm liên quan</h2>
+            <div className={styles.relatedGrid}>
+              {relatedProducts.map((item) => (
+                <InoxProductCard key={item.slug} product={item} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {(Boolean(product.useCases?.length) || product.showMaterialReferences) && (
         <section className={`${styles.usesSection} section section--tint`} aria-label="Thông tin bổ sung về sản phẩm">

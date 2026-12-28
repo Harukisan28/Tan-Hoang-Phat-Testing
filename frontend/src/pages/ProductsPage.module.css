@@ -245,10 +245,15 @@
   color: var(--color-green-700);
 }
 
-.emptyState h3 {
+.emptyState :is(h2, h3) {
   margin: 0.35rem 0 0;
   color: var(--color-black);
   font-family: var(--font-heading);
+}
+
+/* Keeps the way back to the whole catalogue next to the "đang cập nhật" note. */
+.pendingLink {
+  margin-top: 1rem;
 }
 
 .emptyState p {
