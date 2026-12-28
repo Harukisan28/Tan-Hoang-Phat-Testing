@@ -22,7 +22,9 @@
   align-self: stretch;
 }
 
+/* Full width: the lead runs the whole band instead of stopping at a measure. */
 .header p {
+  max-width: none;
   margin-inline: 0;
   text-align: left;
 }
