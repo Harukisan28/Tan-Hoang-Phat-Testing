@@ -9,7 +9,7 @@ import type {
 
 export const companyProfile: CompanyProfile = {
   name: 'Tân Hoàng Phát',
-  legalName: 'CÔNG TY TNHH THƯƠNG MẠI VÀ SẢN XUẤT TÂN HOÀNG PHÁT',
+  legalName: 'Công ty TNHH Thương mại và Sản xuất Tân Hoàng Phát',
   tagline: 'Giải pháp cơ khí chất lượng – đồng hành cùng phát triển',
   description:
     'Công ty TNHH Thương mại và Sản xuất Tân Hoàng Phát là đơn vị chuyên thiết kế, gia công và lắp đặt các sản phẩm cơ khí, inox theo yêu cầu. Với đội ngũ kỹ thuật giàu kinh nghiệm và hệ thống máy móc hiện đại, chúng tôi cam kết mang đến những giải pháp tối ưu, sản phẩm chất lượng, bền bỉ và hiệu quả.',

@@ -241,6 +241,15 @@
     margin-inline: auto;
   }
 
+  /*
+   * The legal name stays on one line: it shrinks with the viewport instead of
+   * breaking after "và Sản xuất" on a narrow phone.
+   */
+  .legalName {
+    font-size: clamp(9.5px, 3.05vw, var(--size-footer-text));
+    white-space: nowrap;
+  }
+
   .list li {
     display: block;
     text-align: center;

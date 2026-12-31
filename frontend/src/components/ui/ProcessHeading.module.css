@@ -11,8 +11,8 @@
   margin: 0;
   color: var(--color-black);
   font-family: var(--font-heading);
-  /* A step above the other section titles on desktop; phones keep the old size. */
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  /* One section-title size for the whole site, same as every other heading. */
+  font-size: var(--size-heading);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
