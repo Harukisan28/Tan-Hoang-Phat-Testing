@@ -9,7 +9,8 @@
   }
 
   html {
-    min-width: 320px;
+    /* Lower than 320px so a classic scrollbar never forces a sideways scroll. */
+    min-width: 288px;
     scroll-behavior: smooth;
   }
 
@@ -47,12 +48,15 @@
   li,
   dt,
   dd {
-    overflow-wrap: anywhere;
+    /* Break only when a word truly cannot fit; `anywhere` split words mid-syllable. */
+    overflow-wrap: break-word;
   }
 
   /*
-   * Line breaking: headings balance their two sides, running copy avoids a
-   * solitary word on the last line, so no paragraph ends in a stray syllable.
+   * Line breaking: every line fills as much of the measure as the words allow,
+   * so a heading or paragraph is never broken short of the right edge. Only
+   * headings get the orphan guard, which trims the last line instead of the
+   * first one.
    */
   h1,
   h2,
@@ -60,15 +64,22 @@
   h4,
   h5,
   h6 {
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
-  p,
-  li,
-  dd,
-  dt,
-  figcaption {
-    text-wrap: pretty;
+  /*
+   * Paragraph alignment: justified copy only where the measure is wide enough
+   * for the word spacing to stay even. On a phone the ragged right edge keeps
+   * the natural spacing between Vietnamese words.
+   */
+  :root {
+    --paragraph-align: left;
+  }
+
+  @media (min-width: 900px) {
+    :root {
+      --paragraph-align: justify;
+    }
   }
 
   button,
@@ -171,10 +182,13 @@
     line-height: 1.2;
   }
 
-  .display-heading,
-  .section-heading,
-  .page-title {
-    max-width: 26ch;
+  /* A measure cap only where the column is wider than the cap itself. */
+  @media (min-width: 760px) {
+    .display-heading,
+    .section-heading,
+    .page-title {
+      max-width: 26ch;
+    }
   }
 
   .dark-heading {
@@ -185,21 +199,21 @@
     color: var(--color-gold-500);
   }
 
-  /* Whole paragraphs share one straight left and right edge as they wrap. */
+  /* Whole paragraphs share one straight right edge on wide screens only. */
   .lead {
     max-width: 62ch;
     margin: 0.85rem 0 0;
     color: var(--color-muted);
     font-size: var(--size-text);
     line-height: 1.6;
-    text-align: justify;
+    text-align: var(--paragraph-align);
   }
 
   .body-copy {
     margin: 0;
     color: var(--color-muted);
     font-size: var(--size-text);
-    text-align: justify;
+    text-align: var(--paragraph-align);
   }
 
   .not-found-actions {

@@ -65,7 +65,7 @@
   margin: 0;
   color: var(--color-muted);
   line-height: 1.75;
-  text-align: justify;
+  text-align: var(--paragraph-align);
 }
 
 .contactList {
@@ -117,13 +117,20 @@
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
   line-height: 1.7;
-  text-align: justify;
+  text-align: var(--paragraph-align);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  /* The reading column is already narrow; a 24ch cap would break the title early. */
+  .hero :global(.page-title) {
+    max-width: none;
+  }
 }
 
 @media (max-width: 560px) {

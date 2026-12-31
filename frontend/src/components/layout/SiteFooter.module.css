@@ -5,19 +5,32 @@
   background: var(--color-white);
   box-shadow: var(--shadow-footer);
   color: var(--color-ink);
+  font-size: var(--size-footer-text);
 }
 
+/*
+ * One row of three groups, as on the reference: the company block takes the
+ * widest track so the legal name stays on a single line, address and contact
+ * share the middle track, and the shortcuts sit flush right.
+ */
 .grid {
   display: grid;
   min-width: 0;
-  /* Width follows content: contact needs room for the email, shortcuts size to their links. */
-  grid-template-columns:
-    minmax(0, 1.4fr)
-    minmax(0, 1.15fr)
-    minmax(0, 1.05fr)
-    auto;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.15fr) auto;
   gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
   padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Address and contact stay one column, stacked with the same rhythm. */
+.details {
+  display: grid;
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+/* The shortcuts track hugs the right edge of the row at every width. */
+.links {
+  min-width: 0;
 }
 
 .grid > * {
@@ -29,6 +42,7 @@
   margin: 0 0 0.85rem;
   color: var(--color-green-800);
   font-family: var(--font-heading);
+  font-size: var(--size-footer-heading);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.35;
@@ -57,6 +71,7 @@
   mix-blend-mode: multiply;
 }
 
+/* The name runs the full width of its column, so it is never broken short. */
 .legalName {
   margin: 0.9rem 0 0;
   color: var(--color-black);
@@ -66,13 +81,12 @@
   line-height: 1.4;
 }
 
-/* Justified, so the paragraph closes on a straight right edge under the logo. */
 .aboutText {
-  max-width: 42ch;
+  /* The full-width row leaves room for a longer measure than a narrow column. */
+  max-width: 58ch;
   margin: 0.7rem 0 0;
   color: var(--color-muted);
-  line-height: 1.65;
-  text-align: justify;
+  line-height: 1.6;
 }
 
 /* --------------------------------------------------- Address, contact, list */
@@ -124,6 +138,7 @@
 .quickList {
   display: grid;
   gap: 0.5rem;
+  justify-items: start;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -157,20 +172,25 @@
 
 /* ------------------------------------------------------------ Breakpoints */
 
+@media (max-width: 1280px) {
+  /*
+   * Below this point the three tracks are too narrow to keep the legal name on
+   * one line beside them, so the company block takes the full row and the two
+   * value columns share the width under it.
+   */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1080px) {
   /* The shortcuts column now ends at the right edge, under the floating call bar. */
   .footer {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
-  }
-
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.75rem;
-  }
-
-  /* The company block carries the longest copy, so it keeps its own full-width row. */
-  .about {
-    grid-column: 1 / -1;
   }
 }
 
@@ -197,5 +217,43 @@
 @media (min-width: 761px) and (max-width: 900px) {
   .footer {
     padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/*
+ * Phones are the only place the footer is set centred: one narrow column reads
+ * better on the middle axis, and each row's icon sits in the text flow so it
+ * travels with the first line instead of being pinned to the edge.
+ */
+@media (max-width: 760px) {
+  .grid {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .brand,
+  .legalName,
+  .aboutText {
+    margin-inline: auto;
+  }
+
+  .list li {
+    display: block;
+    text-align: center;
+  }
+
+  .list svg {
+    display: inline-block;
+    margin-top: 0;
+    margin-right: 0.4rem;
+    vertical-align: -0.18em;
+  }
+
+  .quickList {
+    justify-items: center;
   }
 }

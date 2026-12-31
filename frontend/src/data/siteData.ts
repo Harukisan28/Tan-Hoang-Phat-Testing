@@ -16,8 +16,12 @@ export const companyProfile: CompanyProfile = {
   phone: '0357138686',
   email: 'Dt.tanhoangphat@gmail.com',
   website: 'https://tanhoangphat-m.com',
-  address: 'Số 138 đường Thượng Cát, P. Thượng Cát, TP. Hà Nội',
-  workshop: 'Ô Diên, Hà Nội',
+  /*
+   * Non-breaking spaces keep Vietnamese place names on one line, so a narrow
+   * column never strands a lone syllable ("Nội", "Cát") on its own.
+   */
+  address: 'Số 138 đường Thượng Cát, P.\u00A0Thượng Cát, TP.\u00A0Hà\u00A0Nội',
+  workshop: 'Ô Diên, Hà\u00A0Nội',
   contacts: [
     { name: 'Mr.Trung', phone: '0357138686' },
     { name: 'Mr.Điệp', phone: '0978131710' },

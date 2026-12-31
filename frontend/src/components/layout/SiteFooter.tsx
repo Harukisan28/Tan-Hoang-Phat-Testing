@@ -41,46 +41,49 @@ export function SiteFooter() {
             <p className={styles.aboutText}>{companyProfile.description}</p>
           </div>
 
-          <div>
-            <h2 className={styles.title}>Văn phòng &amp; xưởng</h2>
-            <ul className={styles.list}>
-              <li>
-                <MapPin aria-hidden="true" size={17} />
-                <span><strong>Trụ sở:</strong> {companyProfile.address}</span>
-              </li>
-              <li>
-                <Factory aria-hidden="true" size={17} />
-                <span><strong>Xưởng sản xuất:</strong> {companyProfile.workshop}</span>
-              </li>
-            </ul>
-          </div>
+          {/* Address and contact share one column, the way the reference groups them. */}
+          <div className={styles.details}>
+            <div>
+              <h2 className={styles.title}>Văn phòng &amp; xưởng</h2>
+              <ul className={styles.list}>
+                <li>
+                  <MapPin aria-hidden="true" size={17} />
+                  <span><strong>Trụ sở:</strong> {companyProfile.address}</span>
+                </li>
+                <li>
+                  <Factory aria-hidden="true" size={17} />
+                  <span><strong>Xưởng sản xuất:</strong> {companyProfile.workshop}</span>
+                </li>
+              </ul>
+            </div>
 
-          <div>
-            <h2 className={styles.title}>Liên hệ</h2>
-            {/* One list keeps every row of this column on the same rhythm. */}
-            <ul className={styles.list}>
-              {companyProfile.contacts.map((contact) => (
-                <li key={contact.phone}>
-                  <PhoneCall aria-hidden="true" size={17} />
-                  <a href={`tel:${contact.phone}`}>
-                    {contact.name}: {contact.phone}
+            <div>
+              <h2 className={styles.title}>Liên hệ</h2>
+              {/* One list keeps every row of this block on the same rhythm. */}
+              <ul className={styles.list}>
+                {companyProfile.contacts.map((contact) => (
+                  <li key={contact.phone}>
+                    <PhoneCall aria-hidden="true" size={17} />
+                    <a href={`tel:${contact.phone}`}>
+                      {contact.name}: {contact.phone}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <Mail aria-hidden="true" size={17} />
+                  <a href={`mailto:${companyProfile.email}`}>
+                    {emailDomain ? <>{emailUser}@<wbr />{emailDomain}</> : companyProfile.email}
                   </a>
                 </li>
-              ))}
-              <li>
-                <Mail aria-hidden="true" size={17} />
-                <a href={`mailto:${companyProfile.email}`}>
-                  {emailDomain ? <>{emailUser}@<wbr />{emailDomain}</> : companyProfile.email}
-                </a>
-              </li>
-              <li>
-                <Globe aria-hidden="true" size={17} />
-                <a href={companyProfile.website} target="_blank" rel="noreferrer">{displayUrl(companyProfile.website)}</a>
-              </li>
-            </ul>
+                <li>
+                  <Globe aria-hidden="true" size={17} />
+                  <a href={companyProfile.website} target="_blank" rel="noreferrer">{displayUrl(companyProfile.website)}</a>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div>
+          <div className={styles.links}>
             <h2 className={styles.title}>Truy cập nhanh</h2>
             <ul className={styles.quickList}>
               {navItems.map((item) => (

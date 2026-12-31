@@ -208,8 +208,11 @@
   align-items: center;
 }
 
+/* A real button, so it opens the menu instead of navigating; the native chrome is reset here. */
 .productsTrigger {
   padding: 0 0.85rem;
+  border: 0;
+  background: none;
   cursor: pointer;
   font-family: inherit;
   font-weight: 700;

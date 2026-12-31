@@ -57,12 +57,12 @@
   column-gap: clamp(2rem, 4vw, 4rem);
 }
 
-/* Justified so the two columns share the same straight edges. */
+/* Justified only while the columns are wide enough for even word spacing. */
 .introParagraph {
   margin: 0 0 1rem;
   color: var(--color-muted);
   line-height: 1.7;
-  text-align: justify;
+  text-align: var(--paragraph-align);
 }
 
 .introParagraph:last-child {

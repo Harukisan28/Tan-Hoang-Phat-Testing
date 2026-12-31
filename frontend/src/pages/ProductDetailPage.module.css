@@ -49,9 +49,9 @@
   margin: 0 0 0.35rem;
 }
 
-/* Prose lines share the same straight edges; lists keep their own rhythm. */
+/* Prose lines share the same straight edges on wide screens; lists keep their own rhythm. */
 .detailCopy > p {
-  text-align: justify;
+  text-align: var(--paragraph-align);
 }
 
 .detailCopy > :last-child {
@@ -485,5 +485,7 @@
   /* A 32px name would wrap awkwardly on a phone, so it steps down once. */
   .productCopy h1 {
     font-size: 26px;
+    /* The capped measure is narrower than the column here; let the name run full width. */
+    max-width: none;
   }
 }

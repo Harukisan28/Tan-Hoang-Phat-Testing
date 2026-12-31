@@ -73,6 +73,13 @@
   --size-detail-topic: clamp(17px, 2.4vw, 22px);
   --size-detail-spec: 15px;
 
+  /*
+   * The footer runs a step below the body size, so four columns of address and
+   * contact detail stay compact under the page.
+   */
+  --size-footer-text: calc(var(--size-text) - 1.5px);
+  --size-footer-heading: calc(var(--size-heading) - 1.5px);
+
   /* Overwritten with the measured height of the sticky header on mount. */
   --site-header-height: 12.9rem;
   --content-max: 1200px;

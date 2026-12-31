@@ -23,7 +23,7 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
   const menuPanelRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
-  const productsTriggerRef = useRef<HTMLAnchorElement>(null);
+  const productsTriggerRef = useRef<HTMLButtonElement>(null);
   const skipProductsOpenOnFocusRef = useRef(false);
   const productCategories = useMemo(() => groupProductsByCategory(products), [products]);
 
@@ -187,18 +187,18 @@ export function SiteHeader({ currentPath, products }: SiteHeaderProps) {
                       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsProductsOpen(false);
                     }}
                   >
-                    <a
+                    {/* The label only opens the category menu; the catalogue itself is linked inside it. */}
+                    <button
                       ref={productsTriggerRef}
+                      type="button"
                       className={`${styles.navLink} ${styles.productsTrigger} ${isActive ? styles.navLinkActive : ''} ${isProductsOpen ? styles.productsTriggerOpen : ''}`.trim()}
-                      href={siteHref('/san-pham')}
                       aria-expanded={isProductsOpen}
                       aria-controls="products-mega-menu"
-                      aria-current={currentPath === '/san-pham' ? 'page' : undefined}
-                      onClick={linkTo('/san-pham')}
+                      onClick={() => setIsProductsOpen(true)}
                     >
                       {item.label}
                       <ChevronDown aria-hidden="true" size={14} className={isProductsOpen ? styles.productChevronOpen : ''} />
-                    </a>
+                    </button>
 
                     <div id="products-mega-menu" className={styles.megaMenu} hidden={!isProductsOpen}>
                       <div className={styles.megaHeader}>
