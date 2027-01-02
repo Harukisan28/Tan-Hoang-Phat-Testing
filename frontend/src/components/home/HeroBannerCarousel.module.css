@@ -1,13 +1,8 @@
 .carousel {
-  width: min(calc(100% - 2rem), var(--content-max));
+  /* Same 1200px column and page margin as every other band. */
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-max));
   margin-inline: auto;
   background: var(--color-white);
-}
-
-@media (min-width: 700px) {
-  .carousel {
-    width: min(calc(100% - 4rem), var(--content-max));
-  }
 }
 
 .carousel:focus-visible {
@@ -15,6 +10,11 @@
   outline-offset: 3px;
 }
 
+/*
+ * The banner artwork ships at 1915×821 with the logo, headline and step labels
+ * close to its edges, so the frame keeps that ratio instead of cropping to a
+ * fixed height; the controls band below stays inside the spec's gap.
+ */
 .slideFrame {
   width: 100%;
   aspect-ratio: 1915 / 821;
@@ -31,11 +31,11 @@
 
 .carouselControls {
   display: flex;
-  min-height: 3.75rem;
+  min-height: 2.5rem;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.35rem 1rem;
+  padding: 0.2rem 1rem;
 }
 
 .controlButton {
@@ -68,7 +68,7 @@
   position: relative;
   display: grid;
   width: 34px;
-  height: 42px;
+  height: 32px;
   flex: 0 0 34px;
   place-items: center;
   border: 0;
@@ -95,13 +95,30 @@
   to { opacity: 1; }
 }
 
+@media (max-width: 640px) {
+  /*
+   * A phone gets the spec's 220–280px banner: the artwork fills the band and the
+   * side panels are cropped, keeping the headline and logo on the left.
+   */
+  .slideFrame {
+    aspect-ratio: auto;
+    height: clamp(210px, 58vw, 280px);
+  }
+
+  .banner {
+    object-fit: cover;
+    /* Keeps the logo and headline on the left; the photo column on the right crops. */
+    object-position: left center;
+  }
+}
+
 @media (max-width: 560px) {
   .carouselControls {
     width: min(100%, 18rem);
     min-height: auto;
     flex-wrap: wrap;
     gap: 0.2rem 0.65rem;
-    padding-block: 0.25rem 0.5rem;
+    padding-block: 0.2rem 0.4rem;
   }
 
   .slideIndicators {

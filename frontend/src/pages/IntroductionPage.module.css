@@ -8,7 +8,7 @@
 
 /* Exactly the width and ratio of the homepage banner, so both pages line up. */
 .factoryFrame {
-  width: min(calc(100% - 2rem), var(--content-max));
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-max));
   aspect-ratio: 1915 / 821;
   margin: 0 auto;
   overflow: hidden;
@@ -23,16 +23,10 @@
   object-position: center;
 }
 
-@media (min-width: 700px) {
-  .factoryFrame {
-    width: min(calc(100% - 4rem), var(--content-max));
-  }
-}
-
 /* ---------------------------------------------------------------- Letter */
 
 .introSection {
-  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  padding-block: var(--space-section);
 }
 
 .introLetter {
@@ -72,7 +66,7 @@
 /* -------------------------------------------- Vision, mission and values */
 
 .directionSection {
-  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  padding-block: var(--space-section);
   background: var(--color-white);
 }
 

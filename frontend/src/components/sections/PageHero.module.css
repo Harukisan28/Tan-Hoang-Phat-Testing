@@ -1,44 +1,44 @@
 .hero {
-  padding: var(--page-hero-padding-top, clamp(1.5rem, 3vw, 2.5rem)) 0 var(--page-hero-padding-bottom, clamp(2.5rem, 5vw, 4rem));
+  /* 24px on a phone, 40px from 700px up, above the breadcrumb. */
+  padding: var(--page-hero-padding-top, var(--page-top-space)) 0 var(--page-hero-padding-bottom, var(--space-section));
   background: var(--color-white);
 }
 
-/* Every step matches the page heading below it, down to the typeface. */
+/* The path is a caption, not a heading: 14px here, 18px where a page asks for more. */
 .breadcrumb {
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: var(--page-hero-breadcrumb-gap, clamp(1.5rem, 3vw, 2.5rem));
+  margin-bottom: var(--page-hero-breadcrumb-gap, var(--space-block));
   color: var(--color-muted);
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   /* Pages that need another path size set --breadcrumb-size. */
-  font-size: var(--breadcrumb-size, var(--size-heading));
-  font-weight: var(--font-weight-heading);
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  font-size: var(--breadcrumb-size, var(--size-caption));
+  font-weight: var(--font-weight-body);
+  line-height: 1.4;
 }
 
 .breadcrumb :global(.button-link) {
-  min-height: 2rem;
-  border: 0;
+  min-height: 0;
   padding: 0;
-  color: var(--color-black);
-  font-family: var(--font-heading);
-  font-size: var(--breadcrumb-size, var(--size-heading));
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  border: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--breadcrumb-size, var(--size-caption));
+  font-weight: var(--font-weight-body);
+  line-height: 1.4;
 }
 
+/* The paths read as a trail: the home link keeps its label only, no button arrow. */
 .breadcrumb :global(.button-link svg) {
-  width: 16px;
-  height: 16px;
+  display: none;
 }
 
 .breadcrumbLink {
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 400;
   transition: color var(--motion-standard);
 }
 
@@ -57,7 +57,7 @@
 /* Grey marks the page you are already on. */
 .current {
   color: var(--color-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .inner {
@@ -79,7 +79,7 @@
 @media (max-width: 760px) {
   .inner {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--space-block);
   }
 
   .aside {
@@ -89,10 +89,10 @@
 
 @media (max-height: 700px) {
   .hero {
-    padding-bottom: var(--page-hero-padding-bottom, 2.5rem);
+    padding-bottom: var(--page-hero-padding-bottom, var(--space-block));
   }
 
   .breadcrumb {
-    margin-bottom: var(--page-hero-breadcrumb-gap, 1.5rem);
+    margin-bottom: var(--page-hero-breadcrumb-gap, var(--space-block));
   }
 }

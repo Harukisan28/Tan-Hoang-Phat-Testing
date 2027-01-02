@@ -32,20 +32,20 @@
   border-top: 3px solid var(--color-green-700);
 }
 
-/* Area names read at the body size, in black, like the catalogue cards. */
+/* Area names: 16px at weight 600 in #222222, like every card name on the site. */
 .content h3 {
   margin: 0;
   color: var(--color-black);
-  font-size: var(--size-text);
-  /* Regular weight, like every other line of copy. */
-  font-weight: 400;
+  font-size: var(--size-body);
+  font-weight: 600;
   line-height: 1.35;
 }
 
+/* The line under a name is a caption: 14px at weight 400 in #444444. */
 .content p {
-  margin: 0.3rem 0 0;
+  margin: 0.25rem 0 0;
   color: var(--color-muted);
-  font-size: var(--size-text);
+  font-size: var(--size-caption);
   line-height: 1.45;
 }
 

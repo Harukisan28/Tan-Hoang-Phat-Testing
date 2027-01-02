@@ -1,5 +1,7 @@
 .section {
   background: var(--color-surface);
+  /* The banner's own controls band sits above, so only the spec's gap is left. */
+  padding-top: var(--space-block);
 }
 
 /* The title sits on the centre line; the lead keeps the page's left edge. */
@@ -8,8 +10,9 @@
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  /* 12px from the title to its description, then 24px down to the cards. */
+  gap: var(--space-heading);
+  margin-bottom: var(--space-block);
   text-align: center;
 }
 
@@ -31,10 +34,12 @@
 
 .heading {
   margin: 0;
-  color: var(--color-green-800);
+  color: var(--color-black);
   font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--size-h2);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   /* Sentence case: only the first letter is capitalised. */
   text-transform: none;
 }
@@ -43,7 +48,7 @@
 .rail {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--space-cards);
 }
 
 @media (max-width: 1200px) {
@@ -60,7 +65,7 @@
 
 @media (max-width: 760px) {
   .header {
-    gap: 0.9rem;
+    gap: 0.6rem;
   }
 
   .rail {
@@ -71,6 +76,6 @@
 @media (max-width: 560px) {
   .rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
+    gap: var(--space-cards);
   }
 }

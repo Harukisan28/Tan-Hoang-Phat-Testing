@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  padding-block: var(--space-section);
   background: var(--color-green-800);
   color: var(--color-white);
 }

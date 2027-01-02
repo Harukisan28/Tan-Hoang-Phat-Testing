@@ -29,15 +29,19 @@
 
 .title {
   margin: clamp(1.1rem, 2vw, 1.6rem) 0 0;
-  color: var(--color-green-800);
+  color: var(--color-black);
   font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
+  /* A card heading is the spec's 22px H3. */
+  font-size: var(--size-h3);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.25;
 }
 
 .body {
-  margin: 0.65rem 0 0;
-  color: var(--color-ink);
+  /* 12px from the heading, then 16px body copy in #444444. */
+  margin: var(--space-heading) 0 0;
+  color: var(--color-muted);
+  font-size: var(--size-body);
   line-height: 1.6;
 }
 

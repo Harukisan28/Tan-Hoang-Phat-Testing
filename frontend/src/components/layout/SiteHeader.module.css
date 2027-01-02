@@ -17,7 +17,8 @@
   display: grid;
   width: 100%;
   min-width: 0;
-  min-height: 9rem;
+  /* 110px band for the logo and the search box, as the spec draws it. */
+  min-height: var(--header-height);
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(1rem, 3vw, 2.5rem);
@@ -95,7 +96,8 @@
   position: relative;
   display: block;
   flex: 0 0 auto;
-  width: clamp(8rem, 13.2vw, 12.4rem);
+  /* The crop keeps the mark at the spec's 50px inside a 110px band. */
+  width: calc(var(--logo-height) * 1.497);
   aspect-ratio: 1.497 / 1;
   overflow: hidden;
   background: var(--color-white);
@@ -115,14 +117,15 @@
 /* ------------------------------------------------------------ Navigation */
 
 .navBar {
-  min-height: 62px;
+  /* 55px menu band, mid-point of the spec's 54–58px range. */
+  min-height: var(--menu-height);
   border-bottom: 1px solid var(--color-green-800);
   background: var(--color-green-800);
   color: var(--color-white);
 }
 
 .navInner {
-  width: min(calc(100% - 2rem), var(--content-max));
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-max));
   margin-inline: auto;
 }
 
@@ -138,14 +141,16 @@
 .navLink {
   position: relative;
   display: inline-flex;
-  min-height: 62px;
+  min-height: var(--menu-height);
   min-width: 0;
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
   padding-inline: 1.2rem;
   color: var(--color-white);
-  font-weight: 700;
+  /* 18px labels, the spec's H4 step. */
+  font-size: var(--size-h4);
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: center;
@@ -215,7 +220,8 @@
   background: none;
   cursor: pointer;
   font-family: inherit;
-  font-weight: 700;
+  font-size: var(--size-h4);
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: inherit;
   text-transform: uppercase;
@@ -388,7 +394,8 @@
 
   .mastheadInner {
     display: flex;
-    min-height: 5.5rem;
+    /* Tablets keep the spec's 110px band; only a phone steps it down. */
+    min-height: var(--header-height);
     justify-content: space-between;
     gap: 0.75rem;
   }
@@ -437,12 +444,13 @@
 
   .mobileNavLink {
     display: flex;
-    min-height: 3.4rem;
+    min-height: 3.2rem;
     min-width: 0;
     align-items: center;
     border-bottom: 1px solid var(--color-line);
     color: var(--color-ink);
-    font-weight: 700;
+    font-size: var(--size-h4);
+    font-weight: 600;
     letter-spacing: 0.01em;
     text-transform: uppercase;
   }

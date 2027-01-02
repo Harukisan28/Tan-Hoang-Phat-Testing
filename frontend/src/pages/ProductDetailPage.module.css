@@ -1,8 +1,8 @@
 /* The hero only carries the breadcrumb here, so it is pulled tight to the product. */
 .compactHero {
-  --page-hero-padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+  --page-hero-padding-bottom: var(--space-block);
   --page-hero-breadcrumb-gap: 0;
-  /* The path reads at 18px here, above a 32px product name. */
+  /* The path reads at 18px here, above the 30px product name. */
   --breadcrumb-size: var(--size-detail-breadcrumb);
 }
 
@@ -420,7 +420,7 @@
 
 /* Its own band under the description, closed off with the same hairline the site uses. */
 .relatedSection {
-  padding-block: clamp(1.8rem, 3.4vw, 2.8rem);
+  padding-block: var(--space-section);
   border-top: 1px solid var(--color-line);
   background: var(--color-white);
 }
@@ -437,7 +437,7 @@
 .relatedGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.05rem;
+  gap: var(--space-cards);
 }
 
 .relatedGrid > * {

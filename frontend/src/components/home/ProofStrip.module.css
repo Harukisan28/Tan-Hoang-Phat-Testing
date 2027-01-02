@@ -19,7 +19,8 @@
   gap: 0.65rem;
   padding: 0.55rem 1.25rem;
   color: var(--color-black);
-  font-weight: 700;
+  font-size: var(--size-body);
+  font-weight: 600;
   text-align: center;
 }
 

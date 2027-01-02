@@ -6,15 +6,25 @@
   --font-weight-heading: 700;
 
   /*
-   * Two text sizes for the whole site, scaled to two thirds of the 32px / 25.6px
-   * pair measured on the products page. Only weight changes between them.
+   * One type scale for the whole site, straight from the annotated spec:
+   * H1 36 · H2 30 · H3 22 · H4 18 · body 16 · caption 14 · fine print 13.
    */
-  --size-heading: calc(2rem * 2 / 3);
-  --size-text: calc(1.6rem * 2 / 3);
+  --size-h1: 36px;
+  --size-h2: 30px;
+  --size-h3: 22px;
+  --size-h4: 18px;
+  --size-body: 16px;
+  --size-caption: 14px;
+  --size-fine: 13px;
 
-  --color-black: #080808;
-  --color-ink: #171717;
-  --color-muted: #5b5b5b;
+  /* The two aliases every component already reads, kept on that same scale. */
+  --size-heading: var(--size-h2);
+  --size-text: var(--size-body);
+
+  /* Spec colours: headings and names #222222, body copy #444444. */
+  --color-black: #222222;
+  --color-ink: #222222;
+  --color-muted: #444444;
   --color-white: #ffffff;
   --color-surface: #f6faf7;
   --color-line: #dce8df;
@@ -57,33 +67,53 @@
    * The contact page keeps a strict two-step scale: one size for headings and
    * one size for every other line of copy.
    */
-  --size-contact-heading: clamp(1.5rem, 2.6vw, 2rem);
-  --size-contact-body: 1rem;
+  --size-contact-heading: var(--size-h2);
+  --size-contact-body: var(--size-body);
 
   /*
-   * Product detail pages use their own three-step scale, taken from the
-   * annotated reference: 18px path, 32px product name, 16px for every line
-   * of detail copy (description, spec rows, notes and the summary).
+   * Product detail pages: 18px path, 30px product name, 16px for every line of
+   * detail copy, then the 22px block heading and its 18px topic lines.
    */
-  --size-detail-breadcrumb: 18px;
-  --size-detail-title: 32px;
-  --size-detail-body: 16px;
-  /* Inside the `mô tả` block: block heading, topic line, spec row. */
-  --size-detail-section: clamp(20px, 3vw, 26px);
-  --size-detail-topic: clamp(17px, 2.4vw, 22px);
-  --size-detail-spec: 15px;
+  --size-detail-breadcrumb: var(--size-h4);
+  --size-detail-title: var(--size-h2);
+  --size-detail-body: var(--size-body);
+  --size-detail-section: var(--size-h3);
+  --size-detail-topic: var(--size-h4);
+  --size-detail-spec: var(--size-caption);
 
   /*
-   * The footer runs three pixels below the body size, so the address and contact
-   * details stay compact under the page.
+   * The footer runs one step below the page: 16px column headings, 14px body
+   * copy and a 13px copyright line.
    */
-  --size-footer-text: calc(var(--size-text) - 3px);
-  --size-footer-heading: calc(var(--size-heading) - 3px);
+  --size-footer-text: var(--size-caption);
+  --size-footer-heading: var(--size-body);
+  --size-footer-fine: var(--size-fine);
+
+  /* ------------------------------------------------------------ Layout */
+
+  --content-max: 1200px;
+  /* Side margin of the content column: 16px on a phone, 20px from 700px up. */
+  --gutter: 16px;
+  /* Gap from the sticky header to the first line of the page. */
+  --page-top-space: 24px;
+  /* Gap between large areas of a page. */
+  --space-section: 35px;
+  /* Gap between small blocks inside one area. */
+  --space-block: 20px;
+  /* Gap from a section title to its description. */
+  --space-heading: 10px;
+  /* Gap between cards of one grid. */
+  --space-cards: 12px;
 
   /* Overwritten with the measured height of the sticky header on mount. */
-  --site-header-height: 12.9rem;
-  --content-max: 1200px;
-  --section-space: clamp(3rem, 6vw, 5.5rem);
+  --site-header-height: 165px;
+  --header-height: 110px;
+  --menu-height: 55px;
+  --search-height: 48px;
+  /* Box height of the logo; the mark inside it lands at the spec's 50px. */
+  --logo-height: 84px;
+
+  --section-space: var(--space-section);
   --radius-card: 4px;
   --radius-button: 4px;
   --shadow-card: 0 5px 18px rgba(8, 8, 8, 0.08);
@@ -92,4 +122,16 @@
   --shadow-footer: 0 0 25px rgba(8, 8, 8, 0.15);
   --focus-ring: 0 0 0 3px rgba(14, 122, 75, 0.32);
   --motion-standard: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Desktop values from the same spec: 20px margins and 50 / 24 / 20px gaps. */
+@media (min-width: 700px) {
+  :root {
+    --gutter: 20px;
+    --page-top-space: 40px;
+    --space-section: 50px;
+    --space-block: 24px;
+    --space-heading: 12px;
+    --space-cards: 20px;
+  }
 }

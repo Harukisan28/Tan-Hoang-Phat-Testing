@@ -6,7 +6,7 @@
 }
 
 .contact {
-  padding: clamp(1.25rem, 3vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem);
+  padding: var(--space-block) 0 var(--space-section);
 }
 
 .layout {
@@ -92,7 +92,7 @@
 /* --------------------------------------------------- Contact details strip */
 
 .detailsSection {
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: var(--space-section);
 }
 
 /* ------------------------------------------------------------ Breakpoints */

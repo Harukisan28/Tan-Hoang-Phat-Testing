@@ -13,8 +13,8 @@ interface HomePageProps {
   onNavigate: (href: RouteHref) => void;
 }
 
-/** How many catalogue entries the homepage previews. */
-const homeProductCount = 5;
+/** How many catalogue entries the homepage previews: one full row of four. */
+const homeProductCount = 4;
 
 /**
  * The homepage opens with the banner carousel, names the five business areas,
