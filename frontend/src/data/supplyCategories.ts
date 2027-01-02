@@ -1,8 +1,8 @@
 /**
- * The eight supply groups shown on the homepage. Each tile links to the
- * catalogue category whose name contains every keyword, compared without
- * diacritics or letter case; a tile with no matching category shows the
- * "đang cập nhật" state on the products page.
+ * The eight supply groups shown on the homepage, one full row of four per two
+ * rows. Each tile links to the catalogue category whose name contains every
+ * keyword, compared without diacritics or letter case; a tile with no matching
+ * category shows the "đang cập nhật" state on the products page.
  */
 export interface SupplyCategory {
   title: string;
@@ -13,14 +13,10 @@ export interface SupplyCategory {
 
 export const supplyCategories: SupplyCategory[] = [
   {
+    /* Aluminium profiles and their fittings are one group, shown with the fittings photo. */
     title: 'Nhôm định hình',
-    image: 'assets/supply-nhom-dinh-hinh.jpg',
-    matchKeywords: ['nhôm định hình'],
-  },
-  {
-    title: 'Phụ kiện nhôm định hình',
     image: 'assets/supply-phu-kien-nhom.jpg',
-    matchKeywords: ['phụ kiện', 'nhôm định hình'],
+    matchKeywords: ['nhôm định hình'],
   },
   {
     title: 'Bàn thao tác, bàn inox',
@@ -51,5 +47,10 @@ export const supplyCategories: SupplyCategory[] = [
     title: 'Thiết bị tự động hoá',
     image: 'assets/supply-thiet-bi-tu-dong-hoa.jpg',
     matchKeywords: ['tự động hoá', 'tự động hóa'],
+  },
+  {
+    title: 'Giải pháp và thiết bị lọc, tái chế dung dịch công nghiệp',
+    image: 'assets/supply-loc-tai-che-dung-dich.png',
+    matchKeywords: ['lọc'],
   },
 ];
